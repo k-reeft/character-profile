@@ -5,71 +5,115 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Character Profile</title>
-
 <style>
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #FBFAFD;
+  --ink: #39334A;
+  --purple: #8064A8;
+  --purple-dark: #6F579B;
+  --muted: #A49AAF;
+  --border: #EEE9F4;
+  --soft: #F1EAF8;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: #FBFAFD;
-  color: #39334A;
+  background: var(--bg);
+  color: var(--ink);
   font-family: "Trebuchet MS", Arial, sans-serif;
-  padding: 28px 18px;
+  padding: 18px 14px;
 }
 
 main {
   width: 100%;
-  max-width: 560px;
-  margin: auto;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 header {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 h1 {
-  font-size: 27px;
+  font-size: 25px;
   letter-spacing: 1px;
-  color: #8064A8;
-  margin: 0 0 8px;
+  color: var(--purple);
+  margin: 0 0 6px;
 }
 
 .subtitle {
-  color: #A49AAF;
-  font-size: 11px;
+  color: var(--muted);
+  font-size: 10px;
   letter-spacing: 2px;
   margin: 0;
 }
 
-.chart-card {
-  background: #FFFFFF;
-  border: 1px solid #EEE9F4;
-  border-radius: 22px;
-  padding: 18px 12px 12px;
-  box-shadow: 0 5px 20px rgba(100, 75, 130, 0.06);
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 5px;
+  background: #F1EDF5;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  margin: 0 auto 14px;
+  max-width: 520px;
 }
 
-.chart-heading {
+.tab-button {
+  appearance: none;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #8F849E;
+  padding: 11px 8px;
+  font: bold 12px "Trebuchet MS", Arial, sans-serif;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.tab-button[aria-selected="true"] {
+  background: white;
+  color: var(--purple);
+  box-shadow: 0 2px 8px rgba(100, 75, 130, .09);
+}
+
+.tab-button:focus-visible {
+  outline: 2px solid #9878C1;
+  outline-offset: 2px;
+}
+
+.tab-panel[hidden] { display: none; }
+
+.panel-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 5px 20px rgba(100, 75, 130, .06);
+}
+
+.panel-heading {
   text-align: center;
   color: #7D6A9E;
   font-size: 14px;
   font-weight: bold;
-  margin: 2px 0 0;
+  margin: 2px 0 12px;
 }
 
 svg {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   display: block;
-  margin: auto;
+  margin: 0 auto;
   overflow: visible;
 }
 
-.grid {
+.grid-line {
   fill: none;
   stroke: #EAE5F0;
   stroke-width: 1.2;
@@ -82,7 +126,7 @@ svg {
 
 .shape {
   fill: #B9A1D8;
-  fill-opacity: 0.25;
+  fill-opacity: .25;
   stroke: #9878C1;
   stroke-width: 2.5;
   stroke-linejoin: round;
@@ -99,69 +143,55 @@ svg {
   font-size: 9px;
 }
 
-.dot {
-  stroke: white;
-  stroke-width: 2;
-}
+.dot { stroke: white; stroke-width: 2; }
 
-.skills-heading {
-  text-align: center;
-  color: #7D6A9E;
-  font-size: 14px;
-  font-weight: bold;
-  margin: 24px 0 12px;
-}
-
-.stats {
+.skills-grid, .progress-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 11px;
 }
 
-.stat {
+.skill-card, .progress-card {
   background: white;
-  border: 1px solid #EEE9F4;
-  border-radius: 15px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   padding: 14px;
-  box-shadow: 0 3px 12px rgba(100, 75, 130, 0.04);
+  box-shadow: 0 3px 12px rgba(100, 75, 130, .04);
   min-width: 0;
 }
 
-.stat-top {
+.skill-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.skill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
 }
 
 .skill-name {
-  display: flex;
-  align-items: center;
-  gap: 7px;
   font-size: 12px;
   font-weight: bold;
   color: #554C65;
 }
 
-.skill-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.level {
+.skill-level {
+  margin-left: auto;
+  color: var(--purple-dark);
   font-size: 13px;
   font-weight: bold;
-  color: #6F579B;
   white-space: nowrap;
 }
 
 .rank {
   display: inline-block;
-  background: #F1EAF8;
-  color: #8064A8;
+  background: var(--soft);
+  color: var(--purple);
   border-radius: 20px;
   padding: 5px 10px;
   font-size: 11px;
@@ -172,9 +202,12 @@ svg {
 .meaning {
   color: #9A91A8;
   font-size: 10px;
-  margin: 0 0 12px;
-  min-height: 13px;
+  margin: 0;
+  line-height: 1.4;
 }
+
+.progress-card .skill-top { margin-bottom: 10px; }
+.progress-card .meaning { min-height: 14px; margin: 0 0 11px; }
 
 .progress-track {
   height: 8px;
@@ -187,7 +220,7 @@ svg {
 .progress-fill {
   height: 100%;
   border-radius: 20px;
-  transition: width 0.5s ease;
+  transition: width .5s ease;
 }
 
 .progress-info {
@@ -200,15 +233,13 @@ svg {
 }
 
 .next-rank {
-  color: #8064A8;
+  color: var(--purple);
   font-size: 10px;
   margin-top: 11px;
   line-height: 1.5;
 }
 
-.next-rank strong {
-  color: #6F579B;
-}
+.next-rank strong { color: var(--purple-dark); }
 
 .max-rank {
   color: #8FC44C;
@@ -220,20 +251,28 @@ svg {
   color: #AAA2B5;
   font-size: 10px;
   text-align: center;
-  margin-top: 18px;
+  margin-top: 13px;
 }
 
 .footer {
   text-align: center;
   color: #B1A8BE;
   font-size: 10px;
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  body { padding: 14px 10px; }
+  h1 { font-size: 22px; }
+  .skills-grid, .progress-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel-card { padding: 13px 10px; }
 }
 
 @media (max-width: 360px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
+  .skills-grid, .progress-grid { grid-template-columns: 1fr; }
+  .tab-button { font-size: 11px; padding: 10px 4px; }
 }
 </style>
 </head>
@@ -246,19 +285,50 @@ svg {
   <p class="subtitle">YOUR JOURNEY · YOUR GROWTH</p>
 </header>
 
-<section class="chart-card">
-  <p class="chart-heading">Attribute Overview</p>
+<nav class="tabs" role="tablist" aria-label="Character profile sections">
+  <button class="tab-button" id="tab-overview" type="button"
+    role="tab" aria-selected="true"
+    aria-controls="panel-overview" data-tab="overview">♡ Overview</button>
 
-  <svg viewBox="0 0 400 365"
-       role="img"
-       aria-label="Six attribute radar chart from 0 to 100">
-    <g id="chart"></g>
-  </svg>
+  <button class="tab-button" id="tab-skills" type="button"
+    role="tab" aria-selected="false"
+    aria-controls="panel-skills" data-tab="skills" tabindex="-1">✧ Skills</button>
+
+  <button class="tab-button" id="tab-progression" type="button"
+    role="tab" aria-selected="false"
+    aria-controls="panel-progression" data-tab="progression" tabindex="-1">✦ Progression</button>
+</nav>
+
+<section class="tab-panel" id="panel-overview"
+  role="tabpanel" aria-labelledby="tab-overview">
+
+  <div class="panel-card">
+    <p class="panel-heading">Attribute Overview</p>
+
+    <svg viewBox="0 0 400 365" role="img"
+      aria-label="Six attribute radar chart from 0 to 100">
+      <g id="chart"></g>
+    </svg>
+  </div>
 </section>
 
-<p class="skills-heading">♡ YOUR SKILLS ♡</p>
+<section class="tab-panel" id="panel-skills"
+  role="tabpanel" aria-labelledby="tab-skills" hidden>
 
-<div class="stats" id="stats"></div>
+  <div class="panel-card">
+    <p class="panel-heading">♡ YOUR SKILLS ♡</p>
+    <div class="skills-grid" id="skills"></div>
+  </div>
+</section>
+
+<section class="tab-panel" id="panel-progression"
+  role="tabpanel" aria-labelledby="tab-progression" hidden>
+
+  <div class="panel-card">
+    <p class="panel-heading">✧ YOUR PROGRESSION ✧</p>
+    <div class="progress-grid" id="progression"></div>
+  </div>
+</section>
 
 <div id="status">Connecting to character data...</div>
 <div class="footer">Every level is a step forward ✨</div>
@@ -278,28 +348,17 @@ const attributes = [
 ];
 
 const ranks = [
-  { min: 0, max: 0, name: "Dormant",
-    meaning: "Untapped potential" },
-  { min: 1, max: 10, name: "Awakened",
-    meaning: "The first signs of growth" },
-  { min: 11, max: 20, name: "Moonlit",
-    meaning: "Beginning to shine" },
-  { min: 21, max: 30, name: "Initiate",
-    meaning: "Developing foundations" },
-  { min: 31, max: 40, name: "Attuned",
-    meaning: "Finding your strength" },
-  { min: 41, max: 50, name: "Adept",
-    meaning: "Growing mastery" },
-  { min: 51, max: 60, name: "Arcane",
-    meaning: "Exceptional ability" },
-  { min: 61, max: 70, name: "Ascendant",
-    meaning: "Rising beyond the ordinary" },
-  { min: 71, max: 80, name: "Transcendent",
-    meaning: "Extraordinary mastery" },
-  { min: 81, max: 90, name: "Celestial",
-    meaning: "Near-perfect refinement" },
-  { min: 91, max: 100, name: "Eternal",
-    meaning: "The highest form of mastery" }
+  { min: 0, max: 0, name: "Dormant", meaning: "Untapped potential" },
+  { min: 1, max: 10, name: "Awakened", meaning: "The first signs of growth" },
+  { min: 11, max: 20, name: "Moonlit", meaning: "Beginning to shine" },
+  { min: 21, max: 30, name: "Initiate", meaning: "Developing foundations" },
+  { min: 31, max: 40, name: "Attuned", meaning: "Finding your strength" },
+  { min: 41, max: 50, name: "Adept", meaning: "Growing mastery" },
+  { min: 51, max: 60, name: "Arcane", meaning: "Exceptional ability" },
+  { min: 61, max: 70, name: "Ascendant", meaning: "Rising beyond the ordinary" },
+  { min: 71, max: 80, name: "Transcendent", meaning: "Extraordinary mastery" },
+  { min: 81, max: 90, name: "Celestial", meaning: "Near-perfect refinement" },
+  { min: 91, max: 100, name: "Eternal", meaning: "The highest form of mastery" }
 ];
 
 const center = { x: 200, y: 170 };
@@ -308,7 +367,6 @@ const MAX_LEVEL = 100;
 
 function point(index, r) {
   const angle = (-90 + index * 60) * Math.PI / 180;
-
   return {
     x: center.x + Math.cos(angle) * r,
     y: center.y + Math.sin(angle) * r
@@ -318,7 +376,6 @@ function point(index, r) {
 function getValues(data) {
   return attributes.map(attribute => {
     const value = Number(data?.[attribute.id]);
-
     return Number.isFinite(value)
       ? Math.min(MAX_LEVEL, Math.max(0, value))
       : 0;
@@ -328,14 +385,13 @@ function getValues(data) {
 function getRank(level) {
   return ranks.find(rank =>
     level >= rank.min && level <= rank.max
-  );
+  ) || ranks[0];
 }
 
-function drawChart(data) {
+function drawChart(values) {
   const chart = document.getElementById("chart");
   chart.innerHTML = "";
 
-  // Radar rings.
   for (let ring = 1; ring <= 4; ring++) {
     const ringPoints = attributes.map((_, i) => {
       const p = point(i, radius * ring / 4);
@@ -343,10 +399,9 @@ function drawChart(data) {
     }).join(" ");
 
     chart.innerHTML +=
-      `<polygon class="grid" points="${ringPoints}"/>`;
+      `<polygon class="grid-line" points="${ringPoints}"/>`;
   }
 
-  // Axes and labels.
   attributes.forEach((attribute, i) => {
     const end = point(i, radius);
 
@@ -364,7 +419,6 @@ function drawChart(data) {
         dominant-baseline="middle">${attribute.id}</text>`;
   });
 
-  // Scale labels.
   [25, 50, 75, 100].forEach(level => {
     const p = point(0, radius * level / MAX_LEVEL);
 
@@ -374,9 +428,6 @@ function drawChart(data) {
         dominant-baseline="middle">${level}</text>`;
   });
 
-  const values = getValues(data);
-
-  // Radar polygon.
   const polygonPoints = values.map((value, i) => {
     const p = point(i, radius * value / MAX_LEVEL);
     return `${p.x},${p.y}`;
@@ -385,7 +436,6 @@ function drawChart(data) {
   chart.innerHTML +=
     `<polygon class="shape" points="${polygonPoints}"/>`;
 
-  // Attribute markers.
   values.forEach((value, i) => {
     const p = point(i, radius * value / MAX_LEVEL);
 
@@ -394,15 +444,37 @@ function drawChart(data) {
         cx="${p.x}" cy="${p.y}" r="5"
         fill="${attributes[i].color}"/>`;
   });
+}
 
-  // Individual skill cards.
-  document.getElementById("stats").innerHTML =
+function renderSkills(values) {
+  document.getElementById("skills").innerHTML =
+    attributes.map((attribute, i) => {
+      const value = values[i];
+      const rank = getRank(value);
+
+      return `
+        <article class="skill-card">
+          <div class="skill-top">
+            <span class="skill-dot"
+              style="background:${attribute.color}"></span>
+            <span class="skill-name">${attribute.name}</span>
+            <span class="skill-level">Lv. ${value}</span>
+          </div>
+
+          <div class="rank">${rank.name}</div>
+          <p class="meaning">${rank.meaning}</p>
+        </article>
+      `;
+    }).join("");
+}
+
+function renderProgression(values) {
+  document.getElementById("progression").innerHTML =
     attributes.map((attribute, i) => {
       const value = values[i];
       const rank = getRank(value);
       const nextRank = ranks[ranks.indexOf(rank) + 1];
 
-      // Progress within the current rank.
       const progress = rank.min === 0
         ? 0
         : ((value - rank.min + 1) /
@@ -413,19 +485,15 @@ function drawChart(data) {
         : 0;
 
       return `
-        <div class="stat">
-
-          <div class="stat-top">
-            <div class="skill-name">
-              <span class="skill-dot"
-                style="background:${attribute.color}"></span>
-              ${attribute.name}
-            </div>
-            <span class="level">Lv. ${value}</span>
+        <article class="progress-card">
+          <div class="skill-top">
+            <span class="skill-dot"
+              style="background:${attribute.color}"></span>
+            <span class="skill-name">${attribute.name}</span>
+            <span class="skill-level">Lv. ${value}</span>
           </div>
 
           <div class="rank">${rank.name}</div>
-
           <p class="meaning">${rank.meaning}</p>
 
           <div class="progress-track">
@@ -451,11 +519,48 @@ function drawChart(data) {
                    ✦ Maximum rank achieved ✦
                  </div>`
           }
-
-        </div>
+        </article>
       `;
     }).join("");
 }
+
+function showTab(tabName, moveFocus = false) {
+  document.querySelectorAll(".tab-button").forEach(button => {
+    const isActive = button.dataset.tab === tabName;
+    button.setAttribute("aria-selected", String(isActive));
+    button.tabIndex = isActive ? 0 : -1;
+    if (isActive && moveFocus) button.focus();
+  });
+
+  document.querySelectorAll(".tab-panel").forEach(panel => {
+    panel.hidden = panel.id !== `panel-${tabName}`;
+  });
+}
+
+document.querySelectorAll(".tab-button").forEach((button, index, buttons) => {
+  button.addEventListener("click", () => {
+    showTab(button.dataset.tab);
+  });
+
+  button.addEventListener("keydown", event => {
+    let nextIndex = index;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % buttons.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + buttons.length) % buttons.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = buttons.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    showTab(buttons[nextIndex].dataset.tab, true);
+  });
+});
 
 async function loadCharacter() {
   try {
@@ -473,7 +578,11 @@ async function loadCharacter() {
       throw new Error(result.error);
     }
 
-    drawChart(result.stats || {});
+    const values = getValues(result.stats || {});
+
+    drawChart(values);
+    renderSkills(values);
+    renderProgression(values);
 
     document.getElementById("status").textContent =
       "Updated: " + new Date().toLocaleTimeString();
