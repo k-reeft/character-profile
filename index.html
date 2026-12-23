@@ -1,124 +1,483 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Character Profile</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: #101216;
-  color: #e9edf2;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
+  background: #FBFAFD;
+  color: #39334A;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  padding: 28px 18px;
 }
-main { width: 100%; max-width: 520px; text-align: center; }
-h1 { font-size: 23px; letter-spacing: 3px; font-weight: 500; }
-.subtitle { color: #8d98a7; font-size: 12px; letter-spacing: 2px; }
-svg { width: 100%; max-width: 460px; overflow: visible; }
-.grid { fill: none; stroke: #333b48; stroke-width: 1; }
-.axis { stroke: #333b48; stroke-width: 1; }
-.shape { fill: #70a9ff; fill-opacity: .22; stroke: #83b4ff; stroke-width: 2.5; }
-.dot { fill: #b6d5ff; }
-.label { fill: #dce5f1; font-size: 13px; font-weight: bold; }
+
+main {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: 27px;
+  letter-spacing: 1px;
+  color: #8064A8;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  color: #A49AAF;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.chart-card {
+  background: #FFFFFF;
+  border: 1px solid #EEE9F4;
+  border-radius: 22px;
+  padding: 18px 12px 12px;
+  box-shadow: 0 5px 20px rgba(100, 75, 130, 0.06);
+}
+
+.chart-heading {
+  text-align: center;
+  color: #7D6A9E;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 2px 0 0;
+}
+
+svg {
+  width: 100%;
+  max-width: 440px;
+  display: block;
+  margin: auto;
+  overflow: visible;
+}
+
+.grid {
+  fill: none;
+  stroke: #EAE5F0;
+  stroke-width: 1.2;
+}
+
+.axis {
+  stroke: #EAE5F0;
+  stroke-width: 1.2;
+}
+
+.shape {
+  fill: #B9A1D8;
+  fill-opacity: 0.25;
+  stroke: #9878C1;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.axis-label {
+  fill: #635875;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.scale-label {
+  fill: #B0A8BD;
+  font-size: 9px;
+}
+
+.dot {
+  stroke: white;
+  stroke-width: 2;
+}
+
+.skills-heading {
+  text-align: center;
+  color: #7D6A9E;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 24px 0 12px;
+}
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
 }
+
 .stat {
-  background: #1a1f27;
-  border: 1px solid #2b3441;
-  border-radius: 9px;
-  padding: 13px;
+  background: white;
+  border: 1px solid #EEE9F4;
+  border-radius: 15px;
+  padding: 14px;
+  box-shadow: 0 3px 12px rgba(100, 75, 130, 0.04);
+  min-width: 0;
 }
-.stat span { display:block; color:#98a6b8; font-size:11px; }
-.stat strong { display:block; font-size:20px; margin-top:5px; }
-#status { color:#7f8b9b; font-size:11px; margin-top:18px; }
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.skill-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #554C65;
+}
+
+.skill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.level {
+  font-size: 13px;
+  font-weight: bold;
+  color: #6F579B;
+  white-space: nowrap;
+}
+
+.rank {
+  display: inline-block;
+  background: #F1EAF8;
+  color: #8064A8;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.meaning {
+  color: #9A91A8;
+  font-size: 10px;
+  margin: 0 0 12px;
+  min-height: 13px;
+}
+
+.progress-track {
+  height: 8px;
+  width: 100%;
+  background: #F0EDF4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #AAA2B5;
+  font-size: 10px;
+  margin-top: 7px;
+  gap: 5px;
+}
+
+.next-rank {
+  color: #8064A8;
+  font-size: 10px;
+  margin-top: 11px;
+  line-height: 1.5;
+}
+
+.next-rank strong {
+  color: #6F579B;
+}
+
+.max-rank {
+  color: #8FC44C;
+  font-size: 10px;
+  margin-top: 11px;
+}
+
+#status {
+  color: #AAA2B5;
+  font-size: 10px;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.footer {
+  text-align: center;
+  color: #B1A8BE;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 360px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
 <main>
-<h1>CHARACTER PROFILE</h1>
-<p class="subtitle">SKILL POINTS · ATTRIBUTES</p>
 
-<svg viewBox="0 0 400 380" role="img" aria-label="Six attribute radar chart">
-<g id="chart"></g>
-</svg>
+<header>
+  <h1>✦ CHARACTER PROFILE ✦</h1>
+  <p class="subtitle">YOUR JOURNEY · YOUR GROWTH</p>
+</header>
+
+<section class="chart-card">
+  <p class="chart-heading">Attribute Overview</p>
+
+  <svg viewBox="0 0 400 365"
+       role="img"
+       aria-label="Six attribute radar chart from 0 to 100">
+    <g id="chart"></g>
+  </svg>
+</section>
+
+<p class="skills-heading">♡ YOUR SKILLS ♡</p>
 
 <div class="stats" id="stats"></div>
+
 <div id="status">Connecting to character data...</div>
+<div class="footer">Every level is a step forward ✨</div>
+
 </main>
 
 <script>
 const API_URL = "https://character-profile-api.bobodechihuahua.workers.dev/";
-const attributes = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
-const center = { x: 200, y: 180 };
-const radius = 125;
+
+const attributes = [
+  { id: "STR", name: "Strength", color: "#5F9BCA" },
+  { id: "DEX", name: "Dexterity", color: "#D785B3" },
+  { id: "CON", name: "Constitution", color: "#8FC44C" },
+  { id: "INT", name: "Intelligence", color: "#A18ACB" },
+  { id: "WIS", name: "Wisdom", color: "#A0C3DE" },
+  { id: "CHA", name: "Charisma", color: "#C44C8F" }
+];
+
+const ranks = [
+  { min: 0, max: 0, name: "Dormant",
+    meaning: "Untapped potential" },
+  { min: 1, max: 10, name: "Awakened",
+    meaning: "The first signs of growth" },
+  { min: 11, max: 20, name: "Moonlit",
+    meaning: "Beginning to shine" },
+  { min: 21, max: 30, name: "Initiate",
+    meaning: "Developing foundations" },
+  { min: 31, max: 40, name: "Attuned",
+    meaning: "Finding your strength" },
+  { min: 41, max: 50, name: "Adept",
+    meaning: "Growing mastery" },
+  { min: 51, max: 60, name: "Arcane",
+    meaning: "Exceptional ability" },
+  { min: 61, max: 70, name: "Ascendant",
+    meaning: "Rising beyond the ordinary" },
+  { min: 71, max: 80, name: "Transcendent",
+    meaning: "Extraordinary mastery" },
+  { min: 81, max: 90, name: "Celestial",
+    meaning: "Near-perfect refinement" },
+  { min: 91, max: 100, name: "Eternal",
+    meaning: "The highest form of mastery" }
+];
+
+const center = { x: 200, y: 170 };
+const radius = 112;
+const MAX_LEVEL = 100;
 
 function point(index, r) {
   const angle = (-90 + index * 60) * Math.PI / 180;
+
   return {
     x: center.x + Math.cos(angle) * r,
     y: center.y + Math.sin(angle) * r
   };
 }
 
+function getValues(data) {
+  return attributes.map(attribute => {
+    const value = Number(data?.[attribute.id]);
+
+    return Number.isFinite(value)
+      ? Math.min(MAX_LEVEL, Math.max(0, value))
+      : 0;
+  });
+}
+
+function getRank(level) {
+  return ranks.find(rank =>
+    level >= rank.min && level <= rank.max
+  );
+}
+
 function drawChart(data) {
   const chart = document.getElementById("chart");
   chart.innerHTML = "";
 
-  const maxSP = Math.max(0, ...attributes.map(a => data[a]));
-  const scale = Math.max(50, Math.ceil(maxSP / 50) * 50);
-
-  for (let level = 1; level <= 4; level++) {
-    const points = attributes.map((_, i) => {
-      const p = point(i, radius * level / 4);
+  // Radar rings.
+  for (let ring = 1; ring <= 4; ring++) {
+    const ringPoints = attributes.map((_, i) => {
+      const p = point(i, radius * ring / 4);
       return `${p.x},${p.y}`;
     }).join(" ");
-    chart.innerHTML += `<polygon class="grid" points="${points}"/>`;
+
+    chart.innerHTML +=
+      `<polygon class="grid" points="${ringPoints}"/>`;
   }
 
-  attributes.forEach((a, i) => {
-    const p = point(i, radius);
-    chart.innerHTML += `<line class="axis" x1="${center.x}" y1="${center.y}" x2="${p.x}" y2="${p.y}"/>`;
-    const label = point(i, radius + 24);
-    chart.innerHTML += `<text class="label" x="${label.x}" y="${label.y}" text-anchor="middle" dominant-baseline="middle">${a}</text>`;
+  // Axes and labels.
+  attributes.forEach((attribute, i) => {
+    const end = point(i, radius);
+
+    chart.innerHTML +=
+      `<line class="axis"
+        x1="${center.x}" y1="${center.y}"
+        x2="${end.x}" y2="${end.y}"/>`;
+
+    const label = point(i, radius + 28);
+
+    chart.innerHTML +=
+      `<text class="axis-label"
+        x="${label.x}" y="${label.y}"
+        text-anchor="middle"
+        dominant-baseline="middle">${attribute.id}</text>`;
   });
 
-  const values = attributes.map((a, i) => {
-    const p = point(i, radius * Math.max(0, data[a]) / scale);
+  // Scale labels.
+  [25, 50, 75, 100].forEach(level => {
+    const p = point(0, radius * level / MAX_LEVEL);
+
+    chart.innerHTML +=
+      `<text class="scale-label"
+        x="${p.x + 8}" y="${p.y}"
+        dominant-baseline="middle">${level}</text>`;
+  });
+
+  const values = getValues(data);
+
+  // Radar polygon.
+  const polygonPoints = values.map((value, i) => {
+    const p = point(i, radius * value / MAX_LEVEL);
     return `${p.x},${p.y}`;
   }).join(" ");
 
-  chart.innerHTML += `<polygon class="shape" points="${values}"/>`;
+  chart.innerHTML +=
+    `<polygon class="shape" points="${polygonPoints}"/>`;
 
-  attributes.forEach((a, i) => {
-    const p = point(i, radius * Math.max(0, data[a]) / scale);
-    chart.innerHTML += `<circle class="dot" cx="${p.x}" cy="${p.y}" r="4"/>`;
+  // Attribute markers.
+  values.forEach((value, i) => {
+    const p = point(i, radius * value / MAX_LEVEL);
+
+    chart.innerHTML +=
+      `<circle class="dot"
+        cx="${p.x}" cy="${p.y}" r="5"
+        fill="${attributes[i].color}"/>`;
   });
 
-  document.getElementById("stats").innerHTML = attributes.map(a =>
-    `<div class="stat"><span>${a}</span><strong>${data[a]}</strong></div>`
-  ).join("");
+  // Individual skill cards.
+  document.getElementById("stats").innerHTML =
+    attributes.map((attribute, i) => {
+      const value = values[i];
+      const rank = getRank(value);
+      const nextRank = ranks[ranks.indexOf(rank) + 1];
+
+      // Progress within the current rank.
+      const progress = rank.min === 0
+        ? 0
+        : ((value - rank.min + 1) /
+           (rank.max - rank.min + 1)) * 100;
+
+      const remaining = nextRank
+        ? nextRank.min - value
+        : 0;
+
+      return `
+        <div class="stat">
+
+          <div class="stat-top">
+            <div class="skill-name">
+              <span class="skill-dot"
+                style="background:${attribute.color}"></span>
+              ${attribute.name}
+            </div>
+            <span class="level">Lv. ${value}</span>
+          </div>
+
+          <div class="rank">${rank.name}</div>
+
+          <p class="meaning">${rank.meaning}</p>
+
+          <div class="progress-track">
+            <div class="progress-fill"
+              style="width:${progress}%;
+              background:${attribute.color};">
+            </div>
+          </div>
+
+          <div class="progress-info">
+            <span>${value} / 100</span>
+            <span>${Math.round(progress)}% of rank</span>
+          </div>
+
+          ${
+            nextRank
+              ? `<div class="next-rank">
+                   On the path to become
+                   <strong>${nextRank.name}</strong><br>
+                   ${remaining} level${remaining === 1 ? "" : "s"} to go ✨
+                 </div>`
+              : `<div class="max-rank">
+                   ✦ Maximum rank achieved ✦
+                 </div>`
+          }
+
+        </div>
+      `;
+    }).join("");
 }
 
 async function loadCharacter() {
   try {
-    const response = await fetch(API_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load character data");
-    const result = await response.json();
-    if (result.error) throw new Error(result.error);
+    const response = await fetch(API_URL, {
+      cache: "no-store"
+    });
 
-    drawChart(result.stats);
+    if (!response.ok) {
+      throw new Error("Could not load character data");
+    }
+
+    const result = await response.json();
+
+    if (result.error) {
+      throw new Error(result.error);
+    }
+
+    drawChart(result.stats || {});
+
     document.getElementById("status").textContent =
       "Updated: " + new Date().toLocaleTimeString();
+
   } catch (error) {
     document.getElementById("status").textContent =
       "Waiting for data connection";
@@ -128,5 +487,6 @@ async function loadCharacter() {
 loadCharacter();
 setInterval(loadCharacter, 60000);
 </script>
+
 </body>
 </html>
