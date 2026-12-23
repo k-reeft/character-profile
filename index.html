@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Character Stats</title>
 
-<!-- Interactive radar chart -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 <style>
@@ -19,12 +18,9 @@
   --text: #526579;
   --muted: #9BAFC0;
   --border: #E3EDF5;
-  --purple: #B5A5D6;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -38,6 +34,25 @@ main {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
+}
+
+/* CHARACTER AVATAR */
+
+.profile {
+  display: flex;
+  justify-content: center;
+  margin: 4px auto 15px;
+}
+
+.profile img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  border: 3px solid white;
+  box-shadow: 0 3px 12px rgba(100, 145, 180, .12);
 }
 
 /* TABS */
@@ -72,9 +87,7 @@ main {
   box-shadow: 0 2px 7px rgba(100, 145, 180, .10);
 }
 
-.tab-panel[hidden] {
-  display: none;
-}
+.tab-panel[hidden] { display: none; }
 
 /* WIDGET */
 
@@ -143,7 +156,7 @@ main {
   height: 100% !important;
 }
 
-/* SKILL CARDS */
+/* SKILLS */
 
 .skills-grid,
 .progress-grid {
@@ -244,9 +257,7 @@ main {
   margin-top: 11px;
 }
 
-.next-rank strong {
-  color: #548BB8;
-}
+.next-rank strong { color: #548BB8; }
 
 .max-rank {
   color: #83B9A1;
@@ -273,25 +284,22 @@ main {
 /* MOBILE */
 
 @media (max-width: 600px) {
-  body {
-    padding: 9px;
-  }
+  body { padding: 9px; }
 
-  .widget {
-    padding: 12px;
-  }
+  .widget { padding: 12px; }
 
   .skills-grid,
   .progress-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .chart-container {
-    height: 320px;
-  }
+  .chart-container { height: 320px; }
 
-  .scale-button {
-    padding: 7px 14px;
+  .scale-button { padding: 7px 14px; }
+
+  .profile img {
+    width: 104px;
+    height: 104px;
   }
 }
 
@@ -312,7 +320,16 @@ main {
 <body>
 <main>
 
-  <!-- NAVIGATION -->
+  <!-- CHARACTER PICTURE -->
+
+  <div class="profile">
+    <img
+      src="character-avatar.webp"
+      alt="My character avatar"
+    >
+  </div>
+
+  <!-- TABS -->
 
   <nav class="tabs">
     <button class="tab-button active" data-tab="overview">
@@ -332,7 +349,6 @@ main {
 
   <section class="tab-panel" id="panel-overview">
     <div class="widget">
-
       <p class="widget-heading">ATTRIBUTE OVERVIEW</p>
 
       <div class="scale-controls">
@@ -344,7 +360,6 @@ main {
       <div class="chart-container">
         <canvas id="radarChart"></canvas>
       </div>
-
     </div>
   </section>
 
@@ -352,11 +367,8 @@ main {
 
   <section class="tab-panel" id="panel-skills" hidden>
     <div class="widget">
-
       <p class="widget-heading">♡ YOUR SKILLS ♡</p>
-
       <div class="skills-grid" id="skills"></div>
-
     </div>
   </section>
 
@@ -364,23 +376,19 @@ main {
 
   <section class="tab-panel" id="panel-progression" hidden>
     <div class="widget">
-
       <p class="widget-heading">✧ YOUR PROGRESSION ✧</p>
-
       <div class="progress-grid" id="progression"></div>
-
     </div>
   </section>
 
   <div id="status">Connecting to character data...</div>
-
   <div class="footer">Every level is a step forward ✨</div>
 
 </main>
 
 <script>
 
-/* EXISTING CLOUDFLARE CONNECTION */
+/* CLOUDFLARE CONNECTION */
 
 const API_URL =
   "https://character-profile-api.bobodechihuahua.workers.dev/";
@@ -421,7 +429,7 @@ let currentValues = attributes.map(() => 0);
 let radarChart = null;
 
 
-/* GET SKILL VALUES */
+/* READ VALUES */
 
 function getValues(data) {
   return attributes.map(attribute => {
@@ -443,7 +451,7 @@ function getRank(level) {
 }
 
 
-/* RADAR CHART */
+/* CREATE RADAR CHART */
 
 function createChart() {
   const ctx = document.getElementById("radarChart");
@@ -477,18 +485,10 @@ function createChart() {
       responsive: true,
       maintainAspectRatio: false,
 
-      animation: {
-        duration: 350
-      },
-
-      interaction: {
-        intersect: false
-      },
+      animation: { duration: 350 },
 
       plugins: {
-        legend: {
-          display: false
-        },
+        legend: { display: false },
 
         tooltip: {
           backgroundColor: "#FFFFFF",
@@ -501,18 +501,17 @@ function createChart() {
 
           callbacks: {
             title: function(items) {
-              const index = items[0].dataIndex;
-              return attributes[index].name;
+              return attributes[items[0].dataIndex].name;
             },
 
             label: function(context) {
-              const realValue = currentValues[context.dataIndex];
-              return "Level: " + realValue + " / 100";
+              const value = currentValues[context.dataIndex];
+              return "Level: " + value + " / 100";
             },
 
             afterLabel: function(context) {
-              const realValue = currentValues[context.dataIndex];
-              return "Rank: " + getRank(realValue).name;
+              const value = currentValues[context.dataIndex];
+              return "Rank: " + getRank(value).name;
             }
           }
         }
@@ -523,15 +522,11 @@ function createChart() {
           min: 0,
           max: currentScale,
 
-          beginAtZero: true,
-
           ticks: {
             stepSize: currentScale / 4,
             color: "#9AAFC0",
             backdropColor: "transparent",
-            font: {
-              size: 10
-            },
+            font: { size: 10 },
             showLabelBackdrop: false
           },
 
@@ -540,9 +535,7 @@ function createChart() {
             circular: true
           },
 
-          angleLines: {
-            color: "#E5EEF5"
-          },
+          angleLines: { color: "#E5EEF5" },
 
           pointLabels: {
             color: "#657F95",
@@ -559,7 +552,7 @@ function createChart() {
 }
 
 
-/* CHANGE CHART SCALE */
+/* CHANGE SCALE */
 
 function setScale(scale) {
   currentScale = scale;
@@ -589,7 +582,7 @@ document.querySelectorAll(".scale-button").forEach(button => {
 });
 
 
-/* RENDER SKILLS */
+/* SKILLS TAB */
 
 function renderSkills(values) {
   document.getElementById("skills").innerHTML =
@@ -599,27 +592,22 @@ function renderSkills(values) {
 
       return `
         <article class="skill-card">
-
           <div class="skill-top">
             <span class="skill-dot"
               style="background:${attribute.color}"></span>
-
             <span class="skill-name">${attribute.name}</span>
-
             <span class="skill-level">Lv. ${value}</span>
           </div>
 
           <div class="rank">${rank.name}</div>
-
           <p class="meaning">${rank.meaning}</p>
-
         </article>
       `;
     }).join("");
 }
 
 
-/* RENDER PROGRESSION */
+/* PROGRESSION TAB */
 
 function renderProgression(values) {
   document.getElementById("progression").innerHTML =
@@ -639,18 +627,14 @@ function renderProgression(values) {
 
       return `
         <article class="progress-card">
-
           <div class="skill-top">
             <span class="skill-dot"
               style="background:${attribute.color}"></span>
-
             <span class="skill-name">${attribute.name}</span>
-
             <span class="skill-level">Lv. ${value}</span>
           </div>
 
           <div class="rank">${rank.name}</div>
-
           <p class="meaning">${rank.meaning}</p>
 
           <div class="progress-track">
@@ -672,7 +656,6 @@ function renderProgression(values) {
                  </div>`
               : `<div class="max-rank">✦ Maximum rank achieved ✦</div>`
           }
-
         </article>
       `;
     }).join("");
@@ -700,7 +683,7 @@ document.querySelectorAll(".tab-button").forEach(button => {
 });
 
 
-/* LOAD DATA FROM NOTION WORKER */
+/* LOAD NOTION DATA */
 
 async function loadCharacter() {
   try {
@@ -744,7 +727,7 @@ async function loadCharacter() {
 }
 
 
-/* INITIAL LOAD + AUTOMATIC REFRESH */
+/* INITIAL LOAD AND AUTO REFRESH */
 
 loadCharacter();
 
