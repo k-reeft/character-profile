@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Character Profile</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -31,11 +32,6 @@ main {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-}
-
-header {
-  text-align: center;
-  margin-bottom: 16px;
 }
 
 .tabs {
@@ -249,7 +245,6 @@ svg {
 
 @media (max-width: 600px) {
   body { padding: 14px 10px; }
-  h1 { font-size: 22px; }
   .skills-grid, .progress-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -257,8 +252,13 @@ svg {
 }
 
 @media (max-width: 360px) {
-  .skills-grid, .progress-grid { grid-template-columns: 1fr; }
-  .tab-button { font-size: 11px; padding: 10px 4px; }
+  .skills-grid, .progress-grid {
+    grid-template-columns: 1fr;
+  }
+  .tab-button {
+    font-size: 11px;
+    padding: 10px 4px;
+  }
 }
 </style>
 </head>
@@ -266,58 +266,46 @@ svg {
 <body>
 <main>
 
-<header>
-  <h1>✦ CHARACTER PROFILE ✦</h1>
-  <p class="subtitle">YOUR JOURNEY · YOUR GROWTH</p>
-</header>
+  <nav class="tabs" role="tablist" aria-label="Character profile sections">
+    <button class="tab-button" id="tab-overview" type="button" role="tab"
+      aria-selected="true" aria-controls="panel-overview" data-tab="overview">♡ Overview</button>
 
-<nav class="tabs" role="tablist" aria-label="Character profile sections">
-  <button class="tab-button" id="tab-overview" type="button"
-    role="tab" aria-selected="true"
-    aria-controls="panel-overview" data-tab="overview">♡ Overview</button>
+    <button class="tab-button" id="tab-skills" type="button" role="tab"
+      aria-selected="false" aria-controls="panel-skills" data-tab="skills" tabindex="-1">✧ Skills</button>
 
-  <button class="tab-button" id="tab-skills" type="button"
-    role="tab" aria-selected="false"
-    aria-controls="panel-skills" data-tab="skills" tabindex="-1">✧ Skills</button>
+    <button class="tab-button" id="tab-progression" type="button" role="tab"
+      aria-selected="false" aria-controls="panel-progression" data-tab="progression" tabindex="-1">✦ Progression</button>
+  </nav>
 
-  <button class="tab-button" id="tab-progression" type="button"
-    role="tab" aria-selected="false"
-    aria-controls="panel-progression" data-tab="progression" tabindex="-1">✦ Progression</button>
-</nav>
+  <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="panel-card">
+      <p class="panel-heading">Attribute Overview</p>
 
-<section class="tab-panel" id="panel-overview"
-  role="tabpanel" aria-labelledby="tab-overview">
+      <svg viewBox="0 0 400 365" role="img"
+        aria-label="Six attribute radar chart from 0 to 100">
+        <g id="chart"></g>
+      </svg>
+    </div>
+  </section>
 
-  <div class="panel-card">
-    <p class="panel-heading">Attribute Overview</p>
+  <section class="tab-panel" id="panel-skills" role="tabpanel"
+    aria-labelledby="tab-skills" hidden>
+    <div class="panel-card">
+      <p class="panel-heading">♡ YOUR SKILLS ♡</p>
+      <div class="skills-grid" id="skills"></div>
+    </div>
+  </section>
 
-    <svg viewBox="0 0 400 365" role="img"
-      aria-label="Six attribute radar chart from 0 to 100">
-      <g id="chart"></g>
-    </svg>
-  </div>
-</section>
+  <section class="tab-panel" id="panel-progression" role="tabpanel"
+    aria-labelledby="tab-progression" hidden>
+    <div class="panel-card">
+      <p class="panel-heading">✧ YOUR PROGRESSION ✧</p>
+      <div class="progress-grid" id="progression"></div>
+    </div>
+  </section>
 
-<section class="tab-panel" id="panel-skills"
-  role="tabpanel" aria-labelledby="tab-skills" hidden>
-
-  <div class="panel-card">
-    <p class="panel-heading">♡ YOUR SKILLS ♡</p>
-    <div class="skills-grid" id="skills"></div>
-  </div>
-</section>
-
-<section class="tab-panel" id="panel-progression"
-  role="tabpanel" aria-labelledby="tab-progression" hidden>
-
-  <div class="panel-card">
-    <p class="panel-heading">✧ YOUR PROGRESSION ✧</p>
-    <div class="progress-grid" id="progression"></div>
-  </div>
-</section>
-
-<div id="status">Connecting to character data...</div>
-<div class="footer">Every level is a step forward ✨</div>
+  <div id="status">Connecting to character data...</div>
+  <div class="footer">Every level is a step forward ✨</div>
 
 </main>
 
@@ -353,6 +341,7 @@ const MAX_LEVEL = 100;
 
 function point(index, r) {
   const angle = (-90 + index * 60) * Math.PI / 180;
+
   return {
     x: center.x + Math.cos(angle) * r,
     y: center.y + Math.sin(angle) * r
@@ -362,6 +351,7 @@ function point(index, r) {
 function getValues(data) {
   return attributes.map(attribute => {
     const value = Number(data?.[attribute.id]);
+
     return Number.isFinite(value)
       ? Math.min(MAX_LEVEL, Math.max(0, value))
       : 0;
@@ -384,34 +374,36 @@ function drawChart(values) {
       return `${p.x},${p.y}`;
     }).join(" ");
 
-    chart.innerHTML +=
-      `<polygon class="grid-line" points="${ringPoints}"/>`;
+    chart.innerHTML += `<polygon class="grid-line" points="${ringPoints}"/>`;
   }
 
   attributes.forEach((attribute, i) => {
     const end = point(i, radius);
 
-    chart.innerHTML +=
-      `<line class="axis"
+    chart.innerHTML += `
+      <line class="axis"
         x1="${center.x}" y1="${center.y}"
-        x2="${end.x}" y2="${end.y}"/>`;
+        x2="${end.x}" y2="${end.y}"/>
+    `;
 
     const label = point(i, radius + 28);
 
-    chart.innerHTML +=
-      `<text class="axis-label"
+    chart.innerHTML += `
+      <text class="axis-label"
         x="${label.x}" y="${label.y}"
         text-anchor="middle"
-        dominant-baseline="middle">${attribute.id}</text>`;
+        dominant-baseline="middle">${attribute.id}</text>
+    `;
   });
 
   [25, 50, 75, 100].forEach(level => {
     const p = point(0, radius * level / MAX_LEVEL);
 
-    chart.innerHTML +=
-      `<text class="scale-label"
+    chart.innerHTML += `
+      <text class="scale-label"
         x="${p.x + 8}" y="${p.y}"
-        dominant-baseline="middle">${level}</text>`;
+        dominant-baseline="middle">${level}</text>
+    `;
   });
 
   const polygonPoints = values.map((value, i) => {
@@ -419,16 +411,18 @@ function drawChart(values) {
     return `${p.x},${p.y}`;
   }).join(" ");
 
-  chart.innerHTML +=
-    `<polygon class="shape" points="${polygonPoints}"/>`;
+  chart.innerHTML += `
+    <polygon class="shape" points="${polygonPoints}"/>
+  `;
 
   values.forEach((value, i) => {
     const p = point(i, radius * value / MAX_LEVEL);
 
-    chart.innerHTML +=
-      `<circle class="dot"
+    chart.innerHTML += `
+      <circle class="dot"
         cx="${p.x}" cy="${p.y}" r="5"
-        fill="${attributes[i].color}"/>`;
+        fill="${attributes[i].color}"/>
+    `;
   });
 }
 
@@ -443,6 +437,7 @@ function renderSkills(values) {
           <div class="skill-top">
             <span class="skill-dot"
               style="background:${attribute.color}"></span>
+
             <span class="skill-name">${attribute.name}</span>
             <span class="skill-level">Lv. ${value}</span>
           </div>
@@ -464,7 +459,7 @@ function renderProgression(values) {
       const progress = rank.min === 0
         ? 0
         : ((value - rank.min + 1) /
-           (rank.max - rank.min + 1)) * 100;
+          (rank.max - rank.min + 1)) * 100;
 
       const remaining = nextRank
         ? nextRank.min - value
@@ -475,6 +470,7 @@ function renderProgression(values) {
           <div class="skill-top">
             <span class="skill-dot"
               style="background:${attribute.color}"></span>
+
             <span class="skill-name">${attribute.name}</span>
             <span class="skill-level">Lv. ${value}</span>
           </div>
@@ -484,8 +480,7 @@ function renderProgression(values) {
 
           <div class="progress-track">
             <div class="progress-fill"
-              style="width:${progress}%;
-              background:${attribute.color};">
+              style="width:${progress}%; background:${attribute.color};">
             </div>
           </div>
 
@@ -513,9 +508,13 @@ function renderProgression(values) {
 function showTab(tabName, moveFocus = false) {
   document.querySelectorAll(".tab-button").forEach(button => {
     const isActive = button.dataset.tab === tabName;
+
     button.setAttribute("aria-selected", String(isActive));
     button.tabIndex = isActive ? 0 : -1;
-    if (isActive && moveFocus) button.focus();
+
+    if (isActive && moveFocus) {
+      button.focus();
+    }
   });
 
   document.querySelectorAll(".tab-panel").forEach(panel => {
