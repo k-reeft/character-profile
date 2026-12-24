@@ -107,8 +107,8 @@
     .chart-wrap {
       position: relative;
       width: 100%;
-      max-width: 590px;
-      height: 440px;
+      max-width: 650px;
+      height: 490px;
       margin: 0 auto;
     }
 
@@ -231,7 +231,7 @@
       }
 
       .chart-wrap {
-        height: 350px;
+        height: 410px;
       }
 
       .attribute-grid {
@@ -301,6 +301,10 @@
     };
 
     let radarChart = null;
+
+    // Apply the pixel font to every Chart.js text element.
+    Chart.defaults.font.family = '"Press Start 2P"';
+    Chart.defaults.color = "#344979";
 
     // Tab navigation
     document.querySelectorAll(".tab").forEach(button => {
@@ -386,13 +390,26 @@
       const options = {
         responsive: true,
         maintainAspectRatio: false,
+
+        // Extra space prevents outer labels such as STR being clipped.
+        layout: {
+          padding: {
+            top: 35,
+            right: 45,
+            bottom: 35,
+            left: 45
+          }
+        },
+
         animation: {
           duration: 500
         },
+
         plugins: {
           legend: {
             display: false
           },
+
           tooltip: {
             backgroundColor: "#344979",
             titleColor: "#FFFFFF",
@@ -400,16 +417,20 @@
             borderColor: "#D9E7F2",
             borderWidth: 2,
             padding: 12,
+
             titleFont: {
-              family: "Press Start 2P",
+              family: '"Press Start 2P"',
               size: 9
             },
+
             bodyFont: {
-              family: "Press Start 2P",
+              family: '"Press Start 2P"',
               size: 7
             },
+
             callbacks: {
               title: items => items[0].label,
+
               label: context => {
                 const item = data[context.dataIndex];
 
@@ -425,36 +446,55 @@
             }
           }
         },
+
         scales: {
           r: {
             min: 0,
             max: 100,
             beginAtZero: true,
+
             ticks: {
               stepSize: 20,
               showLabelBackdrop: false,
               color: "#344979",
+
               font: {
-                family: "Press Start 2P",
-                size: 7
+                family: '"Press Start 2P"',
+                size: 7,
+                weight: "normal"
               },
+
               callback: value => `${value}%`
             },
+
             grid: {
               circular: false,
               color: "#A0C3DE",
               lineWidth: 1.5
             },
+
             angleLines: {
               color: "#5D6DA5",
               lineWidth: 1.5
             },
+
             pointLabels: {
               color: "#344979",
-              padding: 12,
+              padding: 18,
+
+              // Show each attribute AND its current progress percentage.
+              callback: (label, index) => {
+                const percentage = Math.round(
+                  data[index].progress
+                );
+
+                return `${label} ${percentage}%`;
+              },
+
               font: {
-                family: "Press Start 2P",
-                size: 8
+                family: '"Press Start 2P"',
+                size: 8,
+                weight: "normal"
               }
             }
           }
@@ -490,7 +530,7 @@
           <div class="attribute-info">
             <div>CURRENT SP: ${formatNumber(item.sp)}</div>
             <div>LEVEL START: ${formatNumber(item.currentThreshold)}</div>
-            <div>NEXT LEVEL: ${
+            <div> NEXT LEVEL: ${
               item.nextThreshold === null
                 ? "MAX LEVEL"
                 : formatNumber(item.nextThreshold)
@@ -570,12 +610,19 @@
       } catch (error) {
         console.error("Character data error:", error);
 
-        status.textContent = "UNABLE TO LOAD CHARACTER DATA. CHECK API CONNECTION.";
+        status.textContent =
+          "UNABLE TO LOAD CHARACTER DATA. CHECK API CONNECTION.";
+
         status.classList.remove("ok");
       }
     }
 
-    loadCharacterData();
+    // Wait until the actual pixel font is loaded before drawing the chart.
+    document.fonts.load('8px "Press Start 2P"').then(() => {
+      loadCharacterData();
+    }).catch(() => {
+      loadCharacterData();
+    });
 
     // Automatically refresh Notion data every 60 seconds.
     setInterval(loadCharacterData, 60000);
