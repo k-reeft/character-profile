@@ -3,9 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pomodoro Timer</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Pomodoro</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
 <style>
@@ -15,22 +14,17 @@
   --pale-blue: #F4F8FF;
   --navy: #263568;
   --lavender: #A4B8F0;
-  --soft-lavender: #C9C9F2;
-  --white: #FFFFFF;
-
-  --str: #E99DB8;
-  --dex: #A99BE8;
-  --con: #85C9C5;
-  --int: #829BE8;
+  --pink: #E99DB8;
+  --lilac: #A99BE8;
+  --mint: #85C9C5;
+  --periwinkle: #829BE8;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 18px;
+  padding: 10px;
   background: transparent;
   color: var(--navy);
   font-family: 'Press Start 2P', monospace;
@@ -38,122 +32,124 @@ body {
 
 .widget {
   width: 100%;
-  max-width: 720px;
+  max-width: 470px;
   margin: auto;
-  padding: 20px;
+  padding: 13px;
   background: var(--light-blue);
-  border: 5px solid var(--navy);
-  box-shadow: 7px 7px 0 var(--navy);
+  border: 4px solid var(--navy);
+  box-shadow: 5px 5px 0 var(--navy);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 4px solid var(--navy);
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--navy);
 }
 
-.header-title {
-  font-size: 13px;
+.title {
+  font-size: 10px;
   line-height: 1.8;
 }
 
-.level-label {
-  font-size: 8px;
+.level {
+  padding: 7px;
   background: var(--lavender);
-  border: 3px solid var(--navy);
-  padding: 9px;
+  border: 2px solid var(--navy);
+  font-size: 7px;
 }
 
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin: 22px 0;
+  gap: 6px;
+  margin: 13px 0;
 }
 
 .tab {
-  font-family: inherit;
-  font-size: 9px;
-  line-height: 1.8;
-  color: var(--navy);
+  padding: 9px 3px;
   background: #D3E2F3;
-  border: 3px solid var(--navy);
-  padding: 13px 5px;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: 2px 2px 0 var(--navy);
+  font: inherit;
+  font-size: 7px;
+  line-height: 1.8;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--navy);
 }
 
 .tab.active {
   background: #6678B6;
   color: white;
+  box-shadow: none;
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--navy);
 }
 
 .timer-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 10px 12px;
   background: var(--pale-blue);
-  border: 4px solid var(--navy);
-  padding: 25px 12px;
-  text-align: center;
-  box-shadow: 5px 5px 0 var(--navy);
+  border: 3px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
 }
 
 .mode-label {
-  font-size: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
+  font-size: 8px;
   line-height: 1.8;
+  text-align: center;
 }
 
 .timer {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  font-size: clamp(35px, 10vw, 65px);
-  letter-spacing: 2px;
-  margin: 12px 0 25px;
+  gap: 7px;
+  margin-bottom: 12px;
+  font-size: clamp(32px, 8vw, 43px);
   font-variant-numeric: tabular-nums;
 }
 
 .time-box {
+  min-width: 78px;
+  padding: 9px 7px;
   background: #D3E2F3;
-  border: 4px solid var(--navy);
-  padding: 17px 12px;
-  min-width: 105px;
-  box-shadow: 4px 4px 0 var(--navy);
+  border: 3px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
+  text-align: center;
 }
 
 .colon {
-  font-size: 42px;
+  font-size: 28px;
 }
 
 .status {
-  font-size: 9px;
-  min-height: 20px;
+  min-height: 14px;
+  font-size: 7px;
   line-height: 1.8;
+  text-align: center;
 }
 
 .controls {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
+  gap: 9px;
+  margin-top: 12px;
 }
 
 .control {
-  width: 52px;
-  height: 52px;
-  border: 3px solid var(--navy);
+  width: 39px;
+  height: 39px;
   background: var(--light-blue);
   color: var(--navy);
-  font-size: 19px;
-  font-family: inherit;
+  border: 2px solid var(--navy);
+  box-shadow: 2px 2px 0 var(--navy);
+  font: inherit;
+  font-size: 14px;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--navy);
 }
 
 .control.primary {
@@ -162,153 +158,148 @@ body {
 }
 
 .control:active {
-  transform: translate(3px, 3px);
+  transform: translate(2px, 2px);
   box-shadow: none;
 }
 
 .sessions {
-  margin-top: 25px;
-  padding: 18px 10px;
-  border: 4px solid var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 13px;
+  padding: 11px;
   background: #DCEAF8;
-  text-align: center;
+  border: 3px solid var(--navy);
 }
 
-.section-title {
-  font-size: 10px;
+.session-heading {
+  font-size: 7px;
   line-height: 1.8;
-  margin-bottom: 17px;
+}
+
+.session-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
 .session-dots {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 17px;
+  gap: 7px;
 }
 
 .dot {
-  width: 25px;
-  height: 25px;
-  border: 3px solid var(--navy);
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--navy);
   border-radius: 50%;
-  background: var(--white);
-  transition: background 0.2s;
+  background: white;
 }
 
-.dot.done:nth-child(1) { background: var(--str); }
-.dot.done:nth-child(2) { background: var(--dex); }
-.dot.done:nth-child(3) { background: var(--con); }
-.dot.done:nth-child(4) { background: var(--int); }
+.dot.done:nth-child(1) { background: var(--pink); }
+.dot.done:nth-child(2) { background: var(--lilac); }
+.dot.done:nth-child(3) { background: var(--mint); }
+.dot.done:nth-child(4) { background: var(--periwinkle); }
 
 .dot.current {
-  outline: 3px dashed var(--navy);
-  outline-offset: 4px;
+  outline: 2px dashed var(--navy);
+  outline-offset: 2px;
 }
 
 .session-count {
-  margin-top: 17px;
-  font-size: 9px;
-  line-height: 1.8;
+  font-size: 7px;
+  white-space: nowrap;
 }
 
 .settings {
-  margin-top: 18px;
-  border: 4px solid var(--navy);
-  background: #DCEAF8;
-  padding: 15px;
+  margin-top: 12px;
 }
 
 .settings-toggle {
   width: 100%;
-  font-family: inherit;
-  font-size: 10px;
-  color: var(--navy);
+  padding: 10px;
   background: var(--lavender);
-  border: 3px solid var(--navy);
-  padding: 13px;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: 2px 2px 0 var(--navy);
+  font: inherit;
+  font-size: 8px;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--navy);
 }
 
 .settings-content {
   display: none;
-  padding-top: 17px;
+  margin-top: 9px;
+  padding: 10px;
+  background: #DCEAF8;
+  border: 3px solid var(--navy);
 }
 
-.settings-content.open {
-  display: block;
-}
+.settings-content.open { display: block; }
 
 .setting-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin: 15px 0;
-  font-size: 9px;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 7px;
   line-height: 1.8;
 }
 
 .setting-row input {
-  width: 85px;
-  padding: 10px 5px;
+  width: 65px;
+  padding: 7px 3px;
   background: white;
-  border: 3px solid var(--navy);
+  border: 2px solid var(--navy);
   color: var(--navy);
-  font-family: inherit;
-  font-size: 12px;
+  font: inherit;
+  font-size: 9px;
   text-align: center;
 }
 
 .apply-button {
   width: 100%;
-  margin-top: 10px;
-  padding: 13px;
-  font-family: inherit;
-  font-size: 9px;
+  padding: 10px;
   background: #6678B6;
   color: white;
-  border: 3px solid var(--navy);
+  border: 2px solid var(--navy);
+  font: inherit;
+  font-size: 8px;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--navy);
 }
 
 .footer {
-  margin-top: 18px;
+  margin-top: 12px;
   text-align: center;
-  font-size: 8px;
-  line-height: 2;
+  font-size: 7px;
+  line-height: 1.8;
 }
 
-@media(max-width: 420px) {
-  body { padding: 8px; }
-  .widget { padding: 12px; }
-  .header-title { font-size: 10px; }
-  .level-label { font-size: 7px; }
-  .tab { font-size: 7px; }
-  .time-box { min-width: 75px; padding: 13px 5px; }
-  .timer { gap: 6px; }
-  .colon { font-size: 30px; }
-  .setting-row { font-size: 7px; }
-  .session-dots { gap: 13px; }
+@media(max-width: 350px) {
+  .widget { padding: 9px; }
+  .session-heading { font-size: 6px; }
+  .session-count { font-size: 6px; }
+  .session-dots { gap: 5px; }
+  .dot { width: 13px; height: 13px; }
+  .time-box { min-width: 65px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="widget">
 
   <div class="header">
-    <div class="header-title">✦ POMODORO ✦<br>STUDY QUEST</div>
-    <div class="level-label">FOCUS MODE</div>
+    <div class="title">✦ POMODORO ✦</div>
+    <div class="level">FOCUS MODE</div>
   </div>
 
   <div class="tabs">
     <button class="tab active" data-mode="study">STUDY</button>
-    <button class="tab" data-mode="short">SHORT<br>BREAK</button>
-    <button class="tab" data-mode="long">LONG<br>BREAK</button>
+    <button class="tab" data-mode="short">SHORT BREAK</button>
+    <button class="tab" data-mode="long">LONG BREAK</button>
   </div>
 
   <div class="timer-panel">
@@ -324,29 +315,27 @@ body {
 
     <div class="controls">
       <button class="control primary" id="startBtn" title="Start or pause">▶</button>
-      <button class="control" id="resetBtn" title="Reset everything">↺</button>
-      <button class="control" id="skipBtn" title="Skip current session">»</button>
+      <button class="control" id="resetBtn" title="Reset all">↺</button>
+      <button class="control" id="skipBtn" title="Skip session">»</button>
     </div>
   </div>
 
   <div class="sessions">
-    <div class="section-title">YOUR STUDY SESSIONS</div>
-
-    <div class="session-dots" id="sessionDots">
-      <div class="dot current"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-    </div>
-
-    <div class="session-count" id="sessionCount">
-      0 / 4 COMPLETED
+    <div class="session-heading">SESSIONS</div>
+    <div class="session-right">
+      <div class="session-dots">
+        <div class="dot current"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <div class="session-count" id="sessionCount">0/4</div>
     </div>
   </div>
 
   <div class="settings">
     <button class="settings-toggle" id="settingsToggle">
-      ⚙ EDIT TIMER SETTINGS
+      ⚙ TIMER SETTINGS
     </button>
 
     <div class="settings-content" id="settingsContent">
@@ -365,24 +354,15 @@ body {
         <input id="longInput" type="number" min="1" max="120" value="15">
       </div>
 
-      <button class="apply-button" id="applyBtn">
-        SAVE SETTINGS
-      </button>
+      <button class="apply-button" id="applyBtn">SAVE SETTINGS</button>
     </div>
   </div>
 
-  <div class="footer">
-    ✦ ONE QUEST AT A TIME ✦
-  </div>
-
+  <div class="footer">✦ ONE QUEST AT A TIME ✦</div>
 </div>
 
 <script>
-const durations = {
-  study: 25,
-  short: 5,
-  long: 15
-};
+const durations = { study: 25, short: 5, long: 15 };
 
 const labels = {
   study: "✦ TIME TO FOCUS ✦",
@@ -404,11 +384,8 @@ const modeLabel = document.getElementById("modeLabel");
 const dots = document.querySelectorAll(".dot");
 
 function render() {
-  const mins = Math.floor(remaining / 60);
-  const secs = remaining % 60;
-
-  minutesDisplay.textContent = String(mins).padStart(2, "0");
-  secondsDisplay.textContent = String(secs).padStart(2, "0");
+  minutesDisplay.textContent = String(Math.floor(remaining / 60)).padStart(2, "0");
+  secondsDisplay.textContent = String(remaining % 60).padStart(2, "0");
 
   modeLabel.textContent = labels[mode];
   startBtn.textContent = running ? "Ⅱ" : "▶";
@@ -419,14 +396,11 @@ function render() {
 
   dots.forEach((dot, index) => {
     dot.classList.toggle("done", index < completedSessions);
-    dot.classList.toggle(
-      "current",
-      mode === "study" && index === completedSessions
-    );
+    dot.classList.toggle("current", mode === "study" && index === completedSessions);
   });
 
   document.getElementById("sessionCount").textContent =
-    `${completedSessions} / 4 COMPLETED`;
+    completedSessions + "/4";
 }
 
 function stopTimer() {
@@ -476,7 +450,7 @@ function completeMode() {
 
     if (completedSessions === 4) {
       mode = "long";
-      statusDisplay.textContent = "FOUR SESSIONS! LONG BREAK UNLOCKED!";
+      statusDisplay.textContent = "LONG BREAK UNLOCKED!";
     } else {
       mode = "short";
       statusDisplay.textContent = "STUDY COMPLETE! BREAK TIME!";
@@ -495,7 +469,7 @@ function resetAll() {
   completedSessions = 0;
   mode = "study";
   remaining = durations.study * 60;
-  statusDisplay.textContent = "ALL RESET! READY FOR A NEW QUEST?";
+  statusDisplay.textContent = "READY FOR A NEW QUEST!";
   render();
 }
 
@@ -526,23 +500,22 @@ document.getElementById("settingsToggle").addEventListener("click", () => {
 });
 
 document.getElementById("applyBtn").addEventListener("click", () => {
-  const study = Number(document.getElementById("studyInput").value);
-  const short = Number(document.getElementById("shortInput").value);
-  const long = Number(document.getElementById("longInput").value);
+  const values = {
+    study: Number(document.getElementById("studyInput").value),
+    short: Number(document.getElementById("shortInput").value),
+    long: Number(document.getElementById("longInput").value)
+  };
 
   if (
-    !Number.isInteger(study) || study < 1 || study > 180 ||
-    !Number.isInteger(short) || short < 1 || short > 60 ||
-    !Number.isInteger(long) || long < 1 || long > 120
+    !Number.isInteger(values.study) || values.study < 1 || values.study > 180 ||
+    !Number.isInteger(values.short) || values.short < 1 || values.short > 60 ||
+    !Number.isInteger(values.long) || values.long < 1 || values.long > 120
   ) {
     alert("Please enter valid whole-minute durations.");
     return;
   }
 
-  durations.study = study;
-  durations.short = short;
-  durations.long = long;
-
+  Object.assign(durations, values);
   stopTimer();
   remaining = durations[mode] * 60;
   statusDisplay.textContent = "SETTINGS SAVED!";
@@ -551,6 +524,5 @@ document.getElementById("applyBtn").addEventListener("click", () => {
 
 render();
 </script>
-
 </body>
 </html>
