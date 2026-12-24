@@ -2,826 +2,990 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Character Stats</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisa's Character Statistics</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
-  <style>
-    :root {
-      --pale-blue: #D9E7F2;
-      --light-blue: #B3CFE5;
-      --soft-blue: #A0C3DE;
-      --blue: #5F9BCA;
-      --purple-blue: #5D6DA5;
-      --dark-blue: #344979;
-      --lavender: #C6C6E8;
-      --pink: #F7E5EB;
-      --white: #FFFFFF;
-      --ink: #344979;
-      --pixel-font: "Press Start 2P", monospace;
-    }
+<style>
+:root {
+  --pink: #F5B6E9;
+  --light-pink: #FCE4F8;
+  --pale-pink: #FFF0FC;
+  --navy: #20105E;
+  --lavender: #9BA9F0;
+  --soft-lavender: #C6C9F5;
+  --white: #FFFFFF;
 
-    * {
-      box-sizing: border-box;
-    }
+  --str: #F28FA8;
+  --dex: #A98BE8;
+  --con: #75C9B5;
+  --int: #829BE8;
+  --wis: #E9B96E;
+  --cha: #E6A0D4;
+}
 
-    body {
-      margin: 0;
-      padding: 18px;
-      background: var(--pale-blue);
-      color: var(--ink);
-      font-family: var(--pixel-font);
-      font-size: 8px;
-      line-height: 1.9;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    button {
-      font-family: var(--pixel-font);
-    }
+body {
+  margin: 0;
+  padding: 10px;
+  background: var(--navy);
+  color: var(--navy);
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  line-height: 1.9;
+}
 
-    .container {
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-    }
+button {
+  font-family: inherit;
+}
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
+.shell {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  background: var(--light-pink);
+  border: 5px solid var(--pink);
+  padding: 9px;
+}
 
-    .tab {
-      flex: 1;
-      min-height: 44px;
-      padding: 10px 6px;
-      border: 3px solid var(--dark-blue);
-      background: var(--white);
-      color: var(--dark-blue);
-      font-size: 8px;
-      cursor: pointer;
-      box-shadow: 4px 4px 0 var(--dark-blue);
-      transition: transform 0.1s, box-shadow 0.1s;
-    }
+/* HEADER */
 
-    .tab.active {
-      background: var(--dark-blue);
-      color: var(--white);
-    }
+.header {
+  min-height: 90px;
+  background: var(--pink);
+  border: 3px solid var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
 
-    .tab:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0 var(--dark-blue);
-    }
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
 
-    .panel {
-      display: none;
-    }
+.header-icon {
+  font-size: 27px;
+}
 
-    .panel.active {
-      display: block;
-    }
+.header-title {
+  font-size: clamp(13px, 2.4vw, 27px);
+  overflow-wrap: anywhere;
+}
 
-    .section {
-      margin-bottom: 22px;
-      padding: 20px;
-      background: var(--white);
-      border: 3px solid var(--dark-blue);
-      box-shadow: 5px 5px 0 var(--dark-blue);
-    }
+.header-right {
+  color: var(--lavender);
+  font-size: clamp(9px, 1.5vw, 17px);
+  text-align: right;
+}
 
-    .section-title {
-      margin: 0 0 20px;
-      font-size: 12px;
-      line-height: 1.9;
-      text-align: center;
-      color: var(--dark-blue);
-    }
+/* NAVIGATION */
 
-    .character-card {
-      margin-bottom: 18px;
-      padding: 18px;
-      border: 3px solid var(--dark-blue);
-      background: var(--pink);
-      box-shadow: 4px 4px 0 var(--dark-blue);
-    }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
 
-    .character-avatar {
-      display: block;
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 12px;
-      object-fit: cover;
-      image-rendering: pixelated;
-      border: 3px solid var(--dark-blue);
-      box-shadow: 4px 4px 0 var(--dark-blue);
-      background: var(--white);
-    }
+.tab {
+  min-height: 54px;
+  padding: 10px 5px;
+  background: var(--pale-pink);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+  font-size: 8px;
+  cursor: pointer;
+}
 
-    .character-name {
-      margin: 0 0 10px;
-      font-size: 11px;
-      text-align: center;
-      overflow-wrap: anywhere;
-    }
+.tab.active {
+  background: var(--pink);
+  color: var(--navy);
+  box-shadow: 2px 2px 0 var(--navy);
+  transform: translate(2px, 2px);
+}
 
-    .character-title {
-      margin-bottom: 16px;
-      color: var(--purple-blue);
-      font-size: 8px;
-      text-align: center;
-    }
+.tab:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--navy);
+}
 
-    .character-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
-      margin-bottom: 16px;
-    }
+/* MAIN PANEL */
 
-    .character-stat {
-      min-width: 0;
-      padding: 10px 6px;
-      border: 2px solid var(--dark-blue);
-      background: var(--white);
-      text-align: center;
-      overflow-wrap: anywhere;
-    }
+.panel {
+  display: none;
+  min-height: 650px;
+  padding: 18px;
+  background: var(--pale-pink);
+  border: 4px solid var(--navy);
+}
 
-    .character-stat-label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 6px;
-      line-height: 1.8;
-    }
+.panel.active {
+  display: block;
+}
 
-    .character-stat-value {
-      display: block;
-      font-size: 9px;
-      line-height: 1.8;
-    }
+.panel-heading {
+  font-size: 15px;
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--navy);
+}
 
-    .xp-heading {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 7px;
-    }
+/* OVERVIEW */
 
-    .xp-track {
-      height: 17px;
-      margin: 10px 0 7px;
-      overflow: hidden;
-      border: 2px solid var(--dark-blue);
-      background: var(--white);
-    }
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+  gap: 22px;
+}
 
-    .xp-fill {
-      height: 100%;
-      background: #A98BE8;
-      border-right: 2px solid var(--dark-blue);
-      transition: width 0.4s ease;
-    }
+.portrait-column {
+  min-width: 0;
+}
 
-    .xp-caption {
-      font-size: 6px;
-      text-align: center;
-    }
+.portrait-frame {
+  padding: 9px;
+  border: 4px solid var(--navy);
+  background: var(--pink);
+  box-shadow: 5px 5px 0 var(--navy);
+}
 
-    .chart-toggle {
-      display: block;
-      width: 100%;
-      min-height: 42px;
-      margin: 0 auto 16px;
-      padding: 9px;
-      border: 3px solid var(--dark-blue);
-      background: var(--lavender);
-      color: var(--dark-blue);
-      box-shadow: 4px 4px 0 var(--dark-blue);
-      font-size: 7px;
-      cursor: pointer;
-    }
+.avatar {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  object-fit: cover;
+  image-rendering: pixelated;
+  border: 3px solid var(--navy);
+  background: var(--light-pink);
+}
 
-    .chart-toggle:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0 var(--dark-blue);
-    }
+.character-name {
+  text-align: center;
+  font-size: 16px;
+  margin: 18px 0 8px;
+  overflow-wrap: anywhere;
+}
 
-    .chart-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 650px;
-      height: 490px;
-      margin: 0 auto;
-    }
+.character-title {
+  text-align: center;
+  color: #788DDC;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
 
-    .attribute-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+.info-column {
+  min-width: 0;
+}
 
-    .attribute-card {
-      min-width: 0;
-      padding: 15px;
-      border: 3px solid var(--dark-blue);
-      background: var(--pale-blue);
-      box-shadow: 3px 3px 0 var(--dark-blue);
-    }
+.info-heading {
+  font-size: 12px;
+  margin: 0 0 18px;
+}
 
-    .attribute-heading {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
+.stat-list {
+  display: grid;
+  gap: 15px;
+}
 
-    .attribute-dot {
-      width: 13px;
-      height: 13px;
-      flex: 0 0 13px;
-      border: 2px solid var(--dark-blue);
-    }
+.stat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  font-size: clamp(8px, 1.1vw, 12px);
+}
 
-    .attribute-name {
-      font-size: 10px;
-      color: var(--dark-blue);
-    }
+.stat-value {
+  color: #829BE8;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
 
-    .attribute-level {
-      margin-bottom: 10px;
-      font-size: 8px;
-    }
+.info-divider {
+  height: 3px;
+  background: var(--navy);
+  margin: 23px 0;
+}
 
-    .attribute-info {
-      display: grid;
-      gap: 7px;
-      font-size: 7px;
-      overflow-wrap: anywhere;
-    }
+.xp-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+}
 
-    .progress-track {
-      width: 100%;
-      height: 15px;
-      margin: 12px 0;
-      overflow: hidden;
-      border: 2px solid var(--dark-blue);
-      background: var(--white);
-    }
+.bar {
+  height: 22px;
+  margin: 10px 0;
+  padding: 3px;
+  border: 3px solid var(--navy);
+  background: var(--white);
+}
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.4s ease;
-      border-right: 2px solid var(--dark-blue);
-    }
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--pink);
+  transition: width 0.4s;
+}
 
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 7px;
-    }
+.xp-caption {
+  font-size: 8px;
+  color: #829BE8;
+  text-align: right;
+}
 
-    .status {
-      padding: 12px;
-      margin-bottom: 15px;
-      border: 2px solid var(--dark-blue);
-      background: var(--pink);
-      text-align: center;
-      font-size: 7px;
-      overflow-wrap: anywhere;
-    }
+.wallet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
 
-    .status.ok {
-      background: var(--light-blue);
-    }
+.wallet-card {
+  min-width: 0;
+  padding: 12px 8px;
+  border: 3px solid var(--navy);
+  background: var(--pink);
+  text-align: center;
+}
 
-    .empty {
-      padding: 25px 10px;
-      border: 2px dashed var(--dark-blue);
-      text-align: center;
-      font-size: 8px;
-    }
+.wallet-label {
+  display: block;
+  font-size: 7px;
+  margin-bottom: 10px;
+}
 
-    .hidden {
-      display: none !important;
-    }
+.wallet-value {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
 
-    @media (max-width: 600px) {
-      body {
-        padding: 12px;
-        font-size: 7px;
-      }
+/* SKILLS */
 
-      .tabs {
-        gap: 5px;
-      }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 
-      .tab {
-        min-height: 48px;
-        padding: 8px 3px;
-        font-size: 6px;
-        line-height: 1.8;
-      }
+.skill-card {
+  min-width: 0;
+  padding: 16px;
+  border: 3px solid var(--navy);
+  background: var(--light-pink);
+  box-shadow: 4px 4px 0 var(--navy);
+}
 
-      .section {
-        padding: 13px;
-      }
+.skill-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 12px;
+}
 
-      .character-card {
-        padding: 13px;
-      }
+.skill-dot {
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--navy);
+  flex-shrink: 0;
+}
 
-      .character-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+.skill-level {
+  font-size: 8px;
+  margin-bottom: 12px;
+}
 
-      .character-stat-label {
-        font-size: 5px;
-      }
+.skill-progress {
+  height: 17px;
+  border: 3px solid var(--navy);
+  background: var(--white);
+  padding: 2px;
+  margin-bottom: 12px;
+}
 
-      .character-stat-value {
-        font-size: 8px;
-      }
+.skill-progress-fill {
+  height: 100%;
+  width: 0%;
+}
 
-      .section-title {
-        font-size: 9px;
-      }
+.skill-details {
+  font-size: 7px;
+  display: grid;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
 
-      .chart-wrap {
-        height: 410px;
-      }
+/* GRAPH */
 
-      .attribute-grid {
-        grid-template-columns: 1fr;
-      }
+.graph-container {
+  width: 100%;
+  max-width: 780px;
+  height: 540px;
+  margin: 0 auto;
+  position: relative;
+}
 
-      .attribute-name {
-        font-size: 9px;
-      }
+.graph-description {
+  text-align: center;
+  font-size: 8px;
+  color: #829BE8;
+  margin-bottom: 18px;
+}
 
-      .attribute-info {
-        font-size: 7px;
-      }
-    }
-  </style>
+/* PROGRESS */
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.progress-card {
+  min-width: 0;
+  padding: 16px;
+  border: 3px solid var(--navy);
+  background: var(--light-pink);
+  box-shadow: 4px 4px 0 var(--navy);
+}
+
+.progress-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+}
+
+.progress-card-percent {
+  color: #829BE8;
+}
+
+.progress-card-track {
+  height: 19px;
+  border: 3px solid var(--navy);
+  padding: 2px;
+  background: var(--white);
+  margin: 13px 0;
+}
+
+.progress-card-fill {
+  height: 100%;
+}
+
+.progress-card-details {
+  font-size: 7px;
+  display: grid;
+  gap: 7px;
+}
+
+/* STATUS */
+
+.status {
+  margin-top: 13px;
+  padding: 12px;
+  border: 3px solid var(--navy);
+  background: var(--pink);
+  text-align: center;
+  font-size: 7px;
+  overflow-wrap: anywhere;
+}
+
+.status.ok {
+  background: var(--soft-lavender);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  body {
+    padding: 5px;
+    font-size: 8px;
+  }
+
+  .shell {
+    padding: 5px;
+    border-width: 3px;
+  }
+
+  .header {
+    min-height: 65px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .header-left {
+    gap: 8px;
+  }
+
+  .header-icon {
+    font-size: 17px;
+  }
+
+  .header-title {
+    font-size: 10px;
+  }
+
+  .header-right {
+    font-size: 7px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .tab {
+    min-height: 45px;
+    font-size: 7px;
+  }
+
+  .panel {
+    padding: 12px;
+    min-height: 500px;
+  }
+
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait-frame {
+    max-width: 400px;
+    margin: auto;
+  }
+
+  .avatar {
+    aspect-ratio: 1 / 1;
+  }
+
+  .info-column {
+    margin-top: 10px;
+  }
+
+  .skills-grid,
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-container {
+    height: 410px;
+  }
+
+  .stat-row {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wallet {
+    grid-template-columns: 1fr;
+  }
+
+  .header-right {
+    display: none;
+  }
+
+  .panel-heading {
+    font-size: 11px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
+<div class="shell">
 
-    <nav class="tabs">
-      <button class="tab active" data-tab="overview">♡ OVERVIEW</button>
-      <button class="tab" data-tab="skills">✧ SKILLS</button>
-      <button class="tab" data-tab="progress">✦ PROGRESS</button>
-    </nav>
+  <header class="header">
+    <div class="header-left">
+      <span class="header-icon">✿</span>
+      <span class="header-title">LISA</span>
+    </div>
+    <div class="header-right">CHARACTER STATISTICS</div>
+  </header>
 
-    <section id="overview" class="panel active">
-      <div class="section">
-        <h1 class="section-title">CHARACTER STATUS</h1>
-        <div id="characterCard" class="character-card">
-          <div class="empty">LOADING CHARACTER...</div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">♡ OVERVIEW</button>
+    <button class="tab" data-tab="skills">✧ SKILLS</button>
+    <button class="tab" data-tab="graph">◇ SPIDER GRAPH</button>
+    <button class="tab" data-tab="progress">✦ PROGRESS</button>
+  </nav>
+
+  <!-- OVERVIEW TAB -->
+
+  <section class="panel active" id="overview">
+    <h1 class="panel-heading">CHARACTER PROFILE</h1>
+
+    <div class="overview-layout">
+
+      <div class="portrait-column">
+        <div class="portrait-frame">
+          <img
+            class="avatar"
+            src="character-avatar.webp"
+            alt="Lisa's character portrait"
+          >
+        </div>
+
+        <div class="character-name">LISA</div>
+        <div class="character-title" id="characterTitle">
+          LEVEL 0: STARDUST
         </div>
       </div>
 
-      <div class="section">
-        <h2 class="section-title">ATTRIBUTE OVERVIEW</h2>
-        <button id="chartToggle" class="chart-toggle" type="button"
-          aria-expanded="true" aria-controls="chartWrap">
-          ✧ HIDE SPIDER GRAPH ✧
-        </button>
-        <div id="chartWrap" class="chart-wrap">
-          <canvas id="radarChart"></canvas>
-        </div>
-      </div>
-    </section>
+      <div class="info-column">
+        <h2 class="info-heading">CHARACTER STATISTICS</h2>
 
-    <section id="skills" class="panel">
-      <div class="section">
-        <h2 class="section-title">YOUR ATTRIBUTES</h2>
-        <div id="skillsGrid" class="attribute-grid"></div>
-      </div>
-    </section>
-
-    <section id="progress" class="panel">
-      <div class="section">
-        <h2 class="section-title">LEVEL PROGRESSION</h2>
-        <div id="progressGrid" class="attribute-grid"></div>
-      </div>
-    </section>
-
-    <div id="status" class="status">CONNECTING TO CHARACTER DATA...</div>
-
-  </main>
-
-  <script>
-    const API_URL =
-      "https://character-profile-api.bobodechihuahua.workers.dev/";
-
-    const SKILLS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
-
-    const SKILL_COLORS = {
-      STR: "#F28FA8",
-      DEX: "#A98BE8",
-      CON: "#75C9B5",
-      INT: "#829BE8",
-      WIS: "#E9B96E",
-      CHA: "#E6A0D4"
-    };
-
-    let radarChart = null;
-
-    Chart.defaults.font.family = '"Press Start 2P"';
-    Chart.defaults.color = "#344979";
-
-    // Tab navigation
-    document.querySelectorAll(".tab").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(tab =>
-          tab.classList.remove("active")
-        );
-
-        document.querySelectorAll(".panel").forEach(panel =>
-          panel.classList.remove("active")
-        );
-
-        button.classList.add("active");
-
-        document.getElementById(button.dataset.tab)
-          .classList.add("active");
-
-        if (radarChart) {
-          radarChart.resize();
-        }
-      });
-    });
-
-    function getSkillData(skill, response) {
-      const details = response.details?.[skill] || {};
-
-      const sp = Number(details.sp ?? 0);
-      const level = Number(details.level ?? response.stats?.[skill] ?? 0);
-      const currentThreshold = Number(details.currentThreshold ?? 0);
-
-      const nextThreshold =
-        details.nextThreshold === null ||
-        details.nextThreshold === undefined
-          ? null
-          : Number(details.nextThreshold);
-
-      const remaining =
-        details.spRemaining === undefined
-          ? (nextThreshold === null ? 0 : Math.max(0, nextThreshold - sp))
-          : Number(details.spRemaining);
-
-      const progress =
-        nextThreshold === null
-          ? 100
-          : Math.min(100, Math.max(0, Number(details.progress ?? 0)));
-
-      return {
-        skill,
-        sp,
-        level,
-        currentThreshold,
-        nextThreshold,
-        remaining,
-        progress
-      };
-    }
-
-    function formatNumber(value) {
-      return Math.round(Number(value) || 0).toLocaleString("en-US");
-    }
-
-    function renderCharacter(character) {
-      const card = document.getElementById("characterCard");
-      const level = Number(character.level ?? 0);
-      const totalXp = Number(character.totalXp ?? 0);
-      const xpProgress = Math.min(100, Math.max(0, Number(character.xpProgress ?? 0)));
-      const xpRemaining = Number(character.xpRemaining ?? 0);
-      const nextThreshold = character.nextXpThreshold;
-
-      card.innerHTML = `
-        <img class="character-avatar" src="character-avatar.webp" alt="Lisa's character portrait">
-        <h2 class="character-name">✧ LISA ✧</h2>
-        <div class="character-title">${character.title || "Adventurer"}</div>
-
-        <div class="character-stats">
-          <div class="character-stat">
-            <span class="character-stat-label">LEVEL</span>
-            <span class="character-stat-value">${formatNumber(level)}</span>
+        <div class="stat-list">
+          <div class="stat-row">
+            <span>LEVEL</span>
+            <span class="stat-value" id="levelValue">0</span>
           </div>
-          <div class="character-stat">
-            <span class="character-stat-label">TOTAL XP</span>
-            <span class="character-stat-value">${formatNumber(totalXp)}</span>
+
+          <div class="stat-row">
+            <span>TOTAL XP</span>
+            <span class="stat-value" id="totalXpValue">0</span>
           </div>
-          <div class="character-stat">
-            <span class="character-stat-label">COINS LEFT</span>
-            <span class="character-stat-value">🪙 ${formatNumber(character.coinsLeft)}</span>
-          </div>
-          <div class="character-stat">
-            <span class="character-stat-label">COINS SPENT</span>
-            <span class="character-stat-value">🪙 ${formatNumber(character.coinsSpent)}</span>
+
+          <div class="stat-row">
+            <span>XP TO NEXT LEVEL</span>
+            <span class="stat-value" id="xpRemainingValue">0</span>
           </div>
         </div>
 
-        <div class="xp-heading">
+        <div class="info-divider"></div>
+
+        <div class="xp-title">
           <span>XP PROGRESS</span>
-          <span>${Math.round(xpProgress)}%</span>
+          <span id="xpPercent">0%</span>
         </div>
-        <div class="xp-track">
-          <div class="xp-fill" style="width:${xpProgress}%"></div>
+
+        <div class="bar">
+          <div class="bar-fill" id="xpBar"></div>
         </div>
-        <div class="xp-caption">
-          ${nextThreshold === null
-            ? "MAX LEVEL REACHED"
-            : `${formatNumber(xpRemaining)} XP TO LEVEL ${level + 1}`}
+
+        <div class="xp-caption" id="xpCaption">
+          LEVEL 0
         </div>
-      `;
+
+        <div class="info-divider"></div>
+
+        <h2 class="info-heading">WALLET</h2>
+
+        <div class="wallet">
+          <div class="wallet-card">
+            <span class="wallet-label">COINS LEFT</span>
+            <span class="wallet-value" id="coinsLeft">🪙 0</span>
+          </div>
+
+          <div class="wallet-card">
+            <span class="wallet-label">COINS SPENT</span>
+            <span class="wallet-value" id="coinsSpent">🪙 0</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS TAB -->
+
+  <section class="panel" id="skills">
+    <h1 class="panel-heading">ATTRIBUTE SKILLS</h1>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <!-- SPIDER GRAPH TAB -->
+
+  <section class="panel" id="graph">
+    <h1 class="panel-heading">ATTRIBUTE GRAPH</h1>
+    <p class="graph-description">
+      YOUR SIX CHARACTER ATTRIBUTES
+    </p>
+
+    <div class="graph-container">
+      <canvas id="radarChart"></canvas>
+    </div>
+  </section>
+
+  <!-- PROGRESS TAB -->
+
+  <section class="panel" id="progress">
+    <h1 class="panel-heading">SKILL PROGRESSION</h1>
+    <div class="progress-grid" id="progressGrid"></div>
+  </section>
+
+  <div class="status" id="status">
+    CONNECTING TO CHARACTER DATA...
+  </div>
+
+</div>
+
+<script>
+const API_URL =
+  "https://character-profile-api.bobodechihuahua.workers.dev/";
+
+const SKILLS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
+
+const COLORS = {
+  STR: "#F28FA8",
+  DEX: "#A98BE8",
+  CON: "#75C9B5",
+  INT: "#829BE8",
+  WIS: "#E9B96E",
+  CHA: "#E6A0D4"
+};
+
+let radarChart = null;
+
+Chart.defaults.font.family = '"Press Start 2P"';
+Chart.defaults.color = "#20105E";
+
+/* TAB NAVIGATION */
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab =>
+      tab.classList.remove("active")
+    );
+
+    document.querySelectorAll(".panel").forEach(panel =>
+      panel.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    document.getElementById(button.dataset.tab)
+      .classList.add("active");
+
+    if (button.dataset.tab === "graph" && radarChart) {
+      requestAnimationFrame(() => radarChart.resize());
     }
+  });
+});
 
-    // Show or hide the spider graph.
-    const chartToggle = document.getElementById("chartToggle");
-    const chartWrap = document.getElementById("chartWrap");
+/* NUMBER FORMAT */
 
-    chartToggle.addEventListener("click", () => {
-      const isVisible = !chartWrap.classList.contains("hidden");
-      chartWrap.classList.toggle("hidden", isVisible);
-      chartToggle.textContent = isVisible
-        ? "✧ SHOW SPIDER GRAPH ✧"
-        : "✧ HIDE SPIDER GRAPH ✧";
-      chartToggle.setAttribute("aria-expanded", String(!isVisible));
+function number(value) {
+  return Math.round(Number(value) || 0).toLocaleString("en-US");
+}
 
-      if (!isVisible && radarChart) {
-        requestAnimationFrame(() => radarChart.resize());
-      }
-    });
+/* SKILL DATA */
 
-    function renderChart(data) {
-      const canvas = document.getElementById("radarChart");
+function getSkill(skill, result) {
+  const d = result.details?.[skill] || {};
 
-      const chartData = {
-        labels: SKILLS,
-        datasets: [{
-          data: data.map(item => item.progress),
-          backgroundColor: "rgba(95, 155, 202, 0.25)",
-          borderColor: "#344979",
-          borderWidth: 3,
-          pointRadius: 7,
-          pointHoverRadius: 10,
-          pointBackgroundColor: SKILLS.map(skill => SKILL_COLORS[skill]),
-          pointBorderColor: "#344979",
-          pointBorderWidth: 3,
-          pointHoverBackgroundColor: SKILLS.map(skill => SKILL_COLORS[skill]),
-          pointHoverBorderColor: "#344979",
-          pointHoverBorderWidth: 4
-        }]
-      };
+  return {
+    skill,
+    sp: Number(d.sp ?? 0),
+    level: Number(d.level ?? result.stats?.[skill] ?? 0),
+    currentThreshold: Number(d.currentThreshold ?? 0),
+    nextThreshold:
+      d.nextThreshold === null || d.nextThreshold === undefined
+        ? null
+        : Number(d.nextThreshold),
+    remaining: Number(d.spRemaining ?? 0),
+    progress: Math.min(100, Math.max(0, Number(d.progress ?? 0)))
+  };
+}
 
-      const options = {
-        responsive: true,
-        maintainAspectRatio: false,
+/* CHARACTER OVERVIEW */
 
-        layout: {
-          padding: {
-            top: 35,
-            right: 45,
-            bottom: 35,
-            left: 45
+function renderCharacter(c) {
+  const level = Number(c.level ?? 0);
+  const xp = Number(c.totalXp ?? 0);
+  const progress = Math.min(100, Math.max(0, Number(c.xpProgress ?? 0)));
+
+  document.getElementById("characterTitle").textContent =
+    c.levelText || `LEVEL ${level}: ${c.title || "Adventurer"}`;
+
+  document.getElementById("levelValue").textContent =
+    number(level);
+
+  document.getElementById("totalXpValue").textContent =
+    number(xp);
+
+  document.getElementById("xpRemainingValue").textContent =
+    c.nextXpThreshold === null
+      ? "MAX LEVEL"
+      : number(c.xpRemaining);
+
+  document.getElementById("xpPercent").textContent =
+    `${Math.round(progress)}%`;
+
+  document.getElementById("xpBar").style.width =
+    `${progress}%`;
+
+  document.getElementById("xpCaption").textContent =
+    c.nextXpThreshold === null
+      ? "MAX LEVEL REACHED"
+      : `LEVEL ${level} → LEVEL ${level + 1}`;
+
+  document.getElementById("coinsLeft").textContent =
+    `🪙 ${number(c.coinsLeft)}`;
+
+  document.getElementById("coinsSpent").textContent =
+    `🪙 ${number(c.coinsSpent)}`;
+}
+
+/* SKILLS PANEL */
+
+function renderSkills(data) {
+  document.getElementById("skillsGrid").innerHTML =
+    data.map(item => `
+      <article class="skill-card">
+
+        <div class="skill-heading">
+          <span class="skill-dot"
+            style="background:${COLORS[item.skill]}"></span>
+          <span>${item.skill}</span>
+        </div>
+
+        <div class="skill-level">
+          LEVEL ${item.level}
+        </div>
+
+        <div class="skill-progress">
+          <div class="skill-progress-fill"
+            style="
+              width:${item.progress}%;
+              background:${COLORS[item.skill]};
+            ">
+          </div>
+        </div>
+
+        <div class="skill-details">
+          <div>SP: ${number(item.sp)}</div>
+          <div>LEVEL START: ${number(item.currentThreshold)}</div>
+          <div>NEXT LEVEL: ${
+            item.nextThreshold === null
+              ? "MAX LEVEL"
+              : number(item.nextThreshold)
+          }</div>
+          <div>SP REMAINING: ${number(item.remaining)}</div>
+        </div>
+
+      </article>
+    `).join("");
+}
+
+/* SPIDER GRAPH */
+
+function renderGraph(data) {
+  const ctx = document.getElementById("radarChart");
+
+  const dataset = {
+    labels: SKILLS,
+    datasets: [{
+      label: "Skill Progress",
+      data: data.map(item => item.progress),
+      backgroundColor: "rgba(198, 201, 245, 0.55)",
+      borderColor: "#20105E",
+      borderWidth: 3,
+      pointRadius: 7,
+      pointHoverRadius: 10,
+      pointBackgroundColor: SKILLS.map(s => COLORS[s]),
+      pointBorderColor: "#20105E",
+      pointBorderWidth: 2
+    }]
+  };
+
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+
+    layout: {
+      padding: 30
+    },
+
+    plugins: {
+      legend: {
+        display: false
+      },
+
+      tooltip: {
+        backgroundColor: "#20105E",
+        titleFont: {
+          family: '"Press Start 2P"',
+          size: 9
+        },
+        bodyFont: {
+          family: '"Press Start 2P"',
+          size: 8
+        },
+        padding: 12,
+
+        callbacks: {
+          label: context => {
+            const item = data[context.dataIndex];
+
+            return [
+              `PROGRESS: ${Math.round(item.progress)}%`,
+              `SP: ${number(item.sp)}`,
+              `LEVEL: ${item.level}`,
+              `REMAINING: ${number(item.remaining)}`
+            ];
           }
-        },
+        }
+      }
+    },
 
-        animation: {
-          duration: 500
-        },
+    scales: {
+      r: {
+        min: 0,
+        max: 100,
+        beginAtZero: true,
 
-        plugins: {
-          legend: {
-            display: false
+        ticks: {
+          stepSize: 20,
+          backdropColor: "transparent",
+          color: "#20105E",
+          font: {
+            family: '"Press Start 2P"',
+            size: 8
           },
-
-          tooltip: {
-            backgroundColor: "#344979",
-            titleColor: "#FFFFFF",
-            bodyColor: "#FFFFFF",
-            borderColor: "#D9E7F2",
-            borderWidth: 2,
-            padding: 12,
-
-            titleFont: {
-              family: '"Press Start 2P"',
-              size: 9
-            },
-
-            bodyFont: {
-              family: '"Press Start 2P"',
-              size: 7
-            },
-
-            callbacks: {
-              title: items => items[0].label,
-
-              label: context => {
-                const item = data[context.dataIndex];
-
-                return [
-                  `PROGRESS: ${Math.round(item.progress)}%`,
-                  `CURRENT SP: ${formatNumber(item.sp)}`,
-                  item.nextThreshold === null
-                    ? "MAX LEVEL"
-                    : `NEXT LEVEL: ${formatNumber(item.nextThreshold)}`,
-                  `SP REMAINING: ${formatNumber(item.remaining)}`
-                ];
-              }
-            }
-          }
+          callback: value => `${value}%`
         },
 
-        scales: {
-          r: {
-            min: 0,
-            max: 100,
-            beginAtZero: true,
+        grid: {
+          circular: false,
+          color: "#B8A7E9",
+          lineWidth: 2
+        },
 
-            ticks: {
-              stepSize: 20,
-              showLabelBackdrop: false,
-              color: "#344979",
+        angleLines: {
+          color: "#20105E",
+          lineWidth: 1.5
+        },
 
-              font: {
-                family: '"Press Start 2P"',
-                size: 7,
-                weight: "normal"
-              },
-
-              callback: value => `${value}%`
-            },
-
-            grid: {
-              circular: false,
-              color: "#A0C3DE",
-              lineWidth: 1.5
-            },
-
-            angleLines: {
-              color: "#5D6DA5",
-              lineWidth: 1.5
-            },
-
-            pointLabels: {
-              color: "#344979",
-              padding: 18,
-
-              callback: (label, index) => {
-                const percentage = Math.round(data[index].progress);
-                return `${label} ${percentage}%`;
-              },
-
-              font: {
-                family: '"Press Start 2P"',
-                size: 8,
-                weight: "normal"
-              }
-            }
+        pointLabels: {
+          color: "#20105E",
+          padding: 17,
+          font: {
+            family: '"Press Start 2P"',
+            size: 9
           }
         }
-      };
-
-      if (radarChart) {
-        radarChart.data = chartData;
-        radarChart.options = options;
-        radarChart.update();
-      } else {
-        radarChart = new Chart(canvas, {
-          type: "radar",
-          data: chartData,
-          options
-        });
       }
     }
+  };
 
-    function renderSkills(data) {
-      const grid = document.getElementById("skillsGrid");
+  if (radarChart) {
+    radarChart.data = dataset;
+    radarChart.options = options;
+    radarChart.update();
+  } else {
+    radarChart = new Chart(ctx, {
+      type: "radar",
+      data: dataset,
+      options
+    });
+  }
+}
 
-      grid.innerHTML = data.map(item => `
-        <article class="attribute-card">
-          <div class="attribute-heading">
-            <span class="attribute-dot"
-              style="background:${SKILL_COLORS[item.skill]}"></span>
-            <span class="attribute-name">${item.skill}</span>
+/* PROGRESS PANEL */
+
+function renderProgress(data) {
+  document.getElementById("progressGrid").innerHTML =
+    data.map(item => `
+      <article class="progress-card">
+
+        <div class="progress-card-heading">
+          <span>${item.skill}</span>
+          <span class="progress-card-percent">
+            ${Math.round(item.progress)}%
+          </span>
+        </div>
+
+        <div class="progress-card-track">
+          <div class="progress-card-fill"
+            style="
+              width:${item.progress}%;
+              background:${COLORS[item.skill]};
+            ">
           </div>
+        </div>
 
-          <div class="attribute-level">LEVEL ${item.level}</div>
+        <div class="progress-card-details">
+          <div>LEVEL ${item.level}</div>
+          <div>${number(item.sp)} SP</div>
+          <div>${
+            item.nextThreshold === null
+              ? "MAX LEVEL"
+              : `${number(item.remaining)} SP TO NEXT LEVEL`
+          }</div>
+        </div>
 
-          <div class="attribute-info">
-            <div>CURRENT SP: ${formatNumber(item.sp)}</div>
-            <div>LEVEL START: ${formatNumber(item.currentThreshold)}</div>
-            <div>NEXT LEVEL: ${
-              item.nextThreshold === null
-                ? "MAX LEVEL"
-                : formatNumber(item.nextThreshold)
-            }</div>
-            <div>SP REMAINING: ${formatNumber(item.remaining)}</div>
-          </div>
-        </article>
-      `).join("");
-    }
+      </article>
+    `).join("");
+}
 
-    function renderProgress(data) {
-      const grid = document.getElementById("progressGrid");
+/* LOAD NOTION DATA */
 
-      grid.innerHTML = data.map(item => `
-        <article class="attribute-card">
-          <div class="attribute-heading">
-            <span class="attribute-dot"
-              style="background:${SKILL_COLORS[item.skill]}"></span>
-            <span class="attribute-name">${item.skill}</span>
-          </div>
+async function loadCharacterData() {
+  const status = document.getElementById("status");
 
-          <div class="progress-top">
-            <span>LEVEL ${item.level}</span>
-            <span>${Math.round(item.progress)}%</span>
-          </div>
-
-          <div class="progress-track">
-            <div class="progress-fill"
-              style="
-                width:${item.progress}%;
-                background:${SKILL_COLORS[item.skill]};
-              "></div>
-          </div>
-
-          <div class="attribute-info">
-            <div>SP: ${formatNumber(item.sp)}</div>
-            <div>${
-              item.nextThreshold === null
-                ? "MAX LEVEL REACHED"
-                : `${formatNumber(item.remaining)} SP TO NEXT LEVEL`
-            }</div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    async function loadCharacterData() {
-      const status = document.getElementById("status");
-
-      try {
-        const response = await fetch(API_URL, {
-          method: "GET",
-          cache: "no-store"
-        });
-
-        if (!response.ok) {
-          throw new Error(`API ERROR ${response.status}`);
-        }
-
-        const result = await response.json();
-
-        if (!result.details || !result.stats || !result.character) {
-          throw new Error("INVALID CHARACTER DATA");
-        }
-
-        renderCharacter(result.character);
-
-        const data = SKILLS.map(skill =>
-          getSkillData(skill, result)
-        );
-
-        renderChart(data);
-        renderSkills(data);
-        renderProgress(data);
-
-        status.textContent = "✦ CHARACTER DATA UPDATED ✦";
-        status.classList.add("ok");
-
-      } catch (error) {
-        console.error("Character data error:", error);
-
-        status.textContent =
-          "UNABLE TO LOAD CHARACTER DATA. CHECK API CONNECTION.";
-
-        status.classList.remove("ok");
-      }
-    }
-
-    // Wait until the actual pixel font is loaded before drawing the chart.
-    document.fonts.load('8px "Press Start 2P"').then(() => {
-      loadCharacterData();
-    }).catch(() => {
-      loadCharacterData();
+  try {
+    const response = await fetch(API_URL, {
+      method: "GET",
+      cache: "no-store"
     });
 
-    // Automatically refresh Notion data every 60 seconds.
-    setInterval(loadCharacterData, 60000);
-  </script>
+    if (!response.ok) {
+      throw new Error(`API ERROR ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    if (!result.character || !result.stats || !result.details) {
+      throw new Error("INVALID CHARACTER DATA");
+    }
+
+    const data = SKILLS.map(skill => getSkill(skill, result));
+
+    renderCharacter(result.character);
+    renderSkills(data);
+    renderGraph(data);
+    renderProgress(data);
+
+    status.textContent = "✦ CHARACTER DATA UPDATED ✦";
+    status.classList.add("ok");
+
+  } catch (error) {
+    console.error(error);
+
+    status.textContent =
+      "UNABLE TO LOAD CHARACTER DATA. CHECK API CONNECTION.";
+
+    status.classList.remove("ok");
+  }
+}
+
+/* INITIAL LOAD AND AUTOMATIC REFRESH */
+
+document.fonts.load('9px "Press Start 2P"').then(() => {
+  loadCharacterData();
+}).catch(() => {
+  loadCharacterData();
+});
+
+setInterval(loadCharacterData, 60000);
+</script>
+
 </body>
 </html>
