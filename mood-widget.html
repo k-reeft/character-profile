@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Mood Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #B8D5F2;
+  --light-blue: #E8F2FC;
+  --pale-blue: #F4F8FF;
+  --navy: #263568;
+  --lavender: #A4B8F0;
+  --soft-lavender: #C9C9F2;
+  --pink: #E99DB8;
+  --mint: #85C9C5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 10px;
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Press Start 2P', monospace;
+}
+
+.widget {
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  padding: 15px;
+  background: var(--light-blue);
+  border: 4px solid var(--navy);
+  box-shadow: 5px 5px 0 var(--navy);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--navy);
+}
+
+.title {
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.level {
+  padding: 7px;
+  background: var(--lavender);
+  border: 2px solid var(--navy);
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.week-label {
+  margin: 13px 0;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.8;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.day {
+  min-width: 0;
+  padding: 8px 2px;
+  background: var(--pale-blue);
+  border: 2px solid var(--navy);
+  box-shadow: 2px 2px 0 var(--navy);
+  color: var(--navy);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.day.selected {
+  background: var(--lavender);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.day.today:not(.selected) {
+  border-style: dashed;
+  background: #DCEAF8;
+}
+
+.day-name {
+  font-size: 7px;
+}
+
+.day-emoji {
+  font-size: 19px;
+  line-height: 1.3;
+  min-height: 25px;
+}
+
+.day-date {
+  font-size: 7px;
+}
+
+.legend {
+  margin-top: 11px;
+  text-align: center;
+  font-size: 7px;
+  color: #6678B6;
+  line-height: 1.8;
+}
+
+.editor {
+  margin-top: 16px;
+  padding: 13px;
+  background: var(--pale-blue);
+  border: 3px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
+}
+
+.editor-title {
+  font-size: 8px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.mood {
+  min-width: 0;
+  padding: 9px 2px;
+  background: #DCEAF8;
+  border: 2px solid var(--navy);
+  box-shadow: 2px 2px 0 var(--navy);
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.mood.active {
+  background: var(--lavender);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.mood:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.message {
+  margin-top: 12px;
+  min-height: 16px;
+  font-size: 7px;
+  line-height: 1.8;
+  text-align: center;
+  color: #547C73;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.action {
+  flex: 1;
+  padding: 10px 5px;
+  background: var(--lavender);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: 2px 2px 0 var(--navy);
+  font-family: inherit;
+  font-size: 7px;
+  cursor: pointer;
+}
+
+.action.clear {
+  background: var(--pink);
+}
+
+.action:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 7px;
+  line-height: 1.9;
+}
+
+@media(max-width: 350px) {
+  .widget { padding: 10px; }
+  .day { gap: 6px; }
+  .day-name, .day-date { font-size: 6px; }
+  .day-emoji { font-size: 16px; }
+  .mood { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+<div class="widget">
+
+  <div class="header">
+    <div class="title">✦ MOOD JOURNAL ✦</div>
+    <div class="level">WEEKLY</div>
+  </div>
+
+  <div class="week-label" id="weekLabel"></div>
+
+  <div class="days" id="days"></div>
+
+  <div class="legend">
+    ✦ SELECT TODAY OR A PAST DAY ✦
+  </div>
+
+  <div class="editor">
+    <div class="editor-title" id="editorTitle">
+      HOW ARE YOU FEELING?
+    </div>
+
+    <div class="emoji-grid" id="emojiGrid">
+      <button class="mood" data-emoji="😄" title="Happy">😄</button>
+      <button class="mood" data-emoji="🥰" title="Loved">🥰</button>
+      <button class="mood" data-emoji="😌" title="Calm">😌</button>
+      <button class="mood" data-emoji="😐" title="Neutral">😐</button>
+      <button class="mood" data-emoji="🥱" title="Tired">🥱</button>
+      <button class="mood" data-emoji="😔" title="Sad">😔</button>
+      <button class="mood" data-emoji="😤" title="Frustrated">😤</button>
+      <button class="mood" data-emoji="😰" title="Anxious">😰</button>
+      <button class="mood" data-emoji="🤩" title="Excited">🤩</button>
+      <button class="mood" data-emoji="😭" title="Overwhelmed">😭</button>
+    </div>
+
+    <div class="message" id="message">
+      CHOOSE YOUR MOOD
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action clear" id="clearDay">CLEAR DAY</button>
+    <button class="action" id="resetWeek">RESET WEEK ↺</button>
+  </div>
+
+  <div class="footer">
+    ✧ EVERY MOOD IS VALID ✧
+  </div>
+
+</div>
+
+<script>
+const emojis = ["😄","🥰","😌","😐","🥱","😔","😤","😰","🤩","😭"];
+
+const dayNames = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+function dateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function mondayOf(date) {
+  const result = new Date(date);
+  const day = result.getDay();
+  const difference = day === 0 ? -6 : 1 - day;
+  result.setDate(result.getDate() + difference);
+  result.setHours(0, 0, 0, 0);
+  return result;
+}
+
+const weekStart = mondayOf(today);
+const weekEnd = new Date(weekStart);
+weekEnd.setDate(weekEnd.getDate() + 6);
+
+const storageKey = "pixel-mood-week-" + dateKey(weekStart);
+
+let moods = {};
+
+try {
+  moods = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  if (!moods || typeof moods !== "object" || Array.isArray(moods)) {
+    moods = {};
+  }
+} catch {
+  moods = {};
+}
+
+let selectedDay = dateKey(today);
+
+function saveMoods() {
+  localStorage.setItem(storageKey, JSON.stringify(moods));
+}
+
+function render() {
+  const daysContainer = document.getElementById("days");
+  daysContainer.innerHTML = "";
+
+  document.getElementById("weekLabel").textContent =
+    dateKey(weekStart) + "  —  " + dateKey(weekEnd);
+
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(weekStart);
+    date.setDate(weekStart.getDate() + i);
+
+    const key = dateKey(date);
+    const isFuture = date > today;
+    const isToday = key === dateKey(today);
+    const isSelected = key === selectedDay;
+
+    const button = document.createElement("button");
+    button.className = "day";
+    button.disabled = isFuture;
+
+    if (isToday) button.classList.add("today");
+    if (isSelected) button.classList.add("selected");
+
+    const name = document.createElement("span");
+    name.className = "day-name";
+    name.textContent = dayNames[i];
+
+    const emoji = document.createElement("span");
+    emoji.className = "day-emoji";
+    emoji.textContent = moods[key] || (isFuture ? "🔒" : "＋");
+
+    const number = document.createElement("span");
+    number.className = "day-date";
+    number.textContent = date.getDate();
+
+    button.append(name, emoji, number);
+
+    if (!isFuture) {
+      button.addEventListener("click", () => {
+        selectedDay = key;
+        updateEditor();
+        render();
+      });
+    }
+
+    daysContainer.appendChild(button);
+  }
+
+  updateEditor();
+}
+
+function updateEditor() {
+  const selectedDate = new Date(selectedDay + "T12:00:00");
+  const index = selectedDate.getDay() === 0 ? 6 : selectedDate.getDay() - 1;
+  const isToday = selectedDay === dateKey(today);
+
+  document.getElementById("editorTitle").textContent =
+    dayNames[index] + (isToday ? " · TODAY" : " · YOUR MOOD");
+
+  document.querySelectorAll(".mood").forEach(button => {
+    button.classList.toggle(
+      "active",
+      moods[selectedDay] === button.dataset.emoji
+    );
+  });
+
+  document.getElementById("message").textContent =
+    moods[selectedDay]
+      ? "SAVED: " + moods[selectedDay]
+      : "CHOOSE YOUR MOOD";
+}
+
+document.querySelectorAll(".mood").forEach(button => {
+  button.addEventListener("click", () => {
+    if (!emojis.includes(button.dataset.emoji)) return;
+
+    moods[selectedDay] = button.dataset.emoji;
+    saveMoods();
+    render();
+  });
+});
+
+document.getElementById("clearDay").addEventListener("click", () => {
+  delete moods[selectedDay];
+  saveMoods();
+  render();
+});
+
+document.getElementById("resetWeek").addEventListener("click", () => {
+  if (!confirm("Reset all moods for this week?")) return;
+
+  moods = {};
+  saveMoods();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
