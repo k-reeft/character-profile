@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro RPG Colour Codex</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #263568;
+  --light-blue: #E8F2FC;
+  --pale-blue: #F4F8FF;
+  --lavender: #A4B8F0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Press Start 2P', monospace;
+}
+
+.widget {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+  background: var(--light-blue);
+  border: 5px solid var(--navy);
+  box-shadow: 7px 7px 0 var(--navy);
+}
+
+.header {
+  padding-bottom: 17px;
+  border-bottom: 4px solid var(--navy);
+}
+
+.title {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 8px;
+  line-height: 1.9;
+  color: #6678B6;
+}
+
+.section {
+  margin-top: 25px;
+}
+
+.section-title {
+  font-size: 10px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+  padding: 11px;
+  background: var(--lavender);
+  border: 3px solid var(--navy);
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 13px;
+}
+
+.color-card {
+  background: var(--pale-blue);
+  border: 3px solid var(--navy);
+  padding: 10px;
+  box-shadow: 3px 3px 0 var(--navy);
+}
+
+.swatch {
+  width: 100%;
+  height: 75px;
+  border: 3px solid var(--navy);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.swatch:active {
+  transform: translate(2px, 2px);
+}
+
+.color-name {
+  font-size: 9px;
+  margin: 13px 0 9px;
+  line-height: 1.8;
+}
+
+.color-description {
+  font-size: 7px;
+  line-height: 1.8;
+  color: #6678B6;
+  min-height: 24px;
+}
+
+.copy-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.hex {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 5px;
+  background: #DCEAF8;
+  border: 2px solid var(--navy);
+  font-size: 9px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.copy-btn {
+  padding: 10px;
+  background: var(--lavender);
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.copy-btn:active {
+  transform: translate(2px, 2px);
+}
+
+.feedback {
+  min-height: 17px;
+  margin-top: 8px;
+  font-size: 7px;
+  color: #547C73;
+  line-height: 1.7;
+}
+
+.footer {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 4px solid var(--navy);
+  text-align: center;
+  font-size: 8px;
+  line-height: 2;
+}
+
+@media(max-width: 420px) {
+  body { padding: 8px; }
+  .widget { padding: 12px; }
+  .title { font-size: 10px; }
+  .color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .color-name { font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+<div class="widget">
+
+  <div class="header">
+    <div class="title">✦ COLOUR CODEX ✦</div>
+    <div class="subtitle">YOUR PIXEL WORLD COLOUR COLLECTION</div>
+  </div>
+
+  <div id="palette"></div>
+
+  <div class="footer">
+    ✧ CLICK A COLOUR OR HEX TO COPY ✧<br>
+    RPG DESIGN INVENTORY
+  </div>
+
+</div>
+
+<script>
+const palettes = [
+  {
+    title: "✦ MAIN BLUE THEME",
+    colors: [
+      ["Pastel Blue", "#B8D5F2", "Main theme colour"],
+      ["Light Blue", "#E8F2FC", "Widget backgrounds"],
+      ["Pale Blue", "#F4F8FF", "Inner panels"],
+      ["Navy", "#263568", "Borders and text"],
+      ["Lavender", "#A4B8F0", "Buttons and accents"],
+      ["Soft Lavender", "#C9C9F2", "Soft accent panels"],
+      ["White", "#FFFFFF", "Bright highlights"]
+    ]
+  },
+  {
+    title: "✦ CHARACTER ATTRIBUTES",
+    colors: [
+      ["STR · Strength", "#E99DB8", "Cherry blossom pink"],
+      ["DEX · Dexterity", "#A99BE8", "Soft lilac"],
+      ["CON · Constitution", "#85C9C5", "Mint"],
+      ["INT · Intelligence", "#829BE8", "Periwinkle"],
+      ["WIS · Wisdom", "#E9C58A", "Peach gold"],
+      ["CHA · Charisma", "#B9A5E8", "Cotton candy lilac"]
+    ]
+  }
+];
+
+const paletteContainer = document.getElementById("palette");
+
+palettes.forEach((group, groupIndex) => {
+  const section = document.createElement("section");
+  section.className = "section";
+
+  const heading = document.createElement("div");
+  heading.className = "section-title";
+  heading.textContent = group.title;
+  section.appendChild(heading);
+
+  const grid = document.createElement("div");
+  grid.className = "color-grid";
+
+  group.colors.forEach(([name, hex, description]) => {
+    const card = document.createElement("div");
+    card.className = "color-card";
+
+    const swatch = document.createElement("button");
+    swatch.className = "swatch";
+    swatch.style.backgroundColor = hex;
+    swatch.title = "Click to copy " + hex;
+    swatch.setAttribute("aria-label", "Copy " + name + " " + hex);
+
+    const colorName = document.createElement("div");
+    colorName.className = "color-name";
+    colorName.textContent = name;
+
+    const desc = document.createElement("div");
+    desc.className = "color-description";
+    desc.textContent = description;
+
+    const row = document.createElement("div");
+    row.className = "copy-row";
+
+    const hexButton = document.createElement("button");
+    hexButton.className = "hex";
+    hexButton.textContent = hex;
+    hexButton.title = "Click to copy HEX";
+
+    const copyButton = document.createElement("button");
+    copyButton.className = "copy-btn";
+    copyButton.textContent = "COPY";
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+
+    async function copyColor() {
+      try {
+        await navigator.clipboard.writeText(hex);
+        feedback.textContent = "✓ COPIED " + hex;
+      } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = hex;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+
+        const success = document.execCommand("copy");
+        input.remove();
+
+        feedback.textContent = success
+          ? "✓ COPIED " + hex
+          : "COPY FAILED — SELECT HEX";
+      }
+    }
+
+    swatch.addEventListener("click", copyColor);
+    hexButton.addEventListener("click", copyColor);
+    copyButton.addEventListener("click", copyColor);
+
+    row.appendChild(hexButton);
+    row.appendChild(copyButton);
+
+    card.appendChild(swatch);
+    card.appendChild(colorName);
+    card.appendChild(desc);
+    card.appendChild(row);
+    card.appendChild(feedback);
+
+    grid.appendChild(card);
+  });
+
+  section.appendChild(grid);
+  paletteContainer.appendChild(section);
+});
+</script>
+
+</body>
+</html>
