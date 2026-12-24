@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro RPG Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #B8D5F2;
+  --light-blue: #E8F2FC;
+  --pale-blue: #F4F8FF;
+  --navy: #263568;
+  --lavender: #A4B8F0;
+  --soft-lavender: #C9C9F2;
+  --white: #FFFFFF;
+  --pink: #E99DB8;
+  --mint: #85C9C5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Press Start 2P', monospace;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  padding: 20px;
+  background: var(--light-blue);
+  border: 5px solid var(--navy);
+  box-shadow: 7px 7px 0 var(--navy);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 15px;
+  border-bottom: 4px solid var(--navy);
+}
+
+.title {
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.level {
+  background: var(--lavender);
+  border: 3px solid var(--navy);
+  padding: 8px;
+  font-size: 7px;
+}
+
+.display {
+  margin: 20px 0;
+  padding: 16px 12px;
+  min-height: 115px;
+  background: var(--pale-blue);
+  border: 4px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+  text-align: right;
+  overflow: hidden;
+}
+
+.expression {
+  min-height: 22px;
+  font-size: 9px;
+  color: #6678B6;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.result {
+  margin-top: 12px;
+  font-size: clamp(20px, 6vw, 29px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.key {
+  min-width: 0;
+  min-height: 61px;
+  padding: 8px 2px;
+  background: #D3E2F3;
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+  font-family: inherit;
+  font-size: clamp(11px, 3vw, 15px);
+  cursor: pointer;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.key:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.key.function {
+  background: var(--soft-lavender);
+}
+
+.key.operator {
+  background: var(--lavender);
+}
+
+.key.clear {
+  background: var(--pink);
+}
+
+.key.equals {
+  background: var(--mint);
+}
+
+.key.zero {
+  grid-column: span 2;
+}
+
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 8px;
+  line-height: 2;
+}
+
+@media (max-width: 380px) {
+  body { padding: 8px; }
+  .calculator { padding: 13px; }
+  .key { min-height: 54px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+  <div class="header">
+    <div class="title">✦ PIXEL CALC ✦<br>CALCULATION QUEST</div>
+    <div class="level">LV. 01</div>
+  </div>
+
+  <div class="display">
+    <div class="expression" id="expression">READY PLAYER ONE</div>
+    <div class="result" id="result">0</div>
+  </div>
+
+  <div class="keypad">
+    <button class="key clear" data-action="clear">AC</button>
+    <button class="key function" data-action="delete">DEL</button>
+    <button class="key function" data-action="sign">±</button>
+    <button class="key operator" data-value="/">÷</button>
+
+    <button class="key" data-value="7">7</button>
+    <button class="key" data-value="8">8</button>
+    <button class="key" data-value="9">9</button>
+    <button class="key operator" data-value="*">×</button>
+
+    <button class="key" data-value="4">4</button>
+    <button class="key" data-value="5">5</button>
+    <button class="key" data-value="6">6</button>
+    <button class="key operator" data-value="-">−</button>
+
+    <button class="key" data-value="1">1</button>
+    <button class="key" data-value="2">2</button>
+    <button class="key" data-value="3">3</button>
+    <button class="key operator" data-value="+">+</button>
+
+    <button class="key function" data-value="(">(</button>
+    <button class="key function" data-value=")">)</button>
+    <button class="key" data-action="percent">%</button>
+    <button class="key equals" data-action="equals">=</button>
+
+    <button class="key zero" data-value="0">0</button>
+    <button class="key" data-action="decimal">.</button>
+    <button class="key function" data-action="clear">C</button>
+  </div>
+
+  <div class="footer">✦ MATH IS YOUR SUPERPOWER ✦</div>
+
+</div>
+
+<script>
+const expressionDisplay = document.getElementById("expression");
+const resultDisplay = document.getElementById("result");
+
+let expression = "";
+let justCalculated = false;
+
+function showExpression() {
+  expressionDisplay.textContent = expression
+    ? expression.replaceAll("*", " × ").replaceAll("/", " ÷ ")
+    : "READY PLAYER ONE";
+}
+
+function formatNumber(number) {
+  if (!Number.isFinite(number)) {
+    throw new Error("Invalid result");
+  }
+
+  if (Math.abs(number) < 1e15 && Math.abs(number) > 1e-10) {
+    number = Number(number.toPrecision(12));
+  }
+
+  return String(number);
+}
+
+function updateDisplay() {
+  resultDisplay.textContent = expression || "0";
+  showExpression();
+}
+
+function clearAll() {
+  expression = "";
+  justCalculated = false;
+  resultDisplay.textContent = "0";
+  expressionDisplay.textContent = "READY PLAYER ONE";
+}
+
+function appendValue(value) {
+  if (justCalculated) {
+    if (/[0-9.(]/.test(value)) {
+      expression = "";
+    }
+    justCalculated = false;
+  }
+
+  if (/^[0-9.]$/.test(value)) {
+    const currentNumber = expression.match(/(?:^|[+\-*/(])(-?\d*\.?\d*)$/);
+    const part = currentNumber ? currentNumber[1] : "";
+
+    if (value === "." && part.includes(".")) return;
+    if (value === "." && (!part || part === "-")) {
+      value = "0.";
+    }
+  }
+
+  const last = expression.slice(-1);
+
+  if ("+-*/".includes(value) && expression === "" && value !== "-") {
+    return;
+  }
+
+  if ("+-*/".includes(value) && "+-*/".includes(last)) {
+    if (value === "-" && last !== "-") {
+      expression += value;
+    } else {
+      expression = expression.slice(0, -1) + value;
+    }
+  } else {
+    expression += value;
+  }
+
+  updateDisplay();
+}
+
+function deleteLast() {
+  expression = expression.slice(0, -1);
+  justCalculated = false;
+  updateDisplay();
+}
+
+function toggleSign() {
+  if (!expression) {
+    expression = "-";
+  } else if (/[\d.]$/.test(expression)) {
+    const match = expression.match(/(?:^|[+\-*/(])(\d*\.?\d+)$/);
+
+    if (match) {
+      const number = match[1];
+      const start = expression.length - number.length;
+
+      if (start > 0 && expression[start - 1] === "-") {
+        expression = expression.slice(0, start - 1) + number;
+      } else {
+        expression = expression.slice(0, start) + "(-" + number + ")";
+      }
+    }
+  }
+
+  justCalculated = false;
+  updateDisplay();
+}
+
+function addPercent() {
+  if (expression && /[\d)]$/.test(expression)) {
+    expression += "/100";
+    justCalculated = false;
+    updateDisplay();
+  }
+}
+
+/* Safe expression parser: no eval() or Function(). */
+function calculate(source) {
+  const tokens = source.match(
+    /\d+(?:\.\d*)?|\.\d+|[()+\-*/]/g
+  ) || [];
+
+  if (tokens.join("") !== source.replace(/\s/g, "")) {
+    throw new Error("Invalid expression");
+  }
+
+  let position = 0;
+
+  function parseExpression() {
+    let value = parseTerm();
+
+    while (tokens[position] === "+" || tokens[position] === "-") {
+      const operator = tokens[position++];
+      const right = parseTerm();
+      value = operator === "+" ? value + right : value - right;
+    }
+
+    return value;
+  }
+
+  function parseTerm() {
+    let value = parseFactor();
+
+    while (tokens[position] === "*" || tokens[position] === "/") {
+      const operator = tokens[position++];
+      const right = parseFactor();
+
+      if (operator === "/" && right === 0) {
+        throw new Error("Cannot divide by zero");
+      }
+
+      value = operator === "*" ? value * right : value / right;
+    }
+
+    return value;
+  }
+
+  function parseFactor() {
+    const token = tokens[position];
+
+    if (token === "+") {
+      position++;
+      return parseFactor();
+    }
+
+    if (token === "-") {
+      position++;
+      return -parseFactor();
+    }
+
+    if (token === "(") {
+      position++;
+      const value = parseExpression();
+
+      if (tokens[position] !== ")") {
+        throw new Error("Missing bracket");
+      }
+
+      position++;
+      return value;
+    }
+
+    if (token !== undefined && /^(\d+\.?\d*|\.\d+)$/.test(token)) {
+      position++;
+      return Number(token);
+    }
+
+    throw new Error("Incomplete calculation");
+  }
+
+  if (!tokens.length) throw new Error("Nothing to calculate");
+
+  const answer = parseExpression();
+
+  if (position !== tokens.length) {
+    throw new Error("Invalid calculation");
+  }
+
+  return answer;
+}
+
+function calculateResult() {
+  if (!expression) return;
+
+  try {
+    const answer = calculate(expression);
+    const formatted = formatNumber(answer);
+
+    expressionDisplay.textContent =
+      expression.replaceAll("*", " × ").replaceAll("/", " ÷ ") + " =";
+
+    expression = formatted;
+    resultDisplay.textContent = formatted;
+    justCalculated = true;
+  } catch (error) {
+    resultDisplay.textContent =
+      error.message === "Cannot divide by zero" ? "NO DIVIDE BY 0!" : "ERROR";
+    justCalculated = true;
+    expression = "";
+  }
+}
+
+function handleAction(action) {
+  switch (action) {
+    case "clear":
+      clearAll();
+      break;
+    case "delete":
+      deleteLast();
+      break;
+    case "sign":
+      toggleSign();
+      break;
+    case "percent":
+      addPercent();
+      break;
+    case "decimal":
+      appendValue(".");
+      break;
+    case "equals":
+      calculateResult();
+      break;
+  }
+}
+
+document.querySelectorAll(".key").forEach(button => {
+  button.addEventListener("click", () => {
+    if (button.dataset.value !== undefined) {
+      appendValue(button.dataset.value);
+    } else {
+      handleAction(button.dataset.action);
+    }
+  });
+});
+
+document.addEventListener("keydown", event => {
+  const key = event.key;
+
+  if (/^[0-9.+\-*/()]$/.test(key)) {
+    event.preventDefault();
+    appendValue(key);
+  } else if (key === "Enter" || key === "=") {
+    event.preventDefault();
+    calculateResult();
+  } else if (key === "Backspace") {
+    event.preventDefault();
+    deleteLast();
+  } else if (key === "Escape" || key === "Delete") {
+    event.preventDefault();
+    clearAll();
+  } else if (key === "%") {
+    event.preventDefault();
+    addPercent();
+  }
+});
+</script>
+
+</body>
+</html>
