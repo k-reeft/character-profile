@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisa's World Clock</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #263568;
+  --blue: #B8D5F2;
+  --ice: #E8F2FC;
+  --pale: #F4F8FF;
+  --lavender: #829BE8;
+  --soft-lavender: #C9C9F2;
+  --white: #FFFFFF;
+  --muted: #647DAF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  background: transparent;
+  color: var(--navy);
+  font-family: "Press Start 2P", monospace;
+  image-rendering: pixelated;
+}
+
+.widget {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 9px;
+  background: var(--blue);
+  border: 5px solid var(--navy);
+  box-shadow:
+    inset 0 0 0 4px var(--pale),
+    0 0 0 3px var(--lavender);
+}
+
+/* TOP STATUS BAR */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--ice);
+  border: 3px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+}
+
+.logo {
+  font-size: clamp(10px, 2vw, 16px);
+  line-height: 1.8;
+}
+
+.system-label {
+  color: var(--lavender);
+  font-size: clamp(7px, 1.2vw, 10px);
+  text-align: right;
+}
+
+/* YEAR DISPLAY */
+
+.year-section {
+  padding: 20px 12px 15px;
+}
+
+.year-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(10px, 2vw, 15px);
+}
+
+.year-percent {
+  color: var(--lavender);
+}
+
+.year-track {
+  height: 23px;
+  margin: 15px 0 12px;
+  padding: 4px;
+  background: var(--white);
+  border: 3px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
+}
+
+.year-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--lavender);
+  transition: width 0.3s linear;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin-top: 15px;
+}
+
+.month {
+  text-align: center;
+  padding: 7px 1px;
+  font-size: clamp(5px, 0.9vw, 8px);
+  color: var(--muted);
+  border: 2px solid transparent;
+}
+
+.month.current {
+  background: var(--lavender);
+  border: 2px solid var(--navy);
+  color: var(--white);
+  box-shadow: 2px 2px 0 var(--navy);
+}
+
+.month.completed {
+  color: var(--navy);
+  background: var(--soft-lavender);
+  border: 2px solid var(--navy);
+}
+
+/* CLOCK PANEL */
+
+.clock-panel {
+  position: relative;
+  margin: 12px 5px;
+  padding: 30px 15px;
+  background: var(--ice);
+  border: 4px solid var(--navy);
+  box-shadow:
+    5px 5px 0 var(--navy),
+    inset 0 0 0 4px var(--blue);
+  text-align: center;
+}
+
+.clock-panel::before,
+.clock-panel::after {
+  content: "✦";
+  position: absolute;
+  color: var(--lavender);
+  font-size: 15px;
+}
+
+.clock-panel::before {
+  top: 12px;
+  left: 13px;
+}
+
+.clock-panel::after {
+  bottom: 12px;
+  right: 13px;
+}
+
+.greeting {
+  margin-bottom: 27px;
+  color: var(--muted);
+  font-size: clamp(8px, 1.5vw, 13px);
+  line-height: 2;
+}
+
+.clock {
+  color: var(--navy);
+  font-size: clamp(24px, 6vw, 54px);
+  line-height: 1.6;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-shadow: 3px 3px 0 var(--soft-lavender);
+}
+
+.clock-symbol {
+  color: var(--lavender);
+  font-size: clamp(16px, 3vw, 26px);
+  vertical-align: 8px;
+}
+
+.date {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: clamp(8px, 1.5vw, 13px);
+  line-height: 2;
+}
+
+/* COUNTDOWN */
+
+.countdown-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 15px 5px 5px;
+  padding: 17px 14px;
+  background: var(--pale);
+  border: 3px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--navy);
+}
+
+.countdown-label {
+  font-size: clamp(7px, 1.2vw, 10px);
+  line-height: 2;
+}
+
+.countdown-value {
+  color: var(--lavender);
+  font-size: clamp(10px, 2vw, 16px);
+  text-align: right;
+  line-height: 2;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 16px 5px 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.blink {
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  body {
+    padding: 4px;
+  }
+
+  .widget {
+    padding: 5px;
+    border-width: 3px;
+  }
+
+  .topbar {
+    padding: 9px;
+  }
+
+  .year-section {
+    padding: 16px 5px 10px;
+  }
+
+  .months {
+    gap: 1px;
+  }
+
+  .month {
+    padding: 6px 0;
+    font-size: 5px;
+  }
+
+  .clock-panel {
+    margin: 10px 2px;
+    padding: 27px 5px;
+  }
+
+  .clock {
+    font-size: clamp(20px, 7vw, 34px);
+    letter-spacing: 0;
+  }
+
+  .countdown-panel {
+    margin: 12px 2px 5px;
+    padding: 12px 8px;
+  }
+
+  .countdown-label,
+  .countdown-value {
+    font-size: 7px;
+  }
+
+  .footer {
+    font-size: 6px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="widget">
+
+  <header class="topbar">
+    <div class="logo">✿ WORLD STATUS</div>
+    <div class="system-label">LISA'S WORLD<br>ONLINE <span class="blink">■</span></div>
+  </header>
+
+  <section class="year-section">
+
+    <div class="year-heading">
+      <span id="year">2026</span>
+      <span class="year-percent" id="yearPercent">0.0%</span>
+    </div>
+
+    <div class="year-track">
+      <div class="year-fill" id="yearFill"></div>
+    </div>
+
+    <div class="months" id="months"></div>
+
+  </section>
+
+  <main class="clock-panel">
+
+    <div class="greeting" id="greeting">
+      GOOD NIGHT, LISA!
+    </div>
+
+    <div class="clock">
+      <span class="clock-symbol" id="clockSymbol">☾</span>
+      <span id="time">00:00:00</span>
+    </div>
+
+    <div class="date" id="date">
+      THURSDAY · DEC 24 2026
+    </div>
+
+  </main>
+
+  <section class="countdown-panel">
+    <div class="countdown-label">
+      NEXT YEAR<br>UNLOCKS IN
+    </div>
+
+    <div class="countdown-value" id="countdown">
+      00 DAYS
+    </div>
+  </section>
+
+  <footer class="footer">
+    ★ SYSTEM CLOCK ONLINE ★
+  </footer>
+
+</div>
+
+<script>
+const MONTHS = [
+  "JAN", "FEB", "MAR", "APR",
+  "MAY", "JUN", "JUL", "AUG",
+  "SEP", "OCT", "NOV", "DEC"
+];
+
+const DAYS = [
+  "SUNDAY", "MONDAY", "TUESDAY",
+  "WEDNESDAY", "THURSDAY",
+  "FRIDAY", "SATURDAY"
+];
+
+const monthContainer = document.getElementById("months");
+
+MONTHS.forEach((month, index) => {
+  const element = document.createElement("div");
+  element.className = "month";
+  element.id = `month-${index}`;
+  element.textContent = month;
+  monthContainer.appendChild(element);
+});
+
+function updateClock() {
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const day = now.getDate();
+  const hour = now.getHours();
+  const minute = now.getMinutes();
+  const second = now.getSeconds();
+
+  // LIVE CLOCK
+
+  const pad = value => String(value).padStart(2, "0");
+
+  document.getElementById("time").textContent =
+    `${pad(hour)}:${pad(minute)}:${pad(second)}`;
+
+  // GREETING
+
+  let greeting;
+  let symbol;
+
+  if (hour >= 5 && hour < 12) {
+    greeting = "GOOD MORNING, LISA!";
+    symbol = "☀";
+  } else if (hour >= 12 && hour < 18) {
+    greeting = "GOOD AFTERNOON, LISA!";
+    symbol = "☀";
+  } else if (hour >= 18 && hour < 22) {
+    greeting = "GOOD EVENING, LISA!";
+    symbol = "☾";
+  } else {
+    greeting = "GOOD NIGHT, LISA!";
+    symbol = "☾";
+  }
+
+  document.getElementById("greeting").textContent = greeting;
+  document.getElementById("clockSymbol").textContent = symbol;
+
+  // DATE
+
+  document.getElementById("date").textContent =
+    `${DAYS[now.getDay()]} · ${MONTHS[month]} ${day} ${year}`;
+
+  // YEAR COMPLETION
+
+  const yearStart = new Date(year, 0, 1).getTime();
+  const nextYear = new Date(year + 1, 0, 1).getTime();
+
+  const percentage =
+    ((now.getTime() - yearStart) /
+    (nextYear - yearStart)) * 100;
+
+  const rounded = Math.max(0, Math.min(100, percentage));
+
+  document.getElementById("year").textContent = year;
+
+  document.getElementById("yearPercent").textContent =
+    `${rounded.toFixed(1)}%`;
+
+  document.getElementById("yearFill").style.width =
+    `${rounded}%`;
+
+  // MONTH INDICATORS
+
+  MONTHS.forEach((_, index) => {
+    const element = document.getElementById(`month-${index}`);
+
+    element.classList.remove("current", "completed");
+
+    if (index < month) {
+      element.classList.add("completed");
+    } else if (index === month) {
+      element.classList.add("current");
+    }
+  });
+
+  // NEXT YEAR COUNTDOWN
+
+  const remaining = nextYear - now.getTime();
+
+  const totalSeconds = Math.max(0, Math.floor(remaining / 1000));
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  document.getElementById("countdown").textContent =
+    `${pad(days)}D ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+}
+
+// UPDATE EVERY SECOND
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
