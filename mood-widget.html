@@ -8,49 +8,160 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#B8D5F2;--light:#E8F2FC;--pale:#F4F8FF;
-  --navy:#263568;--lavender:#A4B8F0;--pink:#E99DB8;
+  --blue:#B8D5F2;
+  --light:#E8F2FC;
+  --pale:#F4F8FF;
+  --navy:#263568;
+  --lavender:#A4B8F0;
+  --pink:#E99DB8;
 }
 *{box-sizing:border-box}
-body{margin:0;padding:10px;background:transparent;color:var(--navy);font-family:'Press Start 2P',monospace}
-.widget{max-width:510px;margin:auto;padding:14px;background:var(--light);border:4px solid var(--navy);box-shadow:5px 5px 0 var(--navy)}
-.header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:3px solid var(--navy)}
+body{
+  margin:0;padding:10px;background:transparent;
+  color:var(--navy);font-family:'Press Start 2P',monospace
+}
+.widget{
+  max-width:510px;margin:auto;padding:13px;
+  background:var(--light);border:4px solid var(--navy);
+  box-shadow:5px 5px 0 var(--navy)
+}
+.header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;padding-bottom:10px;border-bottom:3px solid var(--navy)
+}
 .title{font-size:10px;line-height:1.8}
-.level{padding:7px;background:var(--lavender);border:2px solid var(--navy);font-size:7px}
-.week-label{margin:13px 0;text-align:center;font-size:8px;line-height:1.8}
+.level{
+  padding:7px;background:var(--lavender);
+  border:2px solid var(--navy);font-size:7px
+}
+.week-label{
+  margin:12px 0;text-align:center;font-size:8px;line-height:1.8
+}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.day{min-width:0;min-height:77px;padding:7px 2px;background:var(--pale);border:2px solid var(--navy);box-shadow:2px 2px 0 var(--navy);color:var(--navy);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px}
+.day{
+  min-width:0;height:65px;padding:5px 2px;
+  background:var(--pale);border:2px solid var(--navy);
+  box-shadow:2px 2px 0 var(--navy);color:var(--navy);
+  font-family:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:space-between;gap:3px
+}
 .day:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 .day.selected{background:var(--lavender);transform:translate(2px,2px);box-shadow:none}
 .day.today:not(.selected){border-style:dashed;background:#DCEAF8}
-.day-name,.day-date{font-size:7px}
-.day-face{font-family:Arial,sans-serif;font-size:13px;line-height:1.4;overflow-wrap:anywhere;text-align:center}
-.legend{margin-top:11px;text-align:center;font-size:7px;color:#6678B6;line-height:1.8}
-.editor{display:none;margin-top:16px;padding:12px;background:var(--pale);border:3px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
-.editor.open{display:block}
-.editor-title{font-size:8px;line-height:1.8;margin-bottom:10px;text-align:center}
-.selected-mood{min-height:22px;margin-bottom:9px;text-align:center;font-family:Arial,sans-serif;font-size:18px}
-.categories{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
-.category{flex:1 1 28%;padding:8px 3px;background:#DCEAF8;border:2px solid var(--navy);color:var(--navy);font-family:inherit;font-size:6px;line-height:1.7;cursor:pointer}
-.category.active{background:var(--lavender)}
-.mood-scroll{max-height:210px;overflow-y:auto;padding:5px;border:2px solid var(--navy);background:#EAF2FC}
-.mood-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.mood{min-width:0;min-height:55px;padding:6px 3px;background:var(--pale);border:2px solid var(--navy);box-shadow:2px 2px 0 var(--navy);color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.mood-face{font-family:Arial,sans-serif;font-size:15px;line-height:1.5;overflow-wrap:anywhere;text-align:center}
-.mood-name{font-family:'Press Start 2P',monospace;font-size:5px;line-height:1.6}
-.mood.active{background:var(--lavender);transform:translate(2px,2px);box-shadow:none}
-.message{margin-top:10px;min-height:15px;font-size:7px;line-height:1.8;text-align:center;color:#547C73}
-.actions{display:flex;gap:8px;margin-top:13px}
-.action{flex:1;padding:10px 5px;background:var(--lavender);color:var(--navy);border:2px solid var(--navy);box-shadow:2px 2px 0 var(--navy);font-family:inherit;font-size:7px;cursor:pointer}
+.day-name,.day-date{font-size:6px}
+.day-face{
+  font-family:Arial,sans-serif;font-size:12px;
+  line-height:1.3;overflow-wrap:anywhere;text-align:center
+}
+.legend{
+  margin-top:11px;text-align:center;font-size:7px;
+  color:#6678B6;line-height:1.8
+}
+.actions{display:flex;gap:8px;margin-top:12px}
+.action{
+  flex:1;padding:9px 5px;background:var(--lavender);
+  color:var(--navy);border:2px solid var(--navy);
+  box-shadow:2px 2px 0 var(--navy);
+  font-family:inherit;font-size:7px;cursor:pointer
+}
 .action.clear{background:var(--pink)}
-.action:active{transform:translate(2px,2px);box-shadow:none}
-.footer{margin-top:14px;text-align:center;font-size:7px;line-height:1.9}
+.action:active,.modal-button:active{
+  transform:translate(2px,2px);box-shadow:none
+}
+.footer{margin-top:12px;text-align:center;font-size:7px;line-height:1.8}
+
+/* POP-UP OVERLAY */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(22,31,67,.72);
+  align-items:center;justify-content:center;padding:12px
+}
+.overlay.open{display:flex}
+.modal{
+  width:100%;max-width:430px;max-height:85vh;
+  display:flex;flex-direction:column;
+  background:var(--light);border:4px solid var(--navy);
+  box-shadow:7px 7px 0 rgba(0,0,0,.35);
+  padding:12px;overflow:hidden
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding-bottom:10px;border-bottom:3px solid var(--navy)
+}
+.modal-title{font-size:9px;line-height:1.8}
+.close{
+  border:2px solid var(--navy);background:var(--pink);
+  color:var(--navy);font-family:inherit;font-size:10px;
+  padding:5px 8px;cursor:pointer
+}
+.modal-subtitle{
+  margin:10px 0;text-align:center;font-size:7px;line-height:1.8
+}
+.preview{
+  min-height:39px;display:flex;align-items:center;
+  justify-content:center;gap:10px;
+  background:var(--pale);border:2px solid var(--navy);
+  margin-bottom:9px;padding:5px
+}
+.preview-face{font-family:Arial,sans-serif;font-size:21px}
+.preview-label{font-size:6px}
+.categories{
+  display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px
+}
+.category{
+  flex:1 1 27%;padding:8px 3px;background:#DCEAF8;
+  border:2px solid var(--navy);color:var(--navy);
+  font-family:inherit;font-size:6px;line-height:1.6;cursor:pointer
+}
+.category.active{background:var(--lavender)}
+.mood-scroll{
+  min-height:100px;max-height:210px;overflow-y:auto;
+  padding:5px;border:2px solid var(--navy);background:#EAF2FC
+}
+.mood-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px
+}
+.mood{
+  min-width:0;min-height:53px;padding:5px 2px;
+  background:var(--pale);border:2px solid var(--navy);
+  box-shadow:2px 2px 0 var(--navy);color:var(--navy);
+  cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px
+}
+.mood-face{
+  font-family:Arial,sans-serif;font-size:15px;
+  line-height:1.4;overflow-wrap:anywhere;text-align:center
+}
+.mood-name{font-family:'Press Start 2P',monospace;font-size:5px;line-height:1.5}
+.mood.active{background:var(--lavender);transform:translate(2px,2px);box-shadow:none}
+.modal-actions{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:6px;margin-top:10px
+}
+.modal-button{
+  min-width:0;padding:10px 3px;
+  background:var(--lavender);border:2px solid var(--navy);
+  box-shadow:2px 2px 0 var(--navy);color:var(--navy);
+  font-family:inherit;font-size:6px;cursor:pointer
+}
+.modal-button.confirm{background:var(--mint)}
+.modal-button.cancel{background:#DCEAF8}
+.modal-button.clear{background:var(--pink)}
 @media(max-width:350px){
-.widget{padding:9px}.day-name,.day-date{font-size:6px}.day-face{font-size:10px}.mood-face{font-size:13px}.mood-name{font-size:4px}
+  .widget{padding:9px}
+  .day-name,.day-date{font-size:5px}
+  .day-face{font-size:10px}
+  .title{font-size:8px}
+  .modal{padding:9px}
+  .category{font-size:5px}
+  .mood-face{font-size:13px}
+  .modal-button{font-size:5px}
 }
 </style>
 </head>
 <body>
+
 <div class="widget">
   <div class="header">
     <div class="title">✦ MOOD JOURNAL ✦</div>
@@ -61,21 +172,41 @@ body{margin:0;padding:10px;background:transparent;color:var(--navy);font-family:
   <div class="days" id="days"></div>
   <div class="legend">✦ CLICK A DAY TO RECORD YOUR MOOD ✦</div>
 
-  <div class="editor" id="editor">
-    <div class="editor-title" id="editorTitle">HOW ARE YOU FEELING?</div>
-    <div class="selected-mood" id="selectedMood"></div>
-    <div class="categories" id="categories"></div>
-    <div class="mood-scroll">
-      <div class="mood-grid" id="moodGrid"></div>
-    </div>
-    <div class="message" id="message">CHOOSE YOUR MOOD</div>
-  </div>
-
   <div class="actions">
     <button class="action clear" id="clearDay">CLEAR DAY</button>
     <button class="action" id="resetWeek">RESET WEEK ↺</button>
   </div>
+
   <div class="footer">✧ EVERY MOOD IS VALID ✧</div>
+</div>
+
+<!-- POP-UP -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✦ PICK YOUR MOOD ✦</div>
+      <button class="close" id="closeModal">X</button>
+    </div>
+
+    <div class="modal-subtitle" id="modalSubtitle">HOW ARE YOU FEELING?</div>
+
+    <div class="preview">
+      <span class="preview-face" id="previewFace">?</span>
+      <span class="preview-label" id="previewLabel">SELECT A MOOD</span>
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="mood-scroll">
+      <div class="mood-grid" id="moodGrid"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="modal-button clear" id="clearMood">CLEAR</button>
+      <button class="modal-button cancel" id="cancelMood">CANCEL</button>
+      <button class="modal-button confirm" id="confirmMood">CONFIRM ✓</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -96,13 +227,13 @@ const today=new Date();
 today.setHours(0,0,0,0);
 
 function dateKey(d){
-return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
 function mondayOf(d){
-const x=new Date(d),day=x.getDay();
-x.setDate(x.getDate()+(day===0?-6:1-day));
-x.setHours(0,0,0,0);
-return x;
+  const x=new Date(d),day=x.getDay();
+  x.setDate(x.getDate()+(day===0?-6:1-day));
+  x.setHours(0,0,0,0);
+  return x;
 }
 
 const weekStart=mondayOf(today);
@@ -112,134 +243,180 @@ const storageKey="pixel-mood-week-"+dateKey(weekStart);
 
 let moods={};
 try{
-moods=JSON.parse(localStorage.getItem(storageKey)||"{}");
-if(!moods||typeof moods!=="object"||Array.isArray(moods))moods={};
+  moods=JSON.parse(localStorage.getItem(storageKey)||"{}");
+  if(!moods||typeof moods!=="object"||Array.isArray(moods))moods={};
 }catch{moods={};}
 
 let selectedDay=null;
+let pendingMood=null;
 let activeCategory="HAPPY";
 
+const overlay=document.getElementById("overlay");
+
 function save(){
-localStorage.setItem(storageKey,JSON.stringify(moods));
+  localStorage.setItem(storageKey,JSON.stringify(moods));
 }
 
 function render(){
-const container=document.getElementById("days");
-container.innerHTML="";
-document.getElementById("weekLabel").textContent=dateKey(weekStart)+" — "+dateKey(weekEnd);
+  const container=document.getElementById("days");
+  container.innerHTML="";
+  document.getElementById("weekLabel").textContent=
+    dateKey(weekStart)+" — "+dateKey(weekEnd);
 
-for(let i=0;i<7;i++){
-const date=new Date(weekStart);
-date.setDate(date.getDate()+i);
-const key=dateKey(date);
-const future=date>today;
-const isToday=key===dateKey(today);
+  for(let i=0;i<7;i++){
+    const date=new Date(weekStart);
+    date.setDate(date.getDate()+i);
+    const key=dateKey(date);
+    const future=date>today;
+    const isToday=key===dateKey(today);
 
-const button=document.createElement("button");
-button.className="day";
-button.disabled=future;
-if(isToday)button.classList.add("today");
-if(key===selectedDay)button.classList.add("selected");
+    const button=document.createElement("button");
+    button.className="day";
+    button.disabled=future;
+    if(isToday)button.classList.add("today");
+    if(key===selectedDay)button.classList.add("selected");
 
-const name=document.createElement("span");
-name.className="day-name";
-name.textContent=["MON","TUE","WED","THU","FRI","SAT","SUN"][i];
+    const name=document.createElement("span");
+    name.className="day-name";
+    name.textContent=["MON","TUE","WED","THU","FRI","SAT","SUN"][i];
 
-const face=document.createElement("span");
-face.className="day-face";
-face.textContent=moods[key]||(future?"🔒":"＋");
+    const face=document.createElement("span");
+    face.className="day-face";
+    face.textContent=moods[key]||(future?"🔒":"＋");
 
-const number=document.createElement("span");
-number.className="day-date";
-number.textContent=date.getDate();
+    const number=document.createElement("span");
+    number.className="day-date";
+    number.textContent=date.getDate();
 
-button.append(name,face,number);
-if(!future){
-button.addEventListener("click",()=>{
-selectedDay=key;
-activeCategory="HAPPY";
-render();
-document.getElementById("editor").classList.add("open");
-});
-}
-container.appendChild(button);
-}
+    button.append(name,face,number);
 
-if(selectedDay)updateEditor();
+    if(!future){
+      button.addEventListener("click",()=>{
+        openPicker(key);
+      });
+    }
+    container.appendChild(button);
+  }
 }
 
-function updateEditor(){
-const date=new Date(selectedDay+"T12:00:00");
-const index=date.getDay()===0?6:date.getDay()-1;
-const isToday=selectedDay===dateKey(today);
+function openPicker(key){
+  selectedDay=key;
+  pendingMood=moods[key]||null;
+  activeCategory="HAPPY";
 
-document.getElementById("editorTitle").textContent=
-["MON","TUE","WED","THU","FRI","SAT","SUN"][index]+(isToday?" · TODAY":" · YOUR MOOD");
+  const date=new Date(key+"T12:00:00");
+  const index=date.getDay()===0?6:date.getDay()-1;
+  const isToday=key===dateKey(today);
 
-document.getElementById("selectedMood").textContent=moods[selectedDay]||"";
+  document.getElementById("modalSubtitle").textContent=
+    ["MON","TUE","WED","THU","FRI","SAT","SUN"][index]+
+    (isToday?" · TODAY":" · YOUR MOOD");
 
-const categories=document.getElementById("categories");
-categories.innerHTML="";
-
-Object.keys(moodGroups).forEach(category=>{
-const button=document.createElement("button");
-button.className="category";
-button.textContent=category;
-if(category===activeCategory)button.classList.add("active");
-button.addEventListener("click",()=>{
-activeCategory=category;
-updateEditor();
-});
-categories.appendChild(button);
-});
-
-const grid=document.getElementById("moodGrid");
-grid.innerHTML="";
-
-moodGroups[activeCategory].forEach(([face,name])=>{
-const button=document.createElement("button");
-button.className="mood";
-if(moods[selectedDay]===face)button.classList.add("active");
-
-const symbol=document.createElement("span");
-symbol.className="mood-face";
-symbol.textContent=face;
-
-const label=document.createElement("span");
-label.className="mood-name";
-label.textContent=name;
-
-button.append(symbol,label);
-button.addEventListener("click",()=>{
-moods[selectedDay]=face;
-save();
-document.getElementById("editor").classList.remove("open");
-selectedDay=null;
-render();
-});
-grid.appendChild(button);
-});
-
-document.getElementById("message").textContent=
-moods[selectedDay]?"CURRENT MOOD: "+moods[selectedDay]:"CHOOSE YOUR MOOD";
+  updatePicker();
+  render();
+  overlay.classList.add("open");
 }
+
+function updatePicker(){
+  const previewFace=document.getElementById("previewFace");
+  const previewLabel=document.getElementById("previewLabel");
+
+  previewFace.textContent=pendingMood||"?";
+  previewLabel.textContent=pendingMood?"READY TO SAVE":"SELECT A MOOD";
+
+  const categories=document.getElementById("categories");
+  categories.innerHTML="";
+
+  Object.keys(moodGroups).forEach(category=>{
+    const button=document.createElement("button");
+    button.className="category";
+    button.textContent=category;
+
+    if(category===activeCategory)button.classList.add("active");
+
+    button.addEventListener("click",()=>{
+      activeCategory=category;
+      updatePicker();
+    });
+    categories.appendChild(button);
+  });
+
+  const grid=document.getElementById("moodGrid");
+  grid.innerHTML="";
+
+  moodGroups[activeCategory].forEach(([face,name])=>{
+    const button=document.createElement("button");
+    button.className="mood";
+    if(pendingMood===face)button.classList.add("active");
+
+    const symbol=document.createElement("span");
+    symbol.className="mood-face";
+    symbol.textContent=face;
+
+    const label=document.createElement("span");
+    label.className="mood-name";
+    label.textContent=name;
+
+    button.append(symbol,label);
+
+    button.addEventListener("click",()=>{
+      pendingMood=face;
+      updatePicker();
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+function closePicker(){
+  overlay.classList.remove("open");
+  selectedDay=null;
+  pendingMood=null;
+  render();
+}
+
+document.getElementById("confirmMood").addEventListener("click",()=>{
+  if(!selectedDay||!pendingMood)return;
+  moods[selectedDay]=pendingMood;
+  save();
+  closePicker();
+});
+
+document.getElementById("cancelMood").addEventListener("click",closePicker);
+document.getElementById("closeModal").addEventListener("click",closePicker);
+
+document.getElementById("clearMood").addEventListener("click",()=>{
+  if(!selectedDay)return;
+  delete moods[selectedDay];
+  save();
+  closePicker();
+});
 
 document.getElementById("clearDay").addEventListener("click",()=>{
-if(!selectedDay)return;
-delete moods[selectedDay];
-save();
-document.getElementById("editor").classList.remove("open");
-selectedDay=null;
-render();
+  if(!selectedDay){
+    alert("Click a day on the calendar first!");
+    return;
+  }
+  delete moods[selectedDay];
+  save();
+  closePicker();
 });
 
 document.getElementById("resetWeek").addEventListener("click",()=>{
-if(!confirm("Reset all moods for this week?"))return;
-moods={};
-save();
-selectedDay=null;
-document.getElementById("editor").classList.remove("open");
-render();
+  if(!confirm("Reset all moods for this week?"))return;
+  moods={};
+  save();
+  closePicker();
+});
+
+overlay.addEventListener("click",event=>{
+  if(event.target===overlay)closePicker();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&overlay.classList.contains("open")){
+    closePicker();
+  }
 });
 
 render();
