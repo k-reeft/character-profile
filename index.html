@@ -8,26 +8,34 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --background: #F5FAFE;
-  --surface: #FFFFFF;
-  --blue: #8CB9DD;
-  --blue-dark: #548BB8;
-  --blue-light: #E6F2FC;
-  --text: #526579;
-  --muted: #9BAFC0;
-  --border: #E3EDF5;
+  --pale-blue: #D9E7F2;
+  --soft-blue: #B3CFE5;
+  --mid-blue: #A0C3DE;
+  --blue: #5F9BCA;
+  --muted-purple: #5D6DA5;
+  --deep-blue: #344979;
+  --lavender: #C6C6E8;
+  --pink: #F7E5EB;
+  --white: #FFFFFF;
+  --background: #F8FBFE;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   padding: 12px;
   background: var(--background);
-  color: var(--text);
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--deep-blue);
+  font-family: "Nunito", sans-serif;
 }
 
 main {
@@ -36,99 +44,91 @@ main {
   margin: 0 auto;
 }
 
-/* TABS */
+/* PIXEL-INSPIRED DETAILS */
+
+.pixel-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--deep-blue);
+  margin: 5px 0 17px;
+}
+
+.pixel-border {
+  border: 2px solid var(--muted-purple);
+  box-shadow: 3px 3px 0 var(--pale-blue);
+  border-radius: 3px;
+}
+
+/* NAVIGATION */
 
 .tabs {
   display: flex;
-  justify-content: center;
   gap: 7px;
-  margin-bottom: 15px;
   padding: 5px;
-  background: #EAF3FA;
-  border-radius: 14px;
+  margin-bottom: 14px;
+  background: var(--pale-blue);
+  border: 2px solid var(--soft-blue);
+  border-radius: 4px;
 }
 
 .tab-button {
   flex: 1;
-  padding: 11px 8px;
-  border: none;
-  border-radius: 10px;
+  padding: 12px 5px;
+  border: 2px solid transparent;
   background: transparent;
-  color: #8299AC;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: bold;
+  color: var(--muted-purple);
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  line-height: 1.7;
   cursor: pointer;
-  transition: .2s ease;
 }
 
 .tab-button.active {
-  background: white;
-  color: var(--blue-dark);
-  box-shadow: 0 2px 7px rgba(100, 145, 180, .10);
+  background: var(--white);
+  border-color: var(--muted-purple);
+  box-shadow: 2px 2px 0 var(--soft-blue);
+  color: var(--deep-blue);
 }
 
-.tab-panel[hidden] { display: none; }
+.tab-panel[hidden] {
+  display: none;
+}
 
 /* WIDGET */
 
 .widget {
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 17px;
+  background: var(--white);
+  border: 2px solid var(--muted-purple);
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 4px 4px 0 var(--pale-blue);
 }
 
 .widget-heading {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  line-height: 1.9;
   text-align: center;
-  font-size: 13px;
-  font-weight: bold;
-  color: var(--blue-dark);
-  margin: 0 0 14px;
-  letter-spacing: .5px;
+  color: var(--deep-blue);
+  margin: 2px 0 8px;
 }
 
-/* SCALE BUTTONS */
-
-.scale-controls {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 10px;
+.widget-subtitle {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted-purple);
+  margin: 0 0 15px;
 }
 
-.scale-button {
-  border: 1px solid #DCEAF5;
-  background: #F6FAFD;
-  color: #8AA3B8;
-  border-radius: 20px;
-  padding: 7px 17px;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: pointer;
-  font-family: inherit;
-  transition: .2s ease;
-}
-
-.scale-button.active {
-  background: #DCECF9;
-  border-color: #B7D4EB;
-  color: #548BB8;
-}
-
-.scale-button:hover {
-  background: #E6F2FC;
-  color: #548BB8;
-}
-
-/* RADAR CHART */
+/* SPIDER GRAPH */
 
 .chart-container {
   position: relative;
   width: 100%;
   max-width: 490px;
-  height: 360px;
+  height: 390px;
   margin: 0 auto;
 }
 
@@ -137,88 +137,116 @@ main {
   height: 100% !important;
 }
 
-/* SKILLS */
+/* LEGEND */
+
+.graph-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--muted-purple);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--blue);
+  border: 1px solid var(--deep-blue);
+}
+
+/* SKILL CARDS */
 
 .skills-grid,
 .progress-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 11px;
 }
 
 .skill-card,
 .progress-card {
-  background: #F8FBFE;
-  border: 1px solid #E8F0F6;
-  border-radius: 13px;
+  background: var(--background);
+  border: 2px solid var(--pale-blue);
+  border-radius: 3px;
   padding: 13px;
   min-width: 0;
+  box-shadow: 2px 2px 0 var(--pink);
 }
 
 .skill-top {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
 }
 
 .skill-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
   flex-shrink: 0;
+  border: 1px solid var(--deep-blue);
 }
 
 .skill-name {
-  font-size: 11px;
-  font-weight: bold;
-  color: #64798D;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--deep-blue);
 }
 
 .skill-level {
   margin-left: auto;
-  font-size: 12px;
-  font-weight: bold;
-  color: var(--blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted-purple);
   white-space: nowrap;
 }
 
 .rank {
   display: inline-block;
-  background: #E7F1FA;
-  color: #648EAF;
-  padding: 5px 10px;
-  border-radius: 20px;
+  background: var(--pink);
+  color: var(--deep-blue);
+  border: 1px solid #E8CAD7;
+  padding: 5px 8px;
   font-size: 10px;
-  font-weight: bold;
-  margin-bottom: 7px;
+  font-weight: 800;
+  margin-bottom: 9px;
 }
 
-.meaning {
-  color: #9AABBA;
+.sp-value {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--blue);
+  margin: 5px 0;
+}
+
+.sp-caption {
   font-size: 10px;
-  line-height: 1.4;
+  color: var(--muted-purple);
   margin: 0;
 }
 
-/* PROGRESSION */
-
-.progress-card .meaning {
-  min-height: 27px;
-  margin-bottom: 11px;
-}
+/* PROGRESS BARS */
 
 .progress-track {
   width: 100%;
-  height: 8px;
-  background: #EAF1F6;
-  border-radius: 20px;
+  height: 12px;
+  background: var(--pale-blue);
+  border: 1px solid var(--soft-blue);
   overflow: hidden;
+  margin-top: 10px;
 }
 
 .progress-fill {
   height: 100%;
-  border-radius: 20px;
+  background: var(--blue);
   transition: width .4s ease;
 }
 
@@ -226,68 +254,66 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 5px;
-  margin-top: 7px;
-  color: #9AABBA;
-  font-size: 9px;
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--muted-purple);
 }
 
 .next-rank {
-  color: #8CA9C0;
-  font-size: 10px;
-  line-height: 1.5;
+  color: var(--muted-purple);
+  font-size: 11px;
+  line-height: 1.6;
   margin-top: 11px;
 }
 
-.next-rank strong { color: #548BB8; }
+.next-rank strong {
+  color: var(--deep-blue);
+}
 
 .max-rank {
-  color: #83B9A1;
-  font-size: 10px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
   margin-top: 11px;
 }
 
 /* STATUS */
 
 #status {
-  color: #A0B1BF;
+  color: var(--muted-purple);
   text-align: center;
   font-size: 10px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .footer {
-  color: #A9B9C6;
+  color: var(--muted-purple);
   text-align: center;
   font-size: 10px;
-  margin-top: 8px;
+  margin-top: 9px;
 }
 
-/* MOBILE */
-
-@media (max-width: 600px) {
-  body { padding: 9px; }
-
-  .widget { padding: 12px; }
-
-  .skills-grid,
-  .progress-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 500px) {
+  body {
+    padding: 8px;
   }
 
-  .chart-container { height: 320px; }
+  .widget {
+    padding: 10px;
+  }
 
-  .scale-button { padding: 7px 14px; }
-}
-
-@media (max-width: 360px) {
-  .skills-grid,
-  .progress-grid {
-    grid-template-columns: 1fr;
+  .chart-container {
+    height: 330px;
   }
 
   .tab-button {
-    font-size: 10px;
-    padding: 10px 4px;
+    font-size: 7px;
+    padding: 9px 3px;
+  }
+
+  .skills-grid,
+  .progress-grid {
+    gap: 8px;
   }
 }
 </style>
@@ -296,45 +322,48 @@ main {
 <body>
 <main>
 
-  <!-- TABS -->
-
   <nav class="tabs">
     <button class="tab-button active" data-tab="overview">
-      ♡ Overview
+      ♡ OVERVIEW
     </button>
-
     <button class="tab-button" data-tab="skills">
-      ✧ Skills
+      ✧ SKILLS
     </button>
-
     <button class="tab-button" data-tab="progression">
-      ✦ Progression
+      ✦ PROGRESS
     </button>
   </nav>
 
   <!-- OVERVIEW -->
 
   <section class="tab-panel" id="panel-overview">
-    <div class="widget">
-      <p class="widget-heading">ATTRIBUTE OVERVIEW</p>
+    <div class="widget pixel-border">
 
-      <div class="scale-controls">
-        <button class="scale-button" data-scale="10">0–10</button>
-        <button class="scale-button" data-scale="50">0–50</button>
-        <button class="scale-button active" data-scale="100">0–100</button>
-      </div>
+      <p class="widget-heading">ATTRIBUTE OVERVIEW</p>
+      <p class="widget-subtitle">
+        Progress towards your next level
+      </p>
 
       <div class="chart-container">
         <canvas id="radarChart"></canvas>
       </div>
+
+      <div class="graph-legend">
+        <div class="legend-item">
+          <span class="legend-dot"></span>
+          <span>Level progress (%)</span>
+        </div>
+      </div>
+
     </div>
   </section>
 
   <!-- SKILLS -->
 
   <section class="tab-panel" id="panel-skills" hidden>
-    <div class="widget">
-      <p class="widget-heading">♡ YOUR SKILLS ♡</p>
+    <div class="widget pixel-border">
+      <p class="widget-heading">YOUR ATTRIBUTES</p>
+      <p class="widget-subtitle">Current SP and level information</p>
       <div class="skills-grid" id="skills"></div>
     </div>
   </section>
@@ -342,83 +371,89 @@ main {
   <!-- PROGRESSION -->
 
   <section class="tab-panel" id="panel-progression" hidden>
-    <div class="widget">
-      <p class="widget-heading">✧ YOUR PROGRESSION ✧</p>
+    <div class="widget pixel-border">
+      <p class="widget-heading">LEVEL PROGRESSION</p>
+      <p class="widget-subtitle">Your journey to the next level</p>
       <div class="progress-grid" id="progression"></div>
     </div>
   </section>
 
   <div id="status">Connecting to character data...</div>
-  <div class="footer">Every level is a step forward ✨</div>
+  <div class="footer">✦ Keep growing, one level at a time ✦</div>
 
 </main>
 
 <script>
 
-/* CLOUDFLARE CONNECTION */
+/* CLOUDFLARE WORKER */
 
 const API_URL =
   "https://character-profile-api.bobodechihuahua.workers.dev/";
 
 
-/* SKILLS */
+/* ATTRIBUTES */
 
 const attributes = [
-  { id: "STR", name: "Strength", color: "#8CB9DD" },
-  { id: "DEX", name: "Dexterity", color: "#D9A6C5" },
-  { id: "CON", name: "Constitution", color: "#A8C98C" },
-  { id: "INT", name: "Intelligence", color: "#B5A5D6" },
-  { id: "WIS", name: "Wisdom", color: "#9CC9D8" },
-  { id: "CHA", name: "Charisma", color: "#D7A5B6" }
+  { id: "STR", name: "Strength", color: "#5F9BCA" },
+  { id: "DEX", name: "Dexterity", color: "#C6C6E8" },
+  { id: "CON", name: "Constitution", color: "#A0C3DE" },
+  { id: "INT", name: "Intelligence", color: "#5D6DA5" },
+  { id: "WIS", name: "Wisdom", color: "#B3CFE5" },
+  { id: "CHA", name: "Charisma", color: "#F7E5EB" }
 ];
 
 
-/* RANK SYSTEM */
-
-const ranks = [
-  { min: 0, max: 0, name: "Dormant", meaning: "Untapped potential" },
-  { min: 1, max: 10, name: "Awakened", meaning: "The first signs of growth" },
-  { min: 11, max: 20, name: "Moonlit", meaning: "Beginning to shine" },
-  { min: 21, max: 30, name: "Initiate", meaning: "Developing foundations" },
-  { min: 31, max: 40, name: "Attuned", meaning: "Finding your strength" },
-  { min: 41, max: 50, name: "Adept", meaning: "Growing mastery" },
-  { min: 51, max: 60, name: "Arcane", meaning: "Exceptional ability" },
-  { min: 61, max: 70, name: "Ascendant", meaning: "Rising beyond the ordinary" },
-  { min: 71, max: 80, name: "Transcendent", meaning: "Extraordinary mastery" },
-  { min: 81, max: 90, name: "Celestial", meaning: "Near-perfect refinement" },
-  { min: 91, max: 100, name: "Eternal", meaning: "The highest form of mastery" }
-];
-
-const MAX_LEVEL = 100;
-
-let currentScale = 100;
-let currentValues = attributes.map(() => 0);
-let radarChart = null;
-
-
-/* READ VALUES */
-
-function getValues(data) {
-  return attributes.map(attribute => {
-    const value = Number(data?.[attribute.id]);
-
-    return Number.isFinite(value)
-      ? Math.min(MAX_LEVEL, Math.max(0, value))
-      : 0;
-  });
-}
-
-
-/* FIND RANK */
+/* RANK NAMES */
 
 function getRank(level) {
-  return ranks.find(rank =>
-    level >= rank.min && level <= rank.max
-  ) || ranks[0];
+  if (level === 0) return "Dormant";
+  if (level <= 10) return "Awakened";
+  if (level <= 20) return "Moonbound";
+  if (level <= 30) return "Initiate";
+  if (level <= 40) return "Attuned";
+  if (level <= 50) return "Adept";
+  if (level <= 60) return "Arcane";
+  if (level <= 70) return "Ascendant";
+  if (level <= 80) return "Transcendent";
+  if (level <= 90) return "Celestial";
+  return "Eternal";
 }
 
 
-/* CREATE RADAR CHART */
+/* STATE */
+
+let radarChart = null;
+
+let currentDetails = {};
+
+
+/* GET SAFE SKILL DATA */
+
+function getSkillData(skill) {
+  const item = currentDetails[skill] || {};
+
+  const sp = Number(item.sp) || 0;
+  const level = Number(item.level) || 0;
+  const currentThreshold = Number(item.currentThreshold) || 0;
+
+  const nextThreshold = item.nextThreshold === null
+    ? null
+    : Number(item.nextThreshold);
+
+  const progress = Number(item.progress) || 0;
+
+  return {
+    sp,
+    level,
+    currentThreshold,
+    nextThreshold,
+    spRemaining: Number(item.spRemaining) || 0,
+    progress: Math.max(0, Math.min(100, progress))
+  };
+}
+
+
+/* CREATE SPIDER GRAPH */
 
 function createChart() {
   const ctx = document.getElementById("radarChart");
@@ -430,19 +465,19 @@ function createChart() {
       labels: attributes.map(attribute => attribute.id),
 
       datasets: [{
-        label: "Skill Level",
+        label: "Progress to next level",
 
-        data: currentValues.map(value =>
-          Math.min(value, currentScale)
+        data: attributes.map(attribute =>
+          getSkillData(attribute.id).progress
         ),
 
-        backgroundColor: "rgba(140, 185, 221, 0.22)",
-        borderColor: "#83B3D8",
+        backgroundColor: "rgba(95, 155, 202, 0.30)",
+        borderColor: "#344979",
         borderWidth: 2.5,
 
         pointBackgroundColor: attributes.map(a => a.color),
-        pointBorderColor: "#FFFFFF",
-        pointBorderWidth: 2,
+        pointBorderColor: "#344979",
+        pointBorderWidth: 1.5,
         pointRadius: 5,
         pointHoverRadius: 8
       }]
@@ -452,19 +487,22 @@ function createChart() {
       responsive: true,
       maintainAspectRatio: false,
 
-      animation: { duration: 350 },
+      animation: {
+        duration: 450
+      },
 
       plugins: {
-        legend: { display: false },
+        legend: {
+          display: false
+        },
 
         tooltip: {
           backgroundColor: "#FFFFFF",
-          titleColor: "#548BB8",
-          bodyColor: "#64798D",
-          borderColor: "#DCEAF5",
+          titleColor: "#344979",
+          bodyColor: "#5D6DA5",
+          borderColor: "#A0C3DE",
           borderWidth: 1,
           padding: 11,
-          displayColors: false,
 
           callbacks: {
             title: function(items) {
@@ -472,13 +510,25 @@ function createChart() {
             },
 
             label: function(context) {
-              const value = currentValues[context.dataIndex];
-              return "Level: " + value + " / 100";
+              const skill = attributes[context.dataIndex].id;
+              const item = getSkillData(skill);
+
+              return "Progress: " + item.progress.toFixed(1) + "%";
             },
 
             afterLabel: function(context) {
-              const value = currentValues[context.dataIndex];
-              return "Rank: " + getRank(value).name;
+              const skill = attributes[context.dataIndex].id;
+              const item = getSkillData(skill);
+
+              if (item.nextThreshold === null) {
+                return "Maximum level reached";
+              }
+
+              return [
+                "Current SP: " + item.sp.toLocaleString(),
+                "Next level: " + item.nextThreshold.toLocaleString() + " SP",
+                "Remaining: " + item.spRemaining.toLocaleString() + " SP"
+              ];
             }
           }
         }
@@ -487,30 +537,39 @@ function createChart() {
       scales: {
         r: {
           min: 0,
-          max: currentScale,
+          max: 100,
 
           ticks: {
-            stepSize: currentScale / 4,
-            color: "#9AAFC0",
+            stepSize: 20,
+            color: "#5D6DA5",
             backdropColor: "transparent",
-            font: { size: 10 },
-            showLabelBackdrop: false
+            showLabelBackdrop: false,
+            font: {
+              family: "Nunito",
+              size: 9,
+              weight: "700"
+            }
           },
 
           grid: {
-            color: "#E5EEF5",
-            circular: true
+            circular: false,
+            color: "#C6C6E8",
+            lineWidth: 1.2
           },
 
-          angleLines: { color: "#E5EEF5" },
+          angleLines: {
+            color: "#B3CFE5",
+            lineWidth: 1.2
+          },
 
           pointLabels: {
-            color: "#657F95",
+            color: "#344979",
+            padding: 9,
             font: {
+              family: "Nunito",
               size: 12,
-              weight: "bold"
-            },
-            padding: 8
+              weight: "800"
+            }
           }
         }
       }
@@ -519,55 +578,64 @@ function createChart() {
 }
 
 
-/* CHANGE SCALE */
+/* UPDATE SPIDER GRAPH */
 
-function setScale(scale) {
-  currentScale = scale;
+function updateChart() {
+  const values = attributes.map(attribute =>
+    getSkillData(attribute.id).progress
+  );
 
-  document.querySelectorAll(".scale-button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      Number(button.dataset.scale) === scale
-    );
-  });
-
-  if (radarChart) {
-    radarChart.options.scales.r.max = scale;
-    radarChart.options.scales.r.ticks.stepSize = scale / 4;
-
-    radarChart.data.datasets[0].data =
-      currentValues.map(value => Math.min(value, scale));
-
-    radarChart.update();
+  if (!radarChart) {
+    createChart();
+    return;
   }
-}
 
-document.querySelectorAll(".scale-button").forEach(button => {
-  button.addEventListener("click", () => {
-    setScale(Number(button.dataset.scale));
-  });
-});
+  radarChart.data.datasets[0].data = values;
+  radarChart.update();
+}
 
 
 /* SKILLS TAB */
 
-function renderSkills(values) {
+function renderSkills() {
   document.getElementById("skills").innerHTML =
-    attributes.map((attribute, i) => {
-      const value = values[i];
-      const rank = getRank(value);
+    attributes.map(attribute => {
+      const item = getSkillData(attribute.id);
+
+      const next = item.nextThreshold === null
+        ? "MAX"
+        : item.nextThreshold.toLocaleString();
+
+      const remaining = item.nextThreshold === null
+        ? "Maximum level reached"
+        : item.spRemaining.toLocaleString() + " SP remaining";
 
       return `
         <article class="skill-card">
+
           <div class="skill-top">
             <span class="skill-dot"
               style="background:${attribute.color}"></span>
+
             <span class="skill-name">${attribute.name}</span>
-            <span class="skill-level">Lv. ${value}</span>
+
+            <span class="skill-level">Lv. ${item.level}</span>
           </div>
 
-          <div class="rank">${rank.name}</div>
-          <p class="meaning">${rank.meaning}</p>
+          <div class="rank">${getRank(item.level)}</div>
+
+          <div class="sp-value">
+            ${item.sp.toLocaleString()} SP
+          </div>
+
+          <p class="sp-caption">
+            Next level: ${next} SP
+          </p>
+
+          <p class="sp-caption">
+            ${remaining}
+          </p>
+
         </article>
       `;
     }).join("");
@@ -576,53 +644,50 @@ function renderSkills(values) {
 
 /* PROGRESSION TAB */
 
-function renderProgression(values) {
+function renderProgression() {
   document.getElementById("progression").innerHTML =
-    attributes.map((attribute, i) => {
-      const value = values[i];
-      const rank = getRank(value);
-      const nextRank = ranks[ranks.indexOf(rank) + 1];
+    attributes.map(attribute => {
+      const item = getSkillData(attribute.id);
 
-      const progress = rank.min === 0
-        ? 0
-        : ((value - rank.min + 1) /
-          (rank.max - rank.min + 1)) * 100;
-
-      const remaining = nextRank
-        ? nextRank.min - value
-        : 0;
+      const isMax = item.nextThreshold === null;
 
       return `
         <article class="progress-card">
+
           <div class="skill-top">
             <span class="skill-dot"
               style="background:${attribute.color}"></span>
+
             <span class="skill-name">${attribute.name}</span>
-            <span class="skill-level">Lv. ${value}</span>
+
+            <span class="skill-level">Lv. ${item.level}</span>
           </div>
 
-          <div class="rank">${rank.name}</div>
-          <p class="meaning">${rank.meaning}</p>
+          <div class="rank">${getRank(item.level)}</div>
+
+          <div class="sp-value">
+            ${item.sp.toLocaleString()} SP
+          </div>
 
           <div class="progress-track">
             <div class="progress-fill"
-              style="width:${progress}%; background:${attribute.color}">
+              style="width:${isMax ? 100 : item.progress}%">
             </div>
           </div>
 
           <div class="progress-info">
-            <span>${value} / 100</span>
-            <span>${Math.round(progress)}%</span>
+            <span>${item.progress.toFixed(1)}%</span>
+            <span>${isMax ? "MAX" : item.spRemaining.toLocaleString() + " SP left"}</span>
           </div>
 
-          ${
-            nextRank
-              ? `<div class="next-rank">
-                   On the path to <strong>${nextRank.name}</strong><br>
-                   ${remaining} level${remaining === 1 ? "" : "s"} to go ✨
-                 </div>`
-              : `<div class="max-rank">✦ Maximum rank achieved ✦</div>`
-          }
+          <div class="next-rank">
+            ${
+              isMax
+                ? `<div class="max-rank">Maximum level achieved!</div>`
+                : `Next level requires <strong>${item.nextThreshold.toLocaleString()} SP</strong>`
+            }
+          </div>
+
         </article>
       `;
     }).join("");
@@ -633,24 +698,24 @@ function renderProgression(values) {
 
 document.querySelectorAll(".tab-button").forEach(button => {
   button.addEventListener("click", () => {
-    const selectedTab = button.dataset.tab;
+    const selected = button.dataset.tab;
 
     document.querySelectorAll(".tab-button").forEach(tab => {
       tab.classList.toggle("active", tab === button);
     });
 
     document.querySelectorAll(".tab-panel").forEach(panel => {
-      panel.hidden = panel.id !== "panel-" + selectedTab;
+      panel.hidden = panel.id !== "panel-" + selected;
     });
 
-    if (selectedTab === "overview" && radarChart) {
+    if (selected === "overview" && radarChart) {
       setTimeout(() => radarChart.resize(), 50);
     }
   });
 });
 
 
-/* LOAD NOTION DATA */
+/* LOAD DATA FROM CLOUDFLARE */
 
 async function loadCharacter() {
   try {
@@ -668,33 +733,25 @@ async function loadCharacter() {
       throw new Error(result.error);
     }
 
-    currentValues = getValues(result.stats || {});
+    currentDetails = result.details || {};
 
-    if (!radarChart) {
-      createChart();
-    } else {
-      radarChart.data.datasets[0].data =
-        currentValues.map(value => Math.min(value, currentScale));
-
-      radarChart.update();
-    }
-
-    renderSkills(currentValues);
-    renderProgression(currentValues);
+    updateChart();
+    renderSkills();
+    renderProgression();
 
     document.getElementById("status").textContent =
-      "Updated: " + new Date().toLocaleTimeString();
+      "Last updated: " + new Date().toLocaleTimeString();
 
   } catch (error) {
     console.error(error);
 
     document.getElementById("status").textContent =
-      "Unable to connect to character data";
+      "Unable to connect to character data.";
   }
 }
 
 
-/* INITIAL LOAD AND AUTO REFRESH */
+/* START AND AUTO REFRESH */
 
 loadCharacter();
 
