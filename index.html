@@ -2,737 +2,583 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Character Stats</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Stats</title>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --pale-blue: #D9E7F2;
-  --soft-blue: #B3CFE5;
-  --mid-blue: #A0C3DE;
-  --blue: #5F9BCA;
-  --purple: #5D6DA5;
-  --deep-blue: #344979;
-  --lavender: #C6C6E8;
-  --pink: #F7E5EB;
-  --white: #FFFFFF;
-  --background: #F8FBFE;
-}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
-* { box-sizing: border-box; }
+  <style>
+    :root {
+      --pale-blue: #D9E7F2;
+      --light-blue: #B3CFE5;
+      --soft-blue: #A0C3DE;
+      --blue: #5F9BCA;
+      --purple-blue: #5D6DA5;
+      --dark-blue: #344979;
+      --lavender: #C6C6E8;
+      --pink: #F7E5EB;
+      --white: #FFFFFF;
+      --ink: #344979;
+      --pixel-font: "Press Start 2P", monospace;
+    }
 
-body {
-  margin: 0;
-  padding: 12px;
-  background: var(--background);
-  color: var(--deep-blue);
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-  line-height: 1.8;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-main {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-}
+    body {
+      margin: 0;
+      padding: 18px;
+      background: var(--pale-blue);
+      color: var(--ink);
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      line-height: 1.9;
+    }
 
-/* NAVIGATION */
+    button {
+      font-family: var(--pixel-font);
+    }
 
-.tabs {
-  display: flex;
-  gap: 7px;
-  padding: 5px;
-  margin-bottom: 15px;
-  background: var(--pale-blue);
-  border: 2px solid var(--soft-blue);
-  border-radius: 3px;
-}
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
 
-.tab-button {
-  flex: 1;
-  padding: 11px 5px;
-  border: 2px solid transparent;
-  background: transparent;
-  color: var(--purple);
-  font: inherit;
-  font-size: 7px;
-  line-height: 1.8;
-  cursor: pointer;
-}
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
 
-.tab-button.active {
-  background: white;
-  border-color: var(--purple);
-  box-shadow: 3px 3px 0 var(--soft-blue);
-  color: var(--deep-blue);
-}
+    .tab {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 6px;
+      border: 3px solid var(--dark-blue);
+      background: var(--white);
+      color: var(--dark-blue);
+      font-size: 8px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--dark-blue);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
 
-.tab-panel[hidden] { display: none; }
+    .tab.active {
+      background: var(--dark-blue);
+      color: var(--white);
+    }
 
-/* WIDGET */
+    .tab:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--dark-blue);
+    }
 
-.widget {
-  background: white;
-  border: 2px solid var(--purple);
-  border-radius: 3px;
-  padding: 16px;
-  box-shadow: 4px 4px 0 var(--pale-blue);
-}
+    .panel {
+      display: none;
+    }
 
-.widget-heading {
-  text-align: center;
-  font-size: 10px;
-  line-height: 2;
-  margin: 3px 0 8px;
-}
+    .panel.active {
+      display: block;
+    }
 
-.widget-subtitle {
-  text-align: center;
-  color: var(--purple);
-  font-size: 7px;
-  line-height: 2;
-  margin: 0 0 14px;
-}
+    .section {
+      margin-bottom: 22px;
+      padding: 20px;
+      background: var(--white);
+      border: 3px solid var(--dark-blue);
+      box-shadow: 5px 5px 0 var(--dark-blue);
+    }
 
-/* GRAPH */
+    .section-title {
+      margin: 0 0 20px;
+      font-size: 12px;
+      line-height: 1.9;
+      text-align: center;
+      color: var(--dark-blue);
+    }
 
-.chart-container {
-  position: relative;
-  width: 100%;
-  max-width: 510px;
-  height: 410px;
-  margin: 0 auto;
-}
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 590px;
+      height: 440px;
+      margin: 0 auto;
+    }
 
-.chart-container canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
+    .attribute-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
 
-.graph-explanation {
-  background: var(--pale-blue);
-  border: 1px solid var(--soft-blue);
-  padding: 11px;
-  margin-top: 8px;
-  text-align: center;
-  color: var(--deep-blue);
-  font-size: 7px;
-  line-height: 2.2;
-}
+    .attribute-card {
+      min-width: 0;
+      padding: 15px;
+      border: 3px solid var(--dark-blue);
+      background: var(--pale-blue);
+      box-shadow: 3px 3px 0 var(--dark-blue);
+    }
 
-.graph-key {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
-}
+    .attribute-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
 
-.key-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 7px;
-}
+    .attribute-dot {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 13px;
+      border: 2px solid var(--dark-blue);
+    }
 
-.key-dot {
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--deep-blue);
-}
+    .attribute-name {
+      font-size: 10px;
+      color: var(--dark-blue);
+    }
 
-/* SKILL CARDS */
+    .attribute-level {
+      margin-bottom: 10px;
+      font-size: 8px;
+    }
 
-.skills-grid,
-.progress-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 11px;
-}
+    .attribute-info {
+      display: grid;
+      gap: 7px;
+      font-size: 7px;
+      overflow-wrap: anywhere;
+    }
 
-.skill-card,
-.progress-card {
-  background: var(--background);
-  border: 2px solid var(--pale-blue);
-  padding: 12px;
-  box-shadow: 2px 2px 0 var(--pink);
-  min-width: 0;
-}
+    .progress-track {
+      width: 100%;
+      height: 15px;
+      margin: 12px 0;
+      overflow: hidden;
+      border: 2px solid var(--dark-blue);
+      background: var(--white);
+    }
 
-.skill-top {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 9px;
-}
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.4s ease;
+      border-right: 2px solid var(--dark-blue);
+    }
 
-.skill-dot {
-  width: 10px;
-  height: 10px;
-  flex-shrink: 0;
-  border: 1px solid var(--deep-blue);
-}
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 7px;
+    }
 
-.skill-name {
-  font-size: 8px;
-  line-height: 1.8;
-  color: var(--deep-blue);
-}
+    .status {
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 2px solid var(--dark-blue);
+      background: var(--pink);
+      text-align: center;
+      font-size: 7px;
+      overflow-wrap: anywhere;
+    }
 
-.skill-level {
-  margin-left: auto;
-  font-size: 7px;
-  color: var(--purple);
-  white-space: nowrap;
-}
+    .status.ok {
+      background: var(--light-blue);
+    }
 
-.rank {
-  display: inline-block;
-  background: var(--pink);
-  border: 1px solid #E8CAD7;
-  padding: 5px 7px;
-  font-size: 7px;
-  margin-bottom: 8px;
-}
+    .empty {
+      padding: 25px 10px;
+      border: 2px dashed var(--dark-blue);
+      text-align: center;
+      font-size: 8px;
+    }
 
-.sp-value {
-  color: var(--blue);
-  font-size: 10px;
-  margin: 5px 0;
-  line-height: 2;
-}
+    .hidden {
+      display: none !important;
+    }
 
-.sp-caption {
-  font-size: 7px;
-  line-height: 2;
-  color: var(--purple);
-  margin: 3px 0;
-}
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        font-size: 7px;
+      }
 
-/* PROGRESS BARS */
+      .tabs {
+        gap: 5px;
+      }
 
-.progress-track {
-  height: 12px;
-  background: var(--pale-blue);
-  border: 1px solid var(--soft-blue);
-  margin-top: 10px;
-  overflow: hidden;
-}
+      .tab {
+        min-height: 48px;
+        padding: 8px 3px;
+        font-size: 6px;
+        line-height: 1.8;
+      }
 
-.progress-fill {
-  height: 100%;
-  transition: width .4s ease;
-}
+      .section {
+        padding: 13px;
+      }
 
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  gap: 5px;
-  margin-top: 7px;
-  color: var(--purple);
-  font-size: 7px;
-  line-height: 1.8;
-}
+      .section-title {
+        font-size: 9px;
+      }
 
-.next-rank {
-  color: var(--purple);
-  font-size: 7px;
-  line-height: 2;
-  margin-top: 10px;
-}
+      .chart-wrap {
+        height: 350px;
+      }
 
-.next-rank strong { color: var(--deep-blue); }
+      .attribute-grid {
+        grid-template-columns: 1fr;
+      }
 
-.max-rank {
-  color: var(--blue);
-  font-size: 7px;
-  margin-top: 10px;
-}
+      .attribute-name {
+        font-size: 9px;
+      }
 
-/* STATUS */
-
-#status {
-  color: var(--purple);
-  text-align: center;
-  font-size: 7px;
-  line-height: 2;
-  margin-top: 16px;
-}
-
-.footer {
-  color: var(--purple);
-  text-align: center;
-  font-size: 7px;
-  line-height: 2;
-  margin-top: 9px;
-}
-
-@media (max-width: 500px) {
-  body { padding: 8px; }
-
-  .widget { padding: 10px; }
-
-  .chart-container { height: 350px; }
-
-  .tab-button {
-    font-size: 6px;
-    padding: 9px 3px;
-  }
-
-  .skills-grid,
-  .progress-grid { gap: 8px; }
-
-  .skill-card,
-  .progress-card { padding: 9px; }
-}
-</style>
+      .attribute-info {
+        font-size: 7px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<main>
+  <main class="container">
 
-<nav class="tabs">
-  <button class="tab-button active" data-tab="overview">♡ OVERVIEW</button>
-  <button class="tab-button" data-tab="skills">✧ SKILLS</button>
-  <button class="tab-button" data-tab="progression">✦ PROGRESS</button>
-</nav>
+    <nav class="tabs">
+      <button class="tab active" data-tab="overview">♡ OVERVIEW</button>
+      <button class="tab" data-tab="skills">✧ SKILLS</button>
+      <button class="tab" data-tab="progress">✦ PROGRESS</button>
+    </nav>
 
-<section class="tab-panel" id="panel-overview">
-  <div class="widget">
-    <p class="widget-heading">ATTRIBUTE OVERVIEW</p>
-    <p class="widget-subtitle">SP PROGRESS TO YOUR NEXT LEVEL</p>
-
-    <div class="chart-container">
-      <canvas id="radarChart"></canvas>
-    </div>
-
-    <div class="graph-explanation">
-      EACH AXIS SHOWS YOUR LEVEL PROGRESS.<br>
-      0% = JUST REACHED YOUR LEVEL<br>
-      100% = READY FOR YOUR NEXT LEVEL!
-    </div>
-
-    <div class="graph-key" id="graphKey"></div>
-  </div>
-</section>
-
-<section class="tab-panel" id="panel-skills" hidden>
-  <div class="widget">
-    <p class="widget-heading">YOUR ATTRIBUTES</p>
-    <p class="widget-subtitle">CURRENT SKILL POINTS</p>
-    <div class="skills-grid" id="skills"></div>
-  </div>
-</section>
-
-<section class="tab-panel" id="panel-progression" hidden>
-  <div class="widget">
-    <p class="widget-heading">LEVEL PROGRESSION</p>
-    <p class="widget-subtitle">YOUR NEXT LEVEL GOALS</p>
-    <div class="progress-grid" id="progression"></div>
-  </div>
-</section>
-
-<div id="status">CONNECTING TO CHARACTER DATA...</div>
-<div class="footer">✦ KEEP GROWING, ONE LEVEL AT A TIME ✦</div>
-
-</main>
-
-<script>
-
-const API_URL =
-  "https://character-profile-api.bobodechihuahua.workers.dev/";
-
-/* DISTINCT ATTRIBUTE COLOURS */
-
-const attributes = [
-  { id: "STR", name: "Strength", color: "#5F9BCA" },
-  { id: "DEX", name: "Dexterity", color: "#D875A7" },
-  { id: "CON", name: "Constitution", color: "#75A85F" },
-  { id: "INT", name: "Intelligence", color: "#8976C2" },
-  { id: "WIS", name: "Wisdom", color: "#4DABB5" },
-  { id: "CHA", name: "Charisma", color: "#D99A55" }
-];
-
-function getRank(level) {
-  if (level === 0) return "Dormant";
-  if (level <= 10) return "Awakened";
-  if (level <= 20) return "Moonbound";
-  if (level <= 30) return "Initiate";
-  if (level <= 40) return "Attuned";
-  if (level <= 50) return "Adept";
-  if (level <= 60) return "Arcane";
-  if (level <= 70) return "Ascendant";
-  if (level <= 80) return "Transcendent";
-  if (level <= 90) return "Celestial";
-  return "Eternal";
-}
-
-let radarChart = null;
-let currentDetails = {};
-
-function getSkillData(skill) {
-  const item = currentDetails[skill] || {};
-
-  const sp = Number(item.sp) || 0;
-  const level = Number(item.level) || 0;
-  const currentThreshold = Number(item.currentThreshold) || 0;
-
-  const nextThreshold = item.nextThreshold === null
-    ? null
-    : Number(item.nextThreshold);
-
-  const progress = Number(item.progress) || 0;
-
-  return {
-    sp,
-    level,
-    currentThreshold,
-    nextThreshold,
-    spRemaining: Number(item.spRemaining) || 0,
-    progress: Math.max(0, Math.min(100, progress))
-  };
-}
-
-/* GRAPH COLOUR KEY */
-
-function renderGraphKey() {
-  document.getElementById("graphKey").innerHTML =
-    attributes.map(attribute => `
-      <div class="key-item">
-        <span class="key-dot"
-          style="background:${attribute.color}"></span>
-        ${attribute.id}
+    <section id="overview" class="panel active">
+      <div class="section">
+        <h1 class="section-title">ATTRIBUTE OVERVIEW</h1>
+        <div class="chart-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
       </div>
-    `).join("");
-}
+    </section>
 
-/* POKEMON-STYLE SPIDER GRAPH */
+    <section id="skills" class="panel">
+      <div class="section">
+        <h2 class="section-title">YOUR ATTRIBUTES</h2>
+        <div id="skillsGrid" class="attribute-grid"></div>
+      </div>
+    </section>
 
-function createChart() {
-  const ctx = document.getElementById("radarChart");
+    <section id="progress" class="panel">
+      <div class="section">
+        <h2 class="section-title">LEVEL PROGRESSION</h2>
+        <div id="progressGrid" class="attribute-grid"></div>
+      </div>
+    </section>
 
-  radarChart = new Chart(ctx, {
-    type: "radar",
+    <div id="status" class="status">CONNECTING TO CHARACTER DATA...</div>
 
-    data: {
-      labels: attributes.map(attribute => attribute.id),
+  </main>
 
-      datasets: [{
-        label: "Progress to next level",
+  <script>
+    const API_URL =
+      "https://character-profile-api.bobodechihuahua.workers.dev/";
 
-        data: attributes.map(attribute =>
-          getSkillData(attribute.id).progress
-        ),
+    const SKILLS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 
-        backgroundColor: "rgba(95, 155, 202, 0.30)",
-        borderColor: "#344979",
-        borderWidth: 2.5,
+    const SKILL_COLORS = {
+      STR: "#5F9BCA",
+      DEX: "#C6C6E8",
+      CON: "#A0C3DE",
+      INT: "#5D6DA5",
+      WIS: "#B3CFE5",
+      CHA: "#F7E5EB"
+    };
 
-        pointBackgroundColor: attributes.map(a => a.color),
-        pointBorderColor: "#344979",
-        pointBorderWidth: 1.5,
-        pointRadius: 6,
-        pointHoverRadius: 9
-      }]
-    },
+    let radarChart = null;
 
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
+    // Tab navigation
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(tab =>
+          tab.classList.remove("active")
+        );
 
-      animation: { duration: 450 },
+        document.querySelectorAll(".panel").forEach(panel =>
+          panel.classList.remove("active")
+        );
 
-      layout: {
-        padding: 15
-      },
+        button.classList.add("active");
 
-      plugins: {
-        legend: { display: false },
+        document.getElementById(button.dataset.tab)
+          .classList.add("active");
 
-        tooltip: {
-          backgroundColor: "#FFFFFF",
-          titleColor: "#344979",
-          bodyColor: "#5D6DA5",
-          borderColor: "#A0C3DE",
-          borderWidth: 1,
-          padding: 12,
-
-          titleFont: {
-            family: "Press Start 2P",
-            size: 8
-          },
-
-          bodyFont: {
-            family: "Press Start 2P",
-            size: 7
-          },
-
-          callbacks: {
-            title: function(items) {
-              return attributes[items[0].dataIndex].name;
-            },
-
-            label: function(context) {
-              const skill = attributes[context.dataIndex].id;
-              const item = getSkillData(skill);
-
-              return "PROGRESS: " + item.progress.toFixed(1) + "%";
-            },
-
-            afterLabel: function(context) {
-              const skill = attributes[context.dataIndex].id;
-              const item = getSkillData(skill);
-
-              if (item.nextThreshold === null) {
-                return ["MAXIMUM LEVEL REACHED"];
-              }
-
-              return [
-                "LEVEL: " + item.level,
-                "CURRENT SP: " + item.sp.toLocaleString(),
-                "NEXT LEVEL: " + item.nextThreshold.toLocaleString() + " SP",
-                "REMAINING: " + item.spRemaining.toLocaleString() + " SP"
-              ];
-            }
-          }
+        if (radarChart) {
+          radarChart.resize();
         }
-      },
+      });
+    });
 
-      scales: {
-        r: {
-          min: 0,
-          max: 100,
+    function getSkillData(skill, response) {
+      const details = response.details?.[skill] || {};
 
-          ticks: {
-            stepSize: 20,
-            color: "#5D6DA5",
-            backdropColor: "transparent",
-            showLabelBackdrop: false,
+      const sp = Number(details.sp ?? 0);
+      const level = Number(details.level ?? response.stats?.[skill] ?? 0);
+      const currentThreshold = Number(details.currentThreshold ?? 0);
 
-            font: {
+      const nextThreshold =
+        details.nextThreshold === null ||
+        details.nextThreshold === undefined
+          ? null
+          : Number(details.nextThreshold);
+
+      const remaining =
+        details.spRemaining === undefined
+          ? (nextThreshold === null ? 0 : Math.max(0, nextThreshold - sp))
+          : Number(details.spRemaining);
+
+      const progress =
+        nextThreshold === null
+          ? 100
+          : Math.min(100, Math.max(0, Number(details.progress ?? 0)));
+
+      return {
+        skill,
+        sp,
+        level,
+        currentThreshold,
+        nextThreshold,
+        remaining,
+        progress
+      };
+    }
+
+    function formatNumber(value) {
+      return Math.round(Number(value) || 0).toLocaleString("en-US");
+    }
+
+    function renderChart(data) {
+      const canvas = document.getElementById("radarChart");
+
+      const chartData = {
+        labels: SKILLS,
+        datasets: [{
+          data: data.map(item => item.progress),
+          backgroundColor: "rgba(95, 155, 202, 0.25)",
+          borderColor: "#344979",
+          borderWidth: 3,
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          pointBackgroundColor: SKILLS.map(skill => SKILL_COLORS[skill]),
+          pointBorderColor: "#344979",
+          pointBorderWidth: 3,
+          pointHoverBackgroundColor: SKILLS.map(skill => SKILL_COLORS[skill]),
+          pointHoverBorderColor: "#344979",
+          pointHoverBorderWidth: 4
+        }]
+      };
+
+      const options = {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: {
+          duration: 500
+        },
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            backgroundColor: "#344979",
+            titleColor: "#FFFFFF",
+            bodyColor: "#FFFFFF",
+            borderColor: "#D9E7F2",
+            borderWidth: 2,
+            padding: 12,
+            titleFont: {
+              family: "Press Start 2P",
+              size: 9
+            },
+            bodyFont: {
               family: "Press Start 2P",
               size: 7
             },
+            callbacks: {
+              title: items => items[0].label,
+              label: context => {
+                const item = data[context.dataIndex];
 
-            callback: value => value + "%"
-          },
-
-          grid: {
-            circular: false,
-            color: "#C6C6E8",
-            lineWidth: 1.3
-          },
-
-          angleLines: {
-            color: "#B3CFE5",
-            lineWidth: 1.3
-          },
-
-          pointLabels: {
-            color: "#344979",
-            padding: 10,
-
-            font: {
-              family: "Press Start 2P",
-              size: 8
+                return [
+                  `PROGRESS: ${Math.round(item.progress)}%`,
+                  `CURRENT SP: ${formatNumber(item.sp)}`,
+                  item.nextThreshold === null
+                    ? "MAX LEVEL"
+                    : `NEXT LEVEL: ${formatNumber(item.nextThreshold)}`,
+                  `SP REMAINING: ${formatNumber(item.remaining)}`
+                ];
+              }
+            }
+          }
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 100,
+            beginAtZero: true,
+            ticks: {
+              stepSize: 20,
+              showLabelBackdrop: false,
+              color: "#344979",
+              font: {
+                family: "Press Start 2P",
+                size: 7
+              },
+              callback: value => `${value}%`
             },
-
-            callback: function(label, index) {
-              const skill = attributes[index].id;
-              const progress = getSkillData(skill).progress;
-
-              return [
-                label,
-                progress.toFixed(0) + "%"
-              ];
+            grid: {
+              circular: false,
+              color: "#A0C3DE",
+              lineWidth: 1.5
+            },
+            angleLines: {
+              color: "#5D6DA5",
+              lineWidth: 1.5
+            },
+            pointLabels: {
+              color: "#344979",
+              padding: 12,
+              font: {
+                family: "Press Start 2P",
+                size: 8
+              }
             }
           }
         }
+      };
+
+      if (radarChart) {
+        radarChart.data = chartData;
+        radarChart.options = options;
+        radarChart.update();
+      } else {
+        radarChart = new Chart(canvas, {
+          type: "radar",
+          data: chartData,
+          options
+        });
       }
     }
-  });
-}
 
-function updateChart() {
-  const values = attributes.map(attribute =>
-    getSkillData(attribute.id).progress
-  );
+    function renderSkills(data) {
+      const grid = document.getElementById("skillsGrid");
 
-  if (!radarChart) {
-    createChart();
-    return;
-  }
-
-  radarChart.data.datasets[0].data = values;
-  radarChart.update();
-}
-
-/* SKILLS */
-
-function renderSkills() {
-  document.getElementById("skills").innerHTML =
-    attributes.map(attribute => {
-      const item = getSkillData(attribute.id);
-
-      const next = item.nextThreshold === null
-        ? "MAX"
-        : item.nextThreshold.toLocaleString();
-
-      const remaining = item.nextThreshold === null
-        ? "MAXIMUM LEVEL REACHED"
-        : item.spRemaining.toLocaleString() + " SP TO GO";
-
-      return `
-        <article class="skill-card">
-
-          <div class="skill-top">
-            <span class="skill-dot"
-              style="background:${attribute.color}"></span>
-            <span class="skill-name">${attribute.name}</span>
-            <span class="skill-level">LV. ${item.level}</span>
+      grid.innerHTML = data.map(item => `
+        <article class="attribute-card">
+          <div class="attribute-heading">
+            <span class="attribute-dot"
+              style="background:${SKILL_COLORS[item.skill]}"></span>
+            <span class="attribute-name">${item.skill}</span>
           </div>
 
-          <div class="rank">${getRank(item.level)}</div>
+          <div class="attribute-level">LEVEL ${item.level}</div>
 
-          <div class="sp-value">
-            ${item.sp.toLocaleString()} SP
+          <div class="attribute-info">
+            <div>CURRENT SP: ${formatNumber(item.sp)}</div>
+            <div>LEVEL START: ${formatNumber(item.currentThreshold)}</div>
+            <div>NEXT LEVEL: ${
+              item.nextThreshold === null
+                ? "MAX LEVEL"
+                : formatNumber(item.nextThreshold)
+            }</div>
+            <div>SP REMAINING: ${formatNumber(item.remaining)}</div>
           </div>
-
-          <p class="sp-caption">
-            NEXT LEVEL: ${next} SP
-          </p>
-
-          <p class="sp-caption">${remaining}</p>
-
-          <div class="progress-track">
-            <div class="progress-fill"
-              style="width:${item.progress}%;background:${attribute.color}">
-            </div>
-          </div>
-
-          <p class="sp-caption">
-            ${item.progress.toFixed(1)}% COMPLETE
-          </p>
-
         </article>
-      `;
-    }).join("");
-}
+      `).join("");
+    }
 
-/* PROGRESSION */
+    function renderProgress(data) {
+      const grid = document.getElementById("progressGrid");
 
-function renderProgression() {
-  document.getElementById("progression").innerHTML =
-    attributes.map(attribute => {
-      const item = getSkillData(attribute.id);
-      const isMax = item.nextThreshold === null;
-
-      return `
-        <article class="progress-card">
-
-          <div class="skill-top">
-            <span class="skill-dot"
-              style="background:${attribute.color}"></span>
-            <span class="skill-name">${attribute.name}</span>
-            <span class="skill-level">LV. ${item.level}</span>
+      grid.innerHTML = data.map(item => `
+        <article class="attribute-card">
+          <div class="attribute-heading">
+            <span class="attribute-dot"
+              style="background:${SKILL_COLORS[item.skill]}"></span>
+            <span class="attribute-name">${item.skill}</span>
           </div>
 
-          <div class="rank">${getRank(item.level)}</div>
-
-          <div class="sp-value">
-            ${item.sp.toLocaleString()} SP
+          <div class="progress-top">
+            <span>LEVEL ${item.level}</span>
+            <span>${Math.round(item.progress)}%</span>
           </div>
 
           <div class="progress-track">
             <div class="progress-fill"
-              style="width:${isMax ? 100 : item.progress}%;background:${attribute.color}">
-            </div>
+              style="
+                width:${item.progress}%;
+                background:${SKILL_COLORS[item.skill]};
+              "></div>
           </div>
 
-          <div class="progress-info">
-            <span>${item.progress.toFixed(1)}%</span>
-            <span>${isMax ? "MAX" : item.spRemaining.toLocaleString() + " SP LEFT"}</span>
+          <div class="attribute-info">
+            <div>SP: ${formatNumber(item.sp)}</div>
+            <div>${
+              item.nextThreshold === null
+                ? "MAX LEVEL REACHED"
+                : `${formatNumber(item.remaining)} SP TO NEXT LEVEL`
+            }</div>
           </div>
-
-          <div class="next-rank">
-            ${
-              isMax
-                ? `<div class="max-rank">MAXIMUM LEVEL!</div>`
-                : `NEXT LEVEL: <strong>${item.nextThreshold.toLocaleString()} SP</strong>`
-            }
-          </div>
-
         </article>
-      `;
-    }).join("");
-}
-
-/* TABS */
-
-document.querySelectorAll(".tab-button").forEach(button => {
-  button.addEventListener("click", () => {
-    const selected = button.dataset.tab;
-
-    document.querySelectorAll(".tab-button").forEach(tab => {
-      tab.classList.toggle("active", tab === button);
-    });
-
-    document.querySelectorAll(".tab-panel").forEach(panel => {
-      panel.hidden = panel.id !== "panel-" + selected;
-    });
-
-    if (selected === "overview" && radarChart) {
-      setTimeout(() => radarChart.resize(), 50);
-    }
-  });
-});
-
-/* CLOUDFLARE DATA */
-
-async function loadCharacter() {
-  try {
-    const response = await fetch(API_URL, {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("Could not load character data");
+      `).join("");
     }
 
-    const result = await response.json();
+    async function loadCharacterData() {
+      const status = document.getElementById("status");
 
-    if (result.error) {
-      throw new Error(result.error);
+      try {
+        const response = await fetch(API_URL, {
+          method: "GET",
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error(`API ERROR ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!result.details || !result.stats) {
+          throw new Error("INVALID CHARACTER DATA");
+        }
+
+        const data = SKILLS.map(skill =>
+          getSkillData(skill, result)
+        );
+
+        renderChart(data);
+        renderSkills(data);
+        renderProgress(data);
+
+        status.textContent = "✦ CHARACTER DATA UPDATED ✦";
+        status.classList.add("ok");
+
+      } catch (error) {
+        console.error("Character data error:", error);
+
+        status.textContent = "UNABLE TO LOAD CHARACTER DATA. CHECK API CONNECTION.";
+        status.classList.remove("ok");
+      }
     }
 
-    currentDetails = result.details || {};
+    loadCharacterData();
 
-    updateChart();
-    renderSkills();
-    renderProgression();
-    renderGraphKey();
-
-    document.getElementById("status").textContent =
-      "LAST UPDATED: " + new Date().toLocaleTimeString();
-
-  } catch (error) {
-    console.error(error);
-
-    document.getElementById("status").textContent =
-      "UNABLE TO CONNECT TO CHARACTER DATA";
-  }
-}
-
-/* INITIAL LOAD + AUTOMATIC REFRESH */
-
-loadCharacter();
-setInterval(loadCharacter, 60000);
-
-</script>
+    // Automatically refresh Notion data every 60 seconds.
+    setInterval(loadCharacterData, 60000);
+  </script>
 </body>
 </html>
