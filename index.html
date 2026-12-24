@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,6 +102,115 @@
       line-height: 1.9;
       text-align: center;
       color: var(--dark-blue);
+    }
+
+    .character-card {
+      margin-bottom: 18px;
+      padding: 18px;
+      border: 3px solid var(--dark-blue);
+      background: var(--pink);
+      box-shadow: 4px 4px 0 var(--dark-blue);
+    }
+
+    .character-avatar {
+      display: block;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 12px;
+      object-fit: cover;
+      image-rendering: pixelated;
+      border: 3px solid var(--dark-blue);
+      box-shadow: 4px 4px 0 var(--dark-blue);
+      background: var(--white);
+    }
+
+    .character-name {
+      margin: 0 0 10px;
+      font-size: 11px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .character-title {
+      margin-bottom: 16px;
+      color: var(--purple-blue);
+      font-size: 8px;
+      text-align: center;
+    }
+
+    .character-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .character-stat {
+      min-width: 0;
+      padding: 10px 6px;
+      border: 2px solid var(--dark-blue);
+      background: var(--white);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .character-stat-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 6px;
+      line-height: 1.8;
+    }
+
+    .character-stat-value {
+      display: block;
+      font-size: 9px;
+      line-height: 1.8;
+    }
+
+    .xp-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 7px;
+    }
+
+    .xp-track {
+      height: 17px;
+      margin: 10px 0 7px;
+      overflow: hidden;
+      border: 2px solid var(--dark-blue);
+      background: var(--white);
+    }
+
+    .xp-fill {
+      height: 100%;
+      background: #A98BE8;
+      border-right: 2px solid var(--dark-blue);
+      transition: width 0.4s ease;
+    }
+
+    .xp-caption {
+      font-size: 6px;
+      text-align: center;
+    }
+
+    .chart-toggle {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+      margin: 0 auto 16px;
+      padding: 9px;
+      border: 3px solid var(--dark-blue);
+      background: var(--lavender);
+      color: var(--dark-blue);
+      box-shadow: 4px 4px 0 var(--dark-blue);
+      font-size: 7px;
+      cursor: pointer;
+    }
+
+    .chart-toggle:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--dark-blue);
     }
 
     .chart-wrap {
@@ -225,6 +335,22 @@
         padding: 13px;
       }
 
+      .character-card {
+        padding: 13px;
+      }
+
+      .character-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .character-stat-label {
+        font-size: 5px;
+      }
+
+      .character-stat-value {
+        font-size: 8px;
+      }
+
       .section-title {
         font-size: 9px;
       }
@@ -259,8 +385,19 @@
 
     <section id="overview" class="panel active">
       <div class="section">
-        <h1 class="section-title">ATTRIBUTE OVERVIEW</h1>
-        <div class="chart-wrap">
+        <h1 class="section-title">CHARACTER STATUS</h1>
+        <div id="characterCard" class="character-card">
+          <div class="empty">LOADING CHARACTER...</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">ATTRIBUTE OVERVIEW</h2>
+        <button id="chartToggle" class="chart-toggle" type="button"
+          aria-expanded="true" aria-controls="chartWrap">
+          ✧ HIDE SPIDER GRAPH ✧
+        </button>
+        <div id="chartWrap" class="chart-wrap">
           <canvas id="radarChart"></canvas>
         </div>
       </div>
@@ -301,7 +438,6 @@
 
     let radarChart = null;
 
-    // Apply the pixel font to every Chart.js text element.
     Chart.defaults.font.family = '"Press Start 2P"';
     Chart.defaults.color = "#344979";
 
@@ -365,6 +501,70 @@
       return Math.round(Number(value) || 0).toLocaleString("en-US");
     }
 
+    function renderCharacter(character) {
+      const card = document.getElementById("characterCard");
+      const level = Number(character.level ?? 0);
+      const totalXp = Number(character.totalXp ?? 0);
+      const xpProgress = Math.min(100, Math.max(0, Number(character.xpProgress ?? 0)));
+      const xpRemaining = Number(character.xpRemaining ?? 0);
+      const nextThreshold = character.nextXpThreshold;
+
+      card.innerHTML = `
+        <img class="character-avatar" src="character-avatar.webp" alt="Lisa's character portrait">
+        <h2 class="character-name">✧ LISA ✧</h2>
+        <div class="character-title">${character.title || "Adventurer"}</div>
+
+        <div class="character-stats">
+          <div class="character-stat">
+            <span class="character-stat-label">LEVEL</span>
+            <span class="character-stat-value">${formatNumber(level)}</span>
+          </div>
+          <div class="character-stat">
+            <span class="character-stat-label">TOTAL XP</span>
+            <span class="character-stat-value">${formatNumber(totalXp)}</span>
+          </div>
+          <div class="character-stat">
+            <span class="character-stat-label">COINS LEFT</span>
+            <span class="character-stat-value">🪙 ${formatNumber(character.coinsLeft)}</span>
+          </div>
+          <div class="character-stat">
+            <span class="character-stat-label">COINS SPENT</span>
+            <span class="character-stat-value">🪙 ${formatNumber(character.coinsSpent)}</span>
+          </div>
+        </div>
+
+        <div class="xp-heading">
+          <span>XP PROGRESS</span>
+          <span>${Math.round(xpProgress)}%</span>
+        </div>
+        <div class="xp-track">
+          <div class="xp-fill" style="width:${xpProgress}%"></div>
+        </div>
+        <div class="xp-caption">
+          ${nextThreshold === null
+            ? "MAX LEVEL REACHED"
+            : `${formatNumber(xpRemaining)} XP TO LEVEL ${level + 1}`}
+        </div>
+      `;
+    }
+
+    // Show or hide the spider graph.
+    const chartToggle = document.getElementById("chartToggle");
+    const chartWrap = document.getElementById("chartWrap");
+
+    chartToggle.addEventListener("click", () => {
+      const isVisible = !chartWrap.classList.contains("hidden");
+      chartWrap.classList.toggle("hidden", isVisible);
+      chartToggle.textContent = isVisible
+        ? "✧ SHOW SPIDER GRAPH ✧"
+        : "✧ HIDE SPIDER GRAPH ✧";
+      chartToggle.setAttribute("aria-expanded", String(!isVisible));
+
+      if (!isVisible && radarChart) {
+        requestAnimationFrame(() => radarChart.resize());
+      }
+    });
+
     function renderChart(data) {
       const canvas = document.getElementById("radarChart");
 
@@ -390,7 +590,6 @@
         responsive: true,
         maintainAspectRatio: false,
 
-        // Extra space prevents outer labels such as STR being clipped.
         layout: {
           padding: {
             top: 35,
@@ -481,12 +680,8 @@
               color: "#344979",
               padding: 18,
 
-              // Show each attribute AND its current progress percentage.
               callback: (label, index) => {
-                const percentage = Math.round(
-                  data[index].progress
-                );
-
+                const percentage = Math.round(data[index].progress);
                 return `${label} ${percentage}%`;
               },
 
@@ -529,7 +724,7 @@
           <div class="attribute-info">
             <div>CURRENT SP: ${formatNumber(item.sp)}</div>
             <div>LEVEL START: ${formatNumber(item.currentThreshold)}</div>
-            <div> NEXT LEVEL: ${
+            <div>NEXT LEVEL: ${
               item.nextThreshold === null
                 ? "MAX LEVEL"
                 : formatNumber(item.nextThreshold)
@@ -591,9 +786,11 @@
 
         const result = await response.json();
 
-        if (!result.details || !result.stats) {
+        if (!result.details || !result.stats || !result.character) {
           throw new Error("INVALID CHARACTER DATA");
         }
+
+        renderCharacter(result.character);
 
         const data = SKILLS.map(skill =>
           getSkillData(skill, result)
