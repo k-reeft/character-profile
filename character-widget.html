@@ -229,7 +229,7 @@ body {
 
       <div class="portrait-frame">
         <img class="portrait"
-             src="character-avatar.gif"
+             src="https://k-reeft.github.io/character-profile/character-avatar.gif"
              alt="Lisa and her Chihuahua">
       </div>
 
@@ -289,32 +289,32 @@ body {
     <div class="skills">
 
       <div class="skill">
-        <img src="skill-str.gif" alt="Strength">
+        <img src="https://k-reeft.github.io/character-profile/skill-str.gif" alt="Strength" class="skill-icon">
         <span>STR</span>
       </div>
 
       <div class="skill">
-        <img src="skill-dex.gif" alt="Dexterity">
+        <img src="https://k-reeft.github.io/character-profile/skill-dex.gif" alt="Dexterity" class="skill-icon">
         <span>DEX</span>
       </div>
 
       <div class="skill">
-        <img src="skill-con.gif" alt="Constitution">
+        <img src="https://k-reeft.github.io/character-profile/skill-con.gif" alt="Constitution" class="skill-icon">
         <span>CON</span>
       </div>
 
       <div class="skill">
-        <img src="skill-int.gif" alt="Intelligence">
+        <img src="https://k-reeft.github.io/character-profile/skill-int.gif" alt="Intelligence" class="skill-icon">
         <span>INT</span>
       </div>
 
       <div class="skill">
-        <img src="skill-wis.gif" alt="Wisdom">
+        <img src="https://k-reeft.github.io/character-profile/skill-wis.gif" alt="Wisdom" class="skill-icon">
         <span>WIS</span>
       </div>
 
       <div class="skill">
-        <img src="skill-cha.gif" alt="Charisma">
+        <img src="https://k-reeft.github.io/character-profile/skill-cha.gif" alt="Charisma" class="skill-icon">
         <span>CHA</span>
       </div>
 
@@ -385,8 +385,15 @@ async function loadCharacter() {
   }
 }
 
+// Report missing icon files in the browser console.
+document.querySelectorAll(".skill-icon").forEach(icon => {
+  icon.addEventListener("error", () => {
+    console.error("Could not load skill icon:", icon.src);
+  });
+});
+
 loadCharacter();
-setInterval(loadCharacter,60000);
+setInterval(loadCharacter, 60000);
 </script>
 </body>
 </html>
