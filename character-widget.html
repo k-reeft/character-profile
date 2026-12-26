@@ -1,491 +1,299 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Character Widget</title>
+<title>Lisa · RPG Status</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --blue:#B8D5F2;
-  --light-blue:#E8F2FC;
-  --pale-blue:#F4F8FF;
-  --navy:#263568;
-  --lavender:#A4B8F0;
-  --white:#FFFFFF;
+:root{
+  --blue:#B8D5F2;--light-blue:#E8F2FC;--pale-blue:#F4F8FF;
+  --navy:#263568;--lavender:#A4B8F0;--soft-lavender:#C9C9F2;
+  --white:#fff;--muted:#6879AC;--shadow:7px 7px 0 var(--navy);
 }
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  padding:10px;
-  background:transparent;
-  color:var(--navy);
+*{box-sizing:border-box}
+html{min-height:100%}
+body{
+  margin:0;padding:16px;background:transparent;color:var(--navy);
   font-family:'Press Start 2P',monospace;
 }
-.card {
-  width:100%;
-  max-width:560px;
-  margin:auto;
-  padding:18px;
-  background:var(--light-blue);
-  border:4px solid var(--navy);
-  box-shadow:7px 7px 0 var(--navy);
+.dashboard{
+  width:min(100%,1500px);margin:0 auto;
+  display:grid;grid-template-columns:minmax(430px,.88fr) minmax(500px,1.12fr);
+  gap:20px;align-items:start;
 }
-.header {
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding-bottom:15px;
+.panel{
+  min-width:0;background:var(--light-blue);border:4px solid var(--navy);
+  box-shadow:var(--shadow);padding:20px;
+}
+.character-panel{max-width:100%}
+.world-panel{background:var(--blue);padding:16px}
+.header{
+  display:flex;align-items:center;gap:17px;padding-bottom:16px;
   border-bottom:3px dashed var(--lavender);
 }
-.avatar {
-  width:94px;
-  height:94px;
-  object-fit:cover;
-  border:4px solid var(--navy);
-  background:white;
-  image-rendering:pixelated;
-  flex-shrink:0;
+.avatar{
+  width:108px;height:108px;object-fit:cover;border:4px solid var(--navy);
+  background:white;image-rendering:pixelated;flex-shrink:0;
 }
-.player-info { flex:1; min-width:0; }
-.player-name { font-size:13px; line-height:1.8; margin-bottom:7px; }
-.online { font-size:8px; color:#438E83; margin-bottom:10px; }
-.level-title { font-size:8px; line-height:1.8; color:#536AA8; }
+.player-info{flex:1;min-width:0}
+.player-name{font-size:15px;line-height:1.9;margin-bottom:8px}
+.online{font-size:9px;color:#438E83;margin-bottom:10px}
+.level-title{font-size:9px;line-height:1.9;color:#536AA8}
+.section{margin-top:20px}
+.section-heading{font-size:11px;line-height:1.8;margin-bottom:12px}
+.level-line{display:flex;justify-content:space-between;gap:10px;font-size:9px;line-height:1.8;margin-bottom:8px}
+.xp-track{
+  position:relative;width:100%;height:23px;border:3px solid var(--navy);
+  background:white;padding:3px;overflow:hidden;
+}
+.xp-segments{height:100%;display:flex;gap:3px;position:relative;z-index:1}
+.xp-segment{height:100%;flex:1;background:#E5EAF7}
+.xp-segment.filled{background:var(--lavender)}
+.xp-star{
+  position:absolute;z-index:2;top:50%;left:0;transform:translate(-50%,-55%);
+  font-family:Arial,sans-serif;font-size:17px;color:var(--navy);
+  text-shadow:1px 1px 0 white;line-height:1;pointer-events:none;
+}
+.progress-caption{font-size:8px;line-height:1.9;margin-top:8px;color:#596B9B}
+.attribute-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.attribute{
+  position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;
+  gap:6px;padding:9px 3px;border:3px solid var(--navy);background:white;
+  cursor:help;box-shadow:3px 3px 0 var(--navy);
+}
+.attribute img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated}
+.attribute-name{font-size:9px}
+.attribute-tooltip{
+  visibility:hidden;opacity:0;position:absolute;z-index:20;left:50%;
+  bottom:calc(100% + 12px);transform:translateX(-50%);width:220px;padding:13px;
+  background:var(--navy);color:white;border:3px solid var(--lavender);
+  box-shadow:4px 4px 0 rgba(38,53,104,.25);font-size:8px;line-height:2;
+  text-align:left;pointer-events:none;
+}
+.attribute:hover .attribute-tooltip,.attribute:focus-within .attribute-tooltip{visibility:visible;opacity:1}
+.tip-title{color:#D7D9FF;margin-bottom:5px}
+.tip-track{height:9px;border:2px solid white;margin:6px 0;background:#52618E}
+.tip-fill{height:100%;background:var(--blue)}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet-box{background:white;border:3px solid var(--navy);padding:13px 10px}
+.wallet-label{font-size:8px;line-height:1.9;color:#6879AC;margin-bottom:8px}
+.wallet-value{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.mood-section{margin-top:21px;padding-top:17px;border-top:3px dashed var(--lavender)}
+.mood-heading-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.mood-heading{font-size:11px;line-height:1.8}
+.week-label{font-size:8px;color:#6879AC;text-align:right;line-height:1.8}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.day{
+  min-width:0;min-height:94px;padding:8px 3px;border:3px solid var(--navy);
+  background:white;color:var(--navy);display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;gap:5px;cursor:pointer;font-family:inherit;
+}
+.day:disabled{opacity:.35;cursor:not-allowed;background:#E1E6F3}
+.day.today{background:#DCE9FC;outline:2px solid var(--lavender);outline-offset:2px}
+.day.selected{background:#E8DFFB}
+.day-name{font-size:8px}.day-number{font-size:9px}
+.day img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;background:white;border:2px solid var(--navy)}
+.empty-mood{font-size:17px;color:#829BE8}
+.mood-note{margin-top:11px;font-size:8px;line-height:1.9;color:#6879AC;text-align:center}
 
-.section { margin-top:17px; }
-.section-heading { font-size:10px; margin-bottom:12px; }
-.level-line {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  font-size:8px;
-  line-height:1.8;
-  margin-bottom:7px;
+/* WORLD STATUS */
+.world-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:15px 14px;background:var(--light-blue);border:4px double var(--navy);
+  box-shadow:4px 4px 0 var(--navy);margin-bottom:18px;
 }
-.progress-track {
-  width:100%;
-  height:15px;
-  border:3px solid var(--navy);
-  background:white;
-  padding:2px;
+.world-title{font-size:16px;line-height:1.7}
+.world-online{font-size:8px;line-height:1.8;color:#829BE8;text-align:right}
+.year-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 3px 9px}
+.year-number{font-size:14px}.year-percent{font-size:12px;color:#829BE8}
+.year-track{
+  height:24px;padding:4px;border:3px solid var(--navy);background:white;
+  box-shadow:3px 3px 0 rgba(38,53,104,.22);
 }
-.progress-fill {
-  height:100%;
-  width:0%;
-  background:var(--lavender);
-  transition:width .3s ease;
+.year-fill{
+  height:100%;width:0%;position:relative;
+  background:repeating-linear-gradient(90deg,#829BE8 0 12px,#A4B8F0 12px 16px);
+  transition:width .4s ease;
 }
-.progress-caption {
-  font-size:7px;
-  line-height:1.9;
-  margin-top:7px;
-  color:#596B9B;
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:15px 0 20px}
+.month{
+  text-align:center;padding:8px 2px;border:2px solid var(--navy);
+  background:#D8D8F3;font-size:7px;line-height:1.5;
 }
-
-/* ATTRIBUTES */
-.attribute-row {
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:7px;
+.month.current{background:#829BE8;color:white;box-shadow:2px 2px 0 var(--navy)}
+.month.past{background:#B8D5F2}
+.clock-card{
+  min-height:280px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;position:relative;text-align:center;gap:25px;
+  padding:28px 15px;background:var(--light-blue);border:4px solid var(--navy);
+  box-shadow:5px 5px 0 var(--navy);overflow:hidden;
 }
-.attribute {
-  position:relative;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  padding:8px 2px;
-  border:3px solid var(--navy);
-  background:white;
-  cursor:help;
-  box-shadow:3px 3px 0 var(--navy);
+.clock-card:before,.clock-card:after{content:"✦";position:absolute;color:#829BE8;font-size:16px}
+.clock-card:before{top:18px;left:18px}.clock-card:after{bottom:18px;right:18px}
+.greeting{font-size:12px;line-height:1.9;color:#6879AC}
+.clock-line{display:flex;align-items:center;justify-content:center;gap:18px;width:100%}
+.clock-moon{font-family:Arial,sans-serif;font-size:23px;color:#829BE8}
+.clock-time{
+  font-size:clamp(28px,4vw,54px);line-height:1.5;letter-spacing:1px;
+  text-shadow:3px 3px 0 #A4B8F0;
 }
-.attribute img {
-  width:34px;
-  height:34px;
-  object-fit:contain;
-  image-rendering:pixelated;
+.clock-date{font-size:11px;line-height:2;color:#6879AC}
+.next-year{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  margin-top:19px;padding:20px 16px;background:#F4F8FF;
+  border:4px solid var(--navy);box-shadow:4px 4px 0 var(--navy);
 }
-.attribute-name { font-size:8px; }
-.attribute-tooltip {
-  visibility:hidden;
-  opacity:0;
-  position:absolute;
-  z-index:20;
-  left:50%;
-  bottom:calc(100% + 12px);
-  transform:translateX(-50%);
-  width:205px;
-  padding:12px;
-  background:var(--navy);
-  color:white;
-  border:3px solid var(--lavender);
-  box-shadow:4px 4px 0 rgba(38,53,104,.25);
-  font-size:8px;
-  line-height:2;
-  text-align:left;
-  pointer-events:none;
-}
-.attribute:hover .attribute-tooltip,
-.attribute:focus-within .attribute-tooltip {
-  visibility:visible;
-  opacity:1;
-}
-.tip-title { color:#D7D9FF; margin-bottom:5px; }
-.tip-track { height:8px; border:2px solid white; margin:5px 0; background:#52618E; }
-.tip-fill { height:100%; background:var(--blue); }
-
-/* WALLET */
-.wallet {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-.wallet-box {
-  background:white;
-  border:3px solid var(--navy);
-  padding:11px 8px;
-}
-.wallet-label {
-  font-size:7px;
-  line-height:1.8;
-  color:#6879AC;
-  margin-bottom:8px;
-}
-.wallet-value {
-  font-size:11px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
-}
-
-/* MOOD JOURNAL */
-.mood-section {
-  margin-top:19px;
-  padding-top:15px;
-  border-top:3px dashed var(--lavender);
-}
-.mood-heading-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:12px;
-}
-.mood-heading { font-size:10px; line-height:1.8; }
-.week-label { font-size:7px; color:#6879AC; text-align:right; line-height:1.8; }
-
-.calendar {
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:6px;
-}
-.day {
-  min-width:0;
-  min-height:82px;
-  padding:7px 2px;
-  border:3px solid var(--navy);
-  background:white;
-  color:var(--navy);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:space-between;
-  gap:5px;
-  cursor:pointer;
-  font-family:inherit;
-}
-.day:disabled {
-  opacity:.35;
-  cursor:not-allowed;
-  background:#E1E6F3;
-}
-.day.today { background:#DCE9FC; outline:2px solid var(--lavender); outline-offset:2px; }
-.day.selected { background:#E8DFFB; }
-.day-name { font-size:7px; }
-.day-number { font-size:8px; }
-.day img {
-  width:43px;
-  height:43px;
-  object-fit:contain;
-  image-rendering:pixelated;
-  background:white;
-  border:2px solid var(--navy);
-}
-.empty-mood { font-size:15px; color:#829BE8; }
-.mood-note {
-  margin-top:10px;
-  font-size:7px;
-  line-height:1.9;
-  color:#6879AC;
-  text-align:center;
-}
+.next-label{font-size:9px;line-height:2.1}
+.countdown{font-size:clamp(13px,1.7vw,21px);line-height:1.7;color:#829BE8;text-align:right}
+.system-note{text-align:center;margin-top:20px;font-size:8px;line-height:1.8;color:#6578A8;letter-spacing:1px}
 
 /* MOOD PICKER */
-.modal-overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:rgba(22,31,67,.82);
-  align-items:center;
-  justify-content:center;
-  padding:12px;
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:9999;background:rgba(22,31,67,.82);
+  align-items:center;justify-content:center;padding:12px;
 }
-.modal-overlay.open { display:flex; }
-
-.modal {
-  width:100%;
-  max-width:440px;
-  max-height:92vh;
-  overflow-y:auto;
-  padding:16px;
-  background:var(--light-blue);
-  border:4px solid var(--navy);
-  box-shadow:7px 7px 0 var(--navy);
+.modal-overlay.open{display:flex}
+.modal{
+  width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding:17px;
+  background:var(--light-blue);border:4px solid var(--navy);box-shadow:7px 7px 0 var(--navy);
 }
-.modal-title {
-  font-size:12px;
-  line-height:1.9;
-  text-align:center;
-  margin-bottom:5px;
+.modal-title{font-size:13px;line-height:1.9;text-align:center;margin-bottom:5px}
+.modal-date{font-size:9px;color:#536AA8;text-align:center;line-height:1.9;margin-bottom:14px}
+.selected-preview{
+  display:flex;align-items:center;justify-content:center;gap:14px;padding:11px;
+  margin-bottom:14px;background:white;border:3px solid var(--navy);min-height:112px;
 }
-.modal-date {
-  font-size:8px;
-  color:#536AA8;
-  text-align:center;
-  line-height:1.9;
-  margin-bottom:13px;
+.selected-preview img{
+  width:84px;height:84px;object-fit:contain;background:var(--pale-blue);
+  border:3px solid var(--navy);image-rendering:pixelated;
 }
-
-/* Large selected mood preview */
-.selected-preview {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:13px;
-  padding:10px;
-  margin-bottom:13px;
-  background:white;
-  border:3px solid var(--navy);
-  min-height:105px;
+.preview-copy{display:flex;flex-direction:column;gap:10px;min-width:0}
+.preview-caption{font-size:9px;color:#6879AC;line-height:1.8}
+.preview-name{font-size:13px;color:var(--navy);line-height:1.8;overflow-wrap:anywhere}
+.preview-placeholder{font-size:9px;color:#6879AC;line-height:1.8;text-align:center}
+.mood-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mood-option{
+  min-width:0;padding:10px 5px;border:3px solid var(--navy);background:white;
+  cursor:pointer;font-family:inherit;color:var(--navy);display:flex;flex-direction:column;
+  align-items:center;gap:8px;box-shadow:3px 3px 0 var(--navy);
 }
-.selected-preview img {
-  width:78px;
-  height:78px;
-  object-fit:contain;
-  background:var(--pale-blue);
-  border:3px solid var(--navy);
-  image-rendering:pixelated;
+.mood-option.active{background:#D9D7FA;outline:3px solid var(--lavender);outline-offset:1px}
+.mood-option img{
+  width:82px;height:82px;object-fit:contain;image-rendering:pixelated;
+  background:var(--pale-blue);border:3px solid var(--navy);padding:3px;
 }
-.preview-copy {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  min-width:0;
+.mood-option span{font-size:8px;line-height:1.8;text-align:center;overflow-wrap:anywhere}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pixel-button{
+  padding:14px 5px;border:3px solid var(--navy);background:white;color:var(--navy);
+  font-family:inherit;font-size:8px;line-height:1.8;cursor:pointer;box-shadow:3px 3px 0 var(--navy);
 }
-.preview-caption {
-  font-size:8px;
-  color:#6879AC;
-  line-height:1.8;
+.pixel-button.primary{background:var(--lavender)}
+.pixel-button.clear{grid-column:1/-1;background:#F4DDE8}
+.pixel-button:active,.mood-option:active{transform:translate(2px,2px);box-shadow:none}
+@media(max-width:1000px){
+  body{padding:10px}
+  .dashboard{grid-template-columns:minmax(0,1fr);max-width:760px;gap:18px}
+  .world-panel{order:2}
+  .clock-time{font-size:clamp(30px,8vw,52px)}
 }
-.preview-name {
-  font-size:12px;
-  color:var(--navy);
-  line-height:1.8;
-  overflow-wrap:anywhere;
-}
-.preview-placeholder {
-  font-size:9px;
-  color:#6879AC;
-  line-height:1.8;
-  text-align:center;
-}
-
-/* Larger square mood tiles */
-.mood-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:9px;
-}
-.mood-option {
-  min-width:0;
-  padding:9px 5px;
-  border:3px solid var(--navy);
-  background:white;
-  cursor:pointer;
-  font-family:inherit;
-  color:var(--navy);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:8px;
-  box-shadow:3px 3px 0 var(--navy);
-}
-.mood-option.active {
-  background:#D9D7FA;
-  outline:3px solid var(--lavender);
-  outline-offset:1px;
-}
-.mood-option img {
-  width:76px;
-  height:76px;
-  object-fit:contain;
-  image-rendering:pixelated;
-  background:var(--pale-blue);
-  border:3px solid var(--navy);
-  padding:3px;
-}
-.mood-option span {
-  font-size:8px;
-  line-height:1.8;
-  text-align:center;
-  overflow-wrap:anywhere;
-}
-.modal-actions {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:15px;
-}
-.pixel-button {
-  padding:13px 5px;
-  border:3px solid var(--navy);
-  background:white;
-  color:var(--navy);
-  font-family:inherit;
-  font-size:8px;
-  line-height:1.8;
-  cursor:pointer;
-  box-shadow:3px 3px 0 var(--navy);
-}
-.pixel-button.primary { background:var(--lavender); }
-.pixel-button.clear {
-  grid-column:1/-1;
-  background:#F4DDE8;
-}
-.pixel-button:active,
-.mood-option:active {
-  transform:translate(2px,2px);
-  box-shadow:none;
-}
-
-@media(max-width:390px) {
-  body { padding:6px; }
-  .card { padding:12px; }
-  .avatar { width:76px; height:76px; }
-  .player-name { font-size:11px; }
-  .attribute-row { gap:4px; }
-  .attribute img { width:28px; height:28px; }
-  .attribute-name { font-size:7px; }
-  .day { min-height:70px; }
-  .day img { width:36px; height:36px; }
-  .day-name { font-size:6px; }
-  .section-heading,.mood-heading { font-size:9px; }
-  .mood-option img { width:65px; height:65px; }
-  .mood-option span { font-size:7px; }
+@media(max-width:520px){
+  .panel{padding:13px}.world-panel{padding:12px}
+  .avatar{width:82px;height:82px}.player-name{font-size:12px}
+  .attribute-row{gap:5px}.attribute{padding:7px 1px}.attribute img{width:31px;height:31px}
+  .attribute-name{font-size:7px}
+  .day{min-height:75px;padding:6px 1px}.day img{width:34px;height:34px}
+  .day-name{font-size:6px}.day-number{font-size:7px}
+  .section-heading,.mood-heading{font-size:9px}
+  .wallet-label{font-size:7px}.wallet-value{font-size:10px}
+  .months{gap:3px}.month{font-size:6px;padding:7px 0}
+  .world-title{font-size:12px}.world-online{font-size:6px}
+  .clock-card{min-height:230px;gap:19px;padding:22px 8px}
+  .greeting{font-size:9px}.clock-date{font-size:8px}
+  .next-year{padding:14px 10px}.next-label{font-size:7px}
+  .mood-option img{width:66px;height:66px}.mood-option span{font-size:7px}
 }
 </style>
 </head>
-
 <body>
-<div class="card">
-
-  <div class="header">
-    <img class="avatar"
-      src="https://k-reeft.github.io/character-profile/character-avatar.gif"
-      alt="Character avatar">
-    <div class="player-info">
-      <div class="player-name">P1 · LISA</div>
-      <div class="online">● ONLINE</div>
-      <div class="level-title" id="levelTitle">Loading character...</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-heading">LEVEL PROGRESS</div>
-    <div class="level-line">
-      <span id="levelNumber">LEVEL 0</span>
-      <span id="totalXp">0 XP</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="xpBar"></div></div>
-    <div class="progress-caption" id="xpCaption">Loading XP progress...</div>
-  </div>
-
-  <div class="section">
-    <div class="section-heading">ATTRIBUTES</div>
-    <div class="attribute-row">
-      <div class="attribute" tabindex="0">
-        <img src="https://k-reeft.github.io/character-profile/skill-str.gif" alt="Strength">
-        <span class="attribute-name">STR</span>
-        <div class="attribute-tooltip" id="tip-STR">Loading...</div>
-      </div>
-      <div class="attribute" tabindex="0">
-        <img src="https://k-reeft.github.io/character-profile/skill-dex.gif" alt="Dexterity">
-        <span class="attribute-name">DEX</span>
-        <div class="attribute-tooltip" id="tip-DEX">Loading...</div>
-      </div>
-      <div class="attribute" tabindex="0">
-        <img src="https://k-reeft.github.io/character-profile/skill-con.gif" alt="Constitution">
-        <span class="attribute-name">CON</span>
-        <div class="attribute-tooltip" id="tip-CON">Loading...</div>
-      </div>
-      <div class="attribute" tabindex="0">
-        <img src="https://k-reeft.github.io/character-profile/skill-int.gif" alt="Intelligence">
-        <span class="attribute-name">INT</span>
-        <div class="attribute-tooltip" id="tip-INT">Loading...</div>
-      </div>
-      <div class="attribute" tabindex="0">
-        <img src="https://k-reeft.github.io/character-profile/skill-wis.gif" alt="Wisdom">
-        <span class="attribute-name">WIS</span>
-        <div class="attribute-tooltip" id="tip-WIS">Loading...</div>
-      </div>
-      <div class="attribute" tabindex="0">
-        <img src="https://k-reeft.github.io/character-profile/skill-cha.gif" alt="Charisma">
-        <span class="attribute-name">CHA</span>
-        <div class="attribute-tooltip" id="tip-CHA">Loading...</div>
+<div class="dashboard">
+  <section class="panel character-panel">
+    <div class="header">
+      <img class="avatar" src="https://k-reeft.github.io/character-profile/character-avatar.gif" alt="Character avatar">
+      <div class="player-info">
+        <div class="player-name">P1 · LISA</div>
+        <div class="online">● ONLINE</div>
+        <div class="level-title" id="levelTitle">Loading character...</div>
       </div>
     </div>
-  </div>
 
-  <div class="section">
-    <div class="section-heading">WALLET</div>
-    <div class="wallet">
-      <div class="wallet-box">
-        <div class="wallet-label">COINS LEFT</div>
-        <div class="wallet-value" id="coinsLeft">🪙 --</div>
+    <div class="section">
+      <div class="section-heading">LEVEL PROGRESS</div>
+      <div class="level-line"><span id="levelNumber">LEVEL 0</span><span id="totalXp">0 XP</span></div>
+      <div class="xp-track">
+        <div class="xp-segments" id="xpSegments"></div>
+        <div class="xp-star" id="xpStar">✦</div>
       </div>
-      <div class="wallet-box">
-        <div class="wallet-label">COINS SPENT</div>
-        <div class="wallet-value" id="coinsSpent">🪙 --</div>
+      <div class="progress-caption" id="xpCaption">Loading XP progress...</div>
+    </div>
+
+    <div class="section">
+      <div class="section-heading">ATTRIBUTES</div>
+      <div class="attribute-row">
+        <div class="attribute" tabindex="0"><img src="https://k-reeft.github.io/character-profile/skill-str.gif" alt="Strength"><span class="attribute-name">STR</span><div class="attribute-tooltip" id="tip-STR">Loading...</div></div>
+        <div class="attribute" tabindex="0"><img src="https://k-reeft.github.io/character-profile/skill-dex.gif" alt="Dexterity"><span class="attribute-name">DEX</span><div class="attribute-tooltip" id="tip-DEX">Loading...</div></div>
+        <div class="attribute" tabindex="0"><img src="https://k-reeft.github.io/character-profile/skill-con.gif" alt="Constitution"><span class="attribute-name">CON</span><div class="attribute-tooltip" id="tip-CON">Loading...</div></div>
+        <div class="attribute" tabindex="0"><img src="https://k-reeft.github.io/character-profile/skill-int.gif" alt="Intelligence"><span class="attribute-name">INT</span><div class="attribute-tooltip" id="tip-INT">Loading...</div></div>
+        <div class="attribute" tabindex="0"><img src="https://k-reeft.github.io/character-profile/skill-wis.gif" alt="Wisdom"><span class="attribute-name">WIS</span><div class="attribute-tooltip" id="tip-WIS">Loading...</div></div>
+        <div class="attribute" tabindex="0"><img src="https://k-reeft.github.io/character-profile/skill-cha.gif" alt="Charisma"><span class="attribute-name">CHA</span><div class="attribute-tooltip" id="tip-CHA">Loading...</div></div>
       </div>
     </div>
-  </div>
 
-  <div class="mood-section">
-    <div class="mood-heading-row">
-      <div class="mood-heading">WEEKLY MOOD JOURNAL</div>
-      <div class="week-label" id="weekLabel"></div>
+    <div class="section">
+      <div class="section-heading">WALLET</div>
+      <div class="wallet">
+        <div class="wallet-box"><div class="wallet-label">COINS LEFT</div><div class="wallet-value" id="coinsLeft">🪙 --</div></div>
+        <div class="wallet-box"><div class="wallet-label">COINS SPENT</div><div class="wallet-value" id="coinsSpent">🪙 --</div></div>
+      </div>
     </div>
-    <div class="calendar" id="calendar"></div>
-    <div class="mood-note">SELECT TODAY OR A PREVIOUS DAY TO RECORD YOUR MOOD</div>
-  </div>
+
+    <div class="mood-section">
+      <div class="mood-heading-row"><div class="mood-heading">WEEKLY MOOD JOURNAL</div><div class="week-label" id="weekLabel"></div></div>
+      <div class="calendar" id="calendar"></div>
+      <div class="mood-note">SELECT TODAY OR A PREVIOUS DAY TO RECORD YOUR MOOD</div>
+    </div>
+  </section>
+
+  <section class="panel world-panel">
+    <div class="world-top">
+      <div class="world-title">✿ WORLD STATUS</div>
+      <div class="world-online">LISA'S WORLD<br>ONLINE ●</div>
+    </div>
+    <div class="year-row"><div class="year-number" id="yearNumber">2026</div><div class="year-percent" id="yearPercent">--%</div></div>
+    <div class="year-track"><div class="year-fill" id="yearFill"></div></div>
+    <div class="months" id="months"></div>
+
+    <div class="clock-card">
+      <div class="greeting" id="greeting">GOOD EVENING, LISA!</div>
+      <div class="clock-line"><span class="clock-moon" id="moonIcon">☾</span><div class="clock-time" id="clockTime">00:00:00</div></div>
+      <div class="clock-date" id="clockDate">LOADING DATE...</div>
+    </div>
+
+    <div class="next-year">
+      <div class="next-label">NEXT YEAR<br>UNLOCKS IN</div>
+      <div class="countdown" id="countdown">--D --:--:--</div>
+    </div>
+    <div class="system-note">* SYSTEM CLOCK ONLINE *</div>
+  </section>
 </div>
 
 <div class="modal-overlay" id="moodModal">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-title">PICK YOUR MOOD</div>
     <div class="modal-date" id="modalDate"></div>
-
-    <div class="selected-preview" id="selectedPreview">
-      <div class="preview-placeholder">CHOOSE YOUR CHIHUAHUA MOOD BELOW</div>
-    </div>
-
+    <div class="selected-preview" id="selectedPreview"><div class="preview-placeholder">CHOOSE YOUR CHIHUAHUA MOOD BELOW</div></div>
     <div class="mood-grid" id="moodGrid"></div>
-
     <div class="modal-actions">
       <button class="pixel-button" id="cancelMood">CANCEL</button>
       <button class="pixel-button primary" id="confirmMood">CONFIRM</button>
@@ -495,285 +303,142 @@ body {
 </div>
 
 <script>
-const API_URL = "https://character-profile-api.bobodechihuahua.workers.dev/";
-const BASE = "https://k-reeft.github.io/character-profile/";
-const SKILLS = ["STR","DEX","CON","INT","WIS","CHA"];
-
-const MOODS = [
-  {id:"sad",label:"SAD",file:"mood-sad.gif"},
-  {id:"indifferent",label:"INDIFFERENT",file:"mood-indifferent.gif"},
-  {id:"tired",label:"TIRED",file:"mood-tired.gif"},
-  {id:"happy",label:"HAPPY",file:"mood-happy.gif"},
-  {id:"excited",label:"EXCITED",file:"mood-excited.gif"},
-  {id:"in-love",label:"IN LOVE",file:"mood-in-love.gif"},
-  {id:"serious",label:"SERIOUS",file:"mood-serious.gif"},
-  {id:"determined",label:"DETERMINED",file:"mood-determined.gif"},
-  {id:"scared",label:"SCARED",file:"mood-scared.gif"},
-  {id:"worried",label:"WORRIED",file:"mood-worried.gif"},
-  {id:"nervous",label:"NERVOUS",file:"mood-nervous.gif"},
-  {id:"angry",label:"ANGRY",file:"mood-angry.gif"},
+const API_URL="https://character-profile-api.bobodechihuahua.workers.dev/";
+const BASE="https://k-reeft.github.io/character-profile/";
+const SKILLS=["STR","DEX","CON","INT","WIS","CHA"];
+const MOODS=[
+  {id:"sad",label:"SAD",file:"mood-sad.gif"},{id:"indifferent",label:"INDIFFERENT",file:"mood-indifferent.gif"},
+  {id:"tired",label:"TIRED",file:"mood-tired.gif"},{id:"happy",label:"HAPPY",file:"mood-happy.gif"},
+  {id:"excited",label:"EXCITED",file:"mood-excited.gif"},{id:"in-love",label:"IN LOVE",file:"mood-in-love.gif"},
+  {id:"serious",label:"SERIOUS",file:"mood-serious.gif"},{id:"determined",label:"DETERMINED",file:"mood-determined.gif"},
+  {id:"scared",label:"SCARED",file:"mood-scared.gif"},{id:"worried",label:"WORRIED",file:"mood-worried.gif"},
+  {id:"nervous",label:"NERVOUS",file:"mood-nervous.gif"},{id:"angry",label:"ANGRY",file:"mood-angry.gif"},
   {id:"sick",label:"SICK",file:"mood-sick.gif"}
 ];
+function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value}
+function num(value){const n=Number(value);return Number.isFinite(n)?n:0}
 
-function setText(id,value) {
-  const el=document.getElementById(id);
-  if(el) el.textContent=value;
+function renderXpBar(progress){
+  const count=20,filled=Math.round(progress/100*count),segments=document.getElementById("xpSegments");
+  segments.innerHTML="";
+  for(let i=0;i<count;i++){const part=document.createElement("span");part.className="xp-segment"+(i<filled?" filled":"");segments.appendChild(part)}
+  const star=document.getElementById("xpStar");
+  star.style.left=`calc(${progress}% )`;
+  star.textContent=progress>=100?"✦":"✧";
 }
-function num(value) {
-  const n=Number(value);
-  return Number.isFinite(n)?n:0;
+function renderSkillTooltip(skill,details){
+  const el=document.getElementById("tip-"+skill);if(!el)return;
+  if(!details){el.textContent="No skill data available.";return}
+  const level=num(details.level),sp=num(details.sp),progress=Math.max(0,Math.min(100,num(details.progress)));
+  const next=num(details.nextThreshold),remaining=num(details.spRemaining);
+  el.innerHTML=`<div class="tip-title">${skill} · LEVEL ${level}</div>${sp} SP EARNED<div class="tip-track"><div class="tip-fill" style="width:${progress}%"></div></div>${progress}% TO NEXT LEVEL<br>${remaining} SP TO GO<br>NEXT: ${next} SP`;
 }
-
-function renderSkillTooltip(skill,details) {
-  const el=document.getElementById("tip-"+skill);
-  if(!el) return;
-  if(!details) { el.textContent="No skill data available."; return; }
-
-  const level=num(details.level);
-  const sp=num(details.sp);
-  const progress=Math.max(0,Math.min(100,num(details.progress)));
-  const next=num(details.nextThreshold);
-  const remaining=num(details.spRemaining);
-
-  el.innerHTML=`
-    <div class="tip-title">${skill} · LEVEL ${level}</div>
-    ${sp} SP EARNED
-    <div class="tip-track"><div class="tip-fill" style="width:${progress}%"></div></div>
-    ${progress}% TO NEXT LEVEL<br>
-    ${remaining} SP TO GO<br>
-    NEXT: ${next} SP
-  `;
-}
-
-async function loadCharacter() {
-  try {
-    const response=await fetch(API_URL,{cache:"no-store"});
-    if(!response.ok) throw new Error("API request failed");
-    const data=await response.json();
-    const c=data.character||{};
-    const details=data.details||{};
-
-    const level=num(c.level);
-    const totalXp=num(c.totalXp);
-    const progress=Math.max(0,Math.min(100,num(c.xpProgress)));
-    const remaining=num(c.xpRemaining);
-
-    setText("levelTitle",c.title||c.levelText||"Character");
-    setText("levelNumber","LEVEL "+level);
-    setText("totalXp",totalXp.toLocaleString()+" XP");
-    setText("xpCaption",remaining.toLocaleString()+" XP TO NEXT LEVEL");
-    document.getElementById("xpBar").style.width=progress+"%";
-
-    setText("coinsLeft","🪙 "+num(c.coinsLeft).toLocaleString());
-    setText("coinsSpent","🪙 "+num(c.coinsSpent).toLocaleString());
-
+async function loadCharacter(){
+  try{
+    const response=await fetch(API_URL,{cache:"no-store"});if(!response.ok)throw new Error("API request failed");
+    const data=await response.json(),c=data.character||{},details=data.details||{};
+    const level=num(c.level),totalXp=num(c.totalXp),progress=Math.max(0,Math.min(100,num(c.xpProgress))),remaining=num(c.xpRemaining);
+    setText("levelTitle",c.title||c.levelText||"Character");setText("levelNumber","LEVEL "+level);
+    setText("totalXp",totalXp.toLocaleString()+" XP");setText("xpCaption",remaining.toLocaleString()+" XP TO NEXT LEVEL");
+    renderXpBar(progress);
+    setText("coinsLeft","🪙 "+num(c.coinsLeft).toLocaleString());setText("coinsSpent","🪙 "+num(c.coinsSpent).toLocaleString());
     SKILLS.forEach(skill=>renderSkillTooltip(skill,details[skill]));
-  } catch(error) {
-    setText("levelTitle","CHARACTER DATA UNAVAILABLE");
-    setText("xpCaption","CHECK YOUR CONNECTION");
-    SKILLS.forEach(skill=>{
-      const el=document.getElementById("tip-"+skill);
-      if(el) el.textContent="Unable to load skill data.";
-    });
+  }catch(error){
+    setText("levelTitle","CHARACTER DATA UNAVAILABLE");setText("xpCaption","CHECK YOUR CONNECTION");
+    SKILLS.forEach(skill=>{const el=document.getElementById("tip-"+skill);if(el)el.textContent="Unable to load skill data."});
   }
 }
-loadCharacter();
-setInterval(loadCharacter,60000);
+loadCharacter();setInterval(loadCharacter,60000);
 
-/* WEEKLY MOOD JOURNAL */
+/* Live world clock and year progress */
+const monthNames=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function updateWorldStatus(){
+  const now=new Date(),year=now.getFullYear(),start=new Date(year,0,1),next=new Date(year+1,0,1);
+  const fraction=(now-start)/(next-start),percent=Math.max(0,Math.min(100,fraction*100));
+  setText("yearNumber",String(year));setText("yearPercent",percent.toFixed(1)+"%");
+  document.getElementById("yearFill").style.width=percent+"%";
+  const months=document.getElementById("months");months.innerHTML="";
+  monthNames.forEach((name,index)=>{
+    const el=document.createElement("div");el.className="month";
+    if(index<now.getMonth())el.classList.add("past");if(index===now.getMonth())el.classList.add("current");
+    el.textContent=name;months.appendChild(el);
+  });
+  setText("clockTime",now.toLocaleTimeString(undefined,{hour12:false}));
+  setText("clockDate",now.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric",year:"numeric"}).toUpperCase().replaceAll(","," ·"));
+  const hour=now.getHours();
+  setText("greeting",(hour<5?"GOOD NIGHT":hour<12?"GOOD MORNING":hour<17?"GOOD AFTERNOON":hour<21?"GOOD EVENING":"GOOD NIGHT")+", LISA!");
+  setText("moonIcon",hour>=19||hour<6?"☾":"✦");
+  let diff=next-now;
+  const days=Math.floor(diff/86400000);diff%=86400000;
+  const hours=Math.floor(diff/3600000);diff%=3600000;
+  const minutes=Math.floor(diff/60000);diff%=60000;
+  const seconds=Math.floor(diff/1000);
+  setText("countdown",`${String(days).padStart(3,"0")}D ${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`);
+}
+updateWorldStatus();setInterval(updateWorldStatus,1000);
+
+/* Weekly mood journal */
 const dayNames=["MON","TUE","WED","THU","FRI","SAT","SUN"];
-let selectedDate=null;
-let pendingMood=null;
-let moods={};
-
-function dateKey(date) {
-  const y=date.getFullYear();
-  const m=String(date.getMonth()+1).padStart(2,"0");
-  const d=String(date.getDate()).padStart(2,"0");
-  return `${y}-${m}-${d}`;
-}
-function startOfWeek(date) {
-  const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
-  d.setDate(d.getDate()-((d.getDay()+6)%7));
-  return d;
-}
-function addDays(date,amount) {
-  const d=new Date(date);
-  d.setDate(d.getDate()+amount);
-  return d;
-}
-
-const today=new Date();
-const weekStart=startOfWeek(today);
-const weekEnd=addDays(weekStart,6);
-const storageKey="pixel-mood-week-"+dateKey(weekStart);
-
-function loadMoods() {
-  try { moods=JSON.parse(localStorage.getItem(storageKey)||"{}"); }
-  catch { moods={}; }
-}
-function saveMoods() {
-  localStorage.setItem(storageKey,JSON.stringify(moods));
-}
-function getMood(id) {
-  return MOODS.find(m=>m.id===id);
-}
-
-function renderCalendar() {
-  const calendar=document.getElementById("calendar");
-  calendar.innerHTML="";
-
-  setText("weekLabel",
-    weekStart.toLocaleDateString(undefined,{day:"numeric",month:"short"})+
-    " – "+
-    weekEnd.toLocaleDateString(undefined,{day:"numeric",month:"short"})
-  );
-
+let selectedDate=null,pendingMood=null,moods={};
+function dateKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`}
+function startOfWeek(date){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function addDays(date,amount){const d=new Date(date);d.setDate(d.getDate()+amount);return d}
+const today=new Date(),weekStart=startOfWeek(today),weekEnd=addDays(weekStart,6),storageKey="pixel-mood-week-"+dateKey(weekStart);
+function loadMoods(){try{moods=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch{moods={}}}
+function saveMoods(){localStorage.setItem(storageKey,JSON.stringify(moods))}
+function getMood(id){return MOODS.find(m=>m.id===id)}
+function renderCalendar(){
+  const calendar=document.getElementById("calendar");calendar.innerHTML="";
+  setText("weekLabel",weekStart.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" – "+weekEnd.toLocaleDateString(undefined,{day:"numeric",month:"short"}));
   const todayKey=dateKey(today);
-
-  for(let i=0;i<7;i++) {
-    const date=addDays(weekStart,i);
-    const key=dateKey(date);
-    const future=key>todayKey;
-    const isToday=key===todayKey;
-    const mood=getMood(moods[key]);
-
-    const button=document.createElement("button");
-    button.className="day";
-    if(isToday) button.classList.add("today");
-    if(mood) button.classList.add("selected");
-    button.disabled=future;
-
-    const name=document.createElement("span");
-    name.className="day-name";
-    name.textContent=dayNames[i];
-
-    const number=document.createElement("span");
-    number.className="day-number";
-    number.textContent=date.getDate();
-
+  for(let i=0;i<7;i++){
+    const date=addDays(weekStart,i),key=dateKey(date),future=key>todayKey,isToday=key===todayKey,mood=getMood(moods[key]);
+    const button=document.createElement("button");button.className="day";
+    if(isToday)button.classList.add("today");if(mood)button.classList.add("selected");button.disabled=future;
+    const name=document.createElement("span");name.className="day-name";name.textContent=dayNames[i];
+    const number=document.createElement("span");number.className="day-number";number.textContent=date.getDate();
     button.append(name,number);
-
-    if(mood) {
-      const img=document.createElement("img");
-      img.src=BASE+mood.file;
-      img.alt=mood.label;
-      button.appendChild(img);
-    } else {
-      const empty=document.createElement("span");
-      empty.className="empty-mood";
-      empty.textContent=future?"·":"+";
-      button.appendChild(empty);
-    }
-
-    if(!future) button.addEventListener("click",()=>openModal(date));
+    if(mood){const img=document.createElement("img");img.src=BASE+mood.file;img.alt=mood.label;button.appendChild(img)}
+    else{const empty=document.createElement("span");empty.className="empty-mood";empty.textContent=future?"·":"+";button.appendChild(empty)}
+    if(!future)button.addEventListener("click",()=>openModal(date));
     calendar.appendChild(button);
   }
 }
-
-function openModal(date) {
-  selectedDate=dateKey(date);
-  pendingMood=moods[selectedDate]||null;
-
-  setText("modalDate",
-    date.toLocaleDateString(undefined,{
-      weekday:"long",day:"numeric",month:"long"
-    }).toUpperCase()
-  );
-
-  renderMoodChoices();
-  updatePreview();
-  document.getElementById("moodModal").classList.add("open");
+function openModal(date){
+  selectedDate=dateKey(date);pendingMood=moods[selectedDate]||null;
+  setText("modalDate",date.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}).toUpperCase());
+  renderMoodChoices();updatePreview();document.getElementById("moodModal").classList.add("open");
 }
-
-function updatePreview() {
-  const preview=document.getElementById("selectedPreview");
-  preview.innerHTML="";
-
+function updatePreview(){
+  const preview=document.getElementById("selectedPreview");preview.innerHTML="";
   const mood=getMood(pendingMood);
-  if(!mood) {
-    const empty=document.createElement("div");
-    empty.className="preview-placeholder";
-    empty.textContent="CHOOSE YOUR CHIHUAHUA MOOD BELOW";
-    preview.appendChild(empty);
-    return;
-  }
-
-  const img=document.createElement("img");
-  img.src=BASE+mood.file;
-  img.alt=mood.label;
-
-  const copy=document.createElement("div");
-  copy.className="preview-copy";
-
-  const caption=document.createElement("div");
-  caption.className="preview-caption";
-  caption.textContent="SELECTED MOOD";
-
-  const label=document.createElement("div");
-  label.className="preview-name";
-  label.textContent=mood.label;
-
-  copy.append(caption,label);
-  preview.append(img,copy);
+  if(!mood){const empty=document.createElement("div");empty.className="preview-placeholder";empty.textContent="CHOOSE YOUR CHIHUAHUA MOOD BELOW";preview.appendChild(empty);return}
+  const img=document.createElement("img");img.src=BASE+mood.file;img.alt=mood.label;
+  const copy=document.createElement("div");copy.className="preview-copy";
+  const caption=document.createElement("div");caption.className="preview-caption";caption.textContent="SELECTED MOOD";
+  const label=document.createElement("div");label.className="preview-name";label.textContent=mood.label;
+  copy.append(caption,label);preview.append(img,copy);
 }
-
-function renderMoodChoices() {
-  const grid=document.getElementById("moodGrid");
-  grid.innerHTML="";
-
+function renderMoodChoices(){
+  const grid=document.getElementById("moodGrid");grid.innerHTML="";
   MOODS.forEach(mood=>{
-    const button=document.createElement("button");
-    button.className="mood-option";
-    if(pendingMood===mood.id) button.classList.add("active");
-
-    const img=document.createElement("img");
-    img.src=BASE+mood.file;
-    img.alt=mood.label;
-
-    const label=document.createElement("span");
-    label.textContent=mood.label;
-
-    button.append(img,label);
-    button.addEventListener("click",()=>{
-      pendingMood=mood.id;
-      renderMoodChoices();
-      updatePreview();
-    });
-    grid.appendChild(button);
+    const button=document.createElement("button");button.className="mood-option";if(pendingMood===mood.id)button.classList.add("active");
+    const img=document.createElement("img");img.src=BASE+mood.file;img.alt=mood.label;
+    const label=document.createElement("span");label.textContent=mood.label;button.append(img,label);
+    button.addEventListener("click",()=>{pendingMood=mood.id;renderMoodChoices();updatePreview()});grid.appendChild(button);
   });
 }
-
-function closeModal() {
-  document.getElementById("moodModal").classList.remove("open");
-  selectedDate=null;
-  pendingMood=null;
-}
-
+function closeModal(){document.getElementById("moodModal").classList.remove("open");selectedDate=null;pendingMood=null}
 document.getElementById("confirmMood").addEventListener("click",()=>{
-  if(!selectedDate||!pendingMood) return;
-  moods[selectedDate]=pendingMood;
-  saveMoods();
-  renderCalendar();
-  closeModal();
+  if(!selectedDate||!pendingMood)return;moods[selectedDate]=pendingMood;saveMoods();renderCalendar();closeModal();
 });
 document.getElementById("cancelMood").addEventListener("click",closeModal);
 document.getElementById("clearMood").addEventListener("click",()=>{
-  if(!selectedDate) return;
-  delete moods[selectedDate];
-  saveMoods();
-  renderCalendar();
-  closeModal();
+  if(!selectedDate)return;delete moods[selectedDate];saveMoods();renderCalendar();closeModal();
 });
-document.getElementById("moodModal").addEventListener("click",event=>{
-  if(event.target.id==="moodModal") closeModal();
-});
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape") closeModal();
-});
-
-loadMoods();
-renderCalendar();
+document.getElementById("moodModal").addEventListener("click",event=>{if(event.target.id==="moodModal")closeModal()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()});
+loadMoods();renderCalendar();
 </script>
 </body>
 </html>
