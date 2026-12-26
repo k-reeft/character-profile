@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Character Profile</title>
+<title>P1 - Lisa</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
@@ -17,32 +18,30 @@
   --white: #FFFFFF;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 12px;
+  padding: 8px;
   background: transparent;
-  font-family: 'Press Start 2P', monospace;
   color: var(--navy);
+  font-family: 'Press Start 2P', monospace;
 }
 
 .widget {
   width: 100%;
   max-width: 470px;
   margin: auto;
-  padding: 10px;
+  padding: 9px;
   background: var(--blue);
   border: 4px solid var(--navy);
   box-shadow: 5px 5px 0 var(--lavender);
 }
 
 .inner {
-  border: 3px solid var(--navy);
+  padding: 9px;
   background: var(--pale);
-  padding: 10px;
+  border: 3px solid var(--navy);
 }
 
 .header {
@@ -50,48 +49,139 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 12px 10px;
+  padding: 12px 9px;
   background: var(--blue);
   border: 2px solid var(--navy);
-  font-size: 11px;
+  font-size: 10px;
 }
 
-.status {
-  font-size: 7px;
+.online {
   color: #788FCB;
+  font-size: 6px;
   text-align: right;
 }
 
-.portrait-frame {
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px;
   margin-top: 12px;
-  padding: 6px;
-  background: var(--white);
+}
+
+.portrait-frame {
+  padding: 5px;
+  background: white;
   border: 3px solid var(--navy);
   box-shadow: 4px 4px 0 var(--lavender);
+  align-self: start;
 }
 
 .portrait {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1.12 / 1;
+  aspect-ratio: 0.78;
   object-fit: cover;
   border: 2px solid var(--navy);
   image-rendering: pixelated;
 }
 
-.name {
-  text-align: center;
-  font-size: 13px;
-  margin: 17px 0 10px;
+.profile-info {
+  min-width: 0;
 }
 
-.subtitle {
-  text-align: center;
+.section-title {
+  font-size: 8px;
+  margin: 2px 0 12px;
+}
+
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
   font-size: 7px;
-  line-height: 2;
+  margin: 12px 0;
+  line-height: 1.8;
+}
+
+.stat-value {
   color: #788FCB;
-  margin-bottom: 12px;
+  text-align: right;
+}
+
+.level-title {
+  font-size: 6px;
+  color: #788FCB;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.progress-track {
+  height: 13px;
+  padding: 2px;
+  border: 2px solid var(--navy);
+  background: white;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--lavender);
+  transition: width 0.4s;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 6px;
+  margin-top: 7px;
+}
+
+.divider {
+  height: 2px;
+  background: var(--navy);
+  margin: 13px 0;
+}
+
+.wallet-title, .skills-title {
+  font-size: 8px;
+  margin-bottom: 9px;
+}
+
+.wallet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.wallet-box {
+  padding: 10px 4px;
+  text-align: center;
+  background: var(--blue);
+  border: 2px solid var(--navy);
+}
+
+.wallet-label {
+  font-size: 6px;
+  margin-bottom: 9px;
+}
+
+.wallet-value {
+  font-size: 9px;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.skill {
+  padding: 9px 3px;
+  text-align: center;
+  background: var(--light);
+  border: 2px solid var(--navy);
+  font-size: 7px;
 }
 
 .footer {
@@ -100,52 +190,170 @@ body {
   text-align: center;
   background: var(--lavender);
   border: 2px solid var(--navy);
-  font-size: 7px;
+  font-size: 6px;
+  line-height: 2;
+}
+
+.loading {
+  color: #788FCB;
+  font-size: 6px;
   line-height: 2;
 }
 
 @media (max-width: 350px) {
-  .header {
-    font-size: 9px;
-  }
-
-  .status {
-    font-size: 6px;
-  }
+  .profile { gap: 8px; }
+  .header { font-size: 8px; }
+  .section-title, .wallet-title, .skills-title { font-size: 7px; }
+  .stat-line { font-size: 6px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="widget">
   <div class="inner">
 
     <div class="header">
-      <span>✿ LISA</span>
-      <span class="status">CHARACTER ONLINE</span>
+      <span>✿ P1 · LISA</span>
+      <span class="online">PLAYER ONLINE</span>
     </div>
 
-    <div class="portrait-frame">
-      <img
-        class="portrait"
-        src="character-avatar.gif"
-        alt="Pixel art character and her Chihuahua"
-      >
+    <div class="profile">
+
+      <div>
+        <div class="portrait-frame">
+          <img
+            class="portrait"
+            src="character-avatar.gif"
+            alt="Pixel art character with her Chihuahua"
+          >
+        </div>
+      </div>
+
+      <div class="profile-info">
+        <div class="section-title">CHARACTER STATUS</div>
+
+        <div class="stat-line">
+          <span>LEVEL</span>
+          <span class="stat-value" id="level">—</span>
+        </div>
+
+        <div class="level-title" id="levelTitle">Loading character...</div>
+
+        <div class="divider"></div>
+
+        <div class="stat-line">
+          <span>TOTAL XP</span>
+          <span class="stat-value" id="totalXp">—</span>
+        </div>
+
+        <div class="stat-line">
+          <span>XP TO NEXT</span>
+          <span class="stat-value" id="xpRemaining">—</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="xpBar"></div>
+        </div>
+
+        <div class="progress-label">
+          <span>XP PROGRESS</span>
+          <span id="xpPercent">—</span>
+        </div>
+      </div>
+
     </div>
 
-    <div class="name">LISA</div>
+    <div class="divider"></div>
 
-    <div class="subtitle">
-      ✦ YOUR LITTLE CORNER OF THE UNIVERSE ✦
+    <div class="wallet-title">WALLET</div>
+
+    <div class="wallet">
+      <div class="wallet-box">
+        <div class="wallet-label">COINS LEFT</div>
+        <div class="wallet-value">🪙 <span id="coinsLeft">—</span></div>
+      </div>
+
+      <div class="wallet-box">
+        <div class="wallet-label">COINS SPENT</div>
+        <div class="wallet-value">🪙 <span id="coinsSpent">—</span></div>
+      </div>
     </div>
 
-    <div class="footer">
+    <div class="divider"></div>
+
+    <div class="skills-title">SKILL ATTRIBUTES</div>
+
+    <div class="skills">
+      <div class="skill">STR</div>
+      <div class="skill">DEX</div>
+      <div class="skill">CON</div>
+      <div class="skill">INT</div>
+      <div class="skill">WIS</div>
+      <div class="skill">CHA</div>
+    </div>
+
+    <div class="footer" id="status">
       ✧ CHARACTER DATA ONLINE ✧
     </div>
 
   </div>
 </div>
+
+<script>
+const API_URL = "https://character-profile-api.bobodechihuahua.workers.dev/";
+
+function updateCharacter(data) {
+  const character = data.character || {};
+
+  document.getElementById("level").textContent =
+    character.level ?? "—";
+
+  document.getElementById("levelTitle").textContent =
+    character.title || "Adventurer";
+
+  document.getElementById("totalXp").textContent =
+    character.totalXp ?? "—";
+
+  document.getElementById("xpRemaining").textContent =
+    character.xpRemaining ?? "—";
+
+  const progress = Math.max(0, Math.min(100, Number(character.xpProgress) || 0));
+
+  document.getElementById("xpBar").style.width = progress + "%";
+  document.getElementById("xpPercent").textContent = progress + "%";
+
+  document.getElementById("coinsLeft").textContent =
+    character.coinsLeft ?? "—";
+
+  document.getElementById("coinsSpent").textContent =
+    character.coinsSpent ?? "—";
+
+  document.getElementById("status").textContent =
+    "✧ CHARACTER DATA UPDATED ✧";
+}
+
+async function loadCharacter() {
+  try {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error("Could not load character data");
+    }
+
+    const data = await response.json();
+    updateCharacter(data);
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "✧ DATA CONNECTION ERROR ✧";
+    console.error(error);
+  }
+}
+
+loadCharacter();
+setInterval(loadCharacter, 60000);
+</script>
 
 </body>
 </html>
