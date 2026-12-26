@@ -4,384 +4,850 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P1 - Lisa</title>
+<title>Character Widget</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy:#263568;
-  --blue:#B8D5F2;
-  --light:#E8F2FC;
-  --pale:#F4F8FF;
-  --lavender:#A4B8F0;
-  --white:#FFFFFF;
+  --blue: #B8D5F2;
+  --light-blue: #E8F2FC;
+  --pale-blue: #F4F8FF;
+  --navy: #263568;
+  --lavender: #A4B8F0;
+  --soft-lavender: #C9C9F2;
+  --white: #FFFFFF;
+
+  --str: #E99DB8;
+  --dex: #A99BE8;
+  --con: #85C9C5;
+  --int: #829BE8;
+  --wis: #E9C58A;
+  --cha: #B9A5E8;
 }
 
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  padding:10px;
-  background:transparent;
-  color:var(--navy);
-  font-family:'Press Start 2P',monospace;
+  margin: 0;
+  padding: 10px;
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Press Start 2P', monospace;
 }
 
-.widget {
-  width:100%;
-  max-width:560px;
-  margin:auto;
-  padding:12px;
-  background:var(--blue);
-  border:4px solid var(--navy);
-  box-shadow:6px 6px 0 var(--lavender);
-}
-
-.inner {
-  padding:13px;
-  background:var(--pale);
-  border:3px solid var(--navy);
+.card {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 18px;
+  background: var(--light-blue);
+  border: 4px solid var(--navy);
+  box-shadow: 7px 7px 0 var(--navy);
 }
 
 .header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:15px 12px;
-  background:var(--blue);
-  border:2px solid var(--navy);
-  font-size:12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 15px;
+  border-bottom: 3px dashed var(--lavender);
+}
+
+.avatar {
+  width: 94px;
+  height: 94px;
+  object-fit: cover;
+  border: 4px solid var(--navy);
+  background: white;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.player-info { flex: 1; min-width: 0; }
+
+.player-name {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 7px;
 }
 
 .online {
-  color:#788FCB;
-  font-size:8px;
-  text-align:right;
-}
-
-.profile {
-  display:grid;
-  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
-  gap:16px;
-  margin-top:16px;
-}
-
-.portrait-frame {
-  padding:7px;
-  background:white;
-  border:3px solid var(--navy);
-  box-shadow:5px 5px 0 var(--lavender);
-}
-
-.portrait {
-  display:block;
-  width:100%;
-  aspect-ratio:.78;
-  object-fit:cover;
-  border:2px solid var(--navy);
-  image-rendering:pixelated;
-}
-
-.profile-info { min-width:0; }
-
-.section-title {
-  font-size:10px;
-  margin:4px 0 16px;
-}
-
-.stat-line {
-  display:flex;
-  justify-content:space-between;
-  gap:7px;
-  font-size:9px;
-  margin:15px 0;
-  line-height:1.9;
-}
-
-.stat-value {
-  color:#788FCB;
-  text-align:right;
+  font-size: 8px;
+  color: #438E83;
+  margin-bottom: 10px;
 }
 
 .level-title {
-  font-size:8px;
-  color:#788FCB;
-  line-height:2;
-  margin-top:9px;
+  font-size: 8px;
+  line-height: 1.8;
+  color: #536AA8;
 }
 
-.divider {
-  height:2px;
-  background:var(--navy);
-  margin:16px 0;
+.section { margin-top: 17px; }
+
+.section-heading {
+  font-size: 10px;
+  margin-bottom: 12px;
+  letter-spacing: 0;
+}
+
+.level-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 8px;
+  line-height: 1.8;
+  margin-bottom: 7px;
 }
 
 .progress-track {
-  height:17px;
-  padding:3px;
-  border:2px solid var(--navy);
-  background:white;
+  width: 100%;
+  height: 15px;
+  border: 3px solid var(--navy);
+  background: white;
+  padding: 2px;
 }
 
 .progress-fill {
-  height:100%;
-  width:0%;
-  background:var(--lavender);
-  transition:width .4s;
+  height: 100%;
+  width: 0%;
+  background: var(--lavender);
+  transition: width .3s ease;
 }
 
-.progress-label {
-  display:flex;
-  justify-content:space-between;
-  gap:6px;
-  font-size:8px;
-  margin-top:9px;
+.progress-caption {
+  font-size: 7px;
+  line-height: 1.9;
+  margin-top: 7px;
+  color: #596B9B;
 }
 
-.wallet-title {
-  font-size:10px;
-  margin-bottom:12px;
+/* ATTRIBUTES */
+
+.attribute-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
 }
+
+.attribute {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 2px;
+  border: 3px solid var(--navy);
+  background: white;
+  cursor: help;
+  box-shadow: 3px 3px 0 var(--navy);
+}
+
+.attribute img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.attribute-name {
+  font-size: 8px;
+}
+
+.attribute-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  width: 205px;
+  padding: 12px;
+  background: var(--navy);
+  color: white;
+  border: 3px solid var(--lavender);
+  box-shadow: 4px 4px 0 rgba(38,53,104,.25);
+  font-size: 8px;
+  line-height: 2;
+  text-align: left;
+  pointer-events: none;
+  transition: opacity .15s ease;
+}
+
+.attribute:hover .attribute-tooltip,
+.attribute:focus-within .attribute-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.attribute-tooltip .tip-title {
+  color: #D7D9FF;
+  margin-bottom: 5px;
+}
+
+.attribute-tooltip .tip-track {
+  height: 8px;
+  border: 2px solid white;
+  margin: 5px 0;
+  background: #52618E;
+}
+
+.attribute-tooltip .tip-fill {
+  height: 100%;
+  background: var(--blue);
+}
+
+/* WALLET */
 
 .wallet {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
 }
 
 .wallet-box {
-  padding:14px 6px;
-  text-align:center;
-  background:var(--blue);
-  border:2px solid var(--navy);
+  background: white;
+  border: 3px solid var(--navy);
+  padding: 11px 8px;
+  min-width: 0;
 }
 
 .wallet-label {
-  font-size:8px;
-  margin-bottom:11px;
-  line-height:1.8;
+  font-size: 7px;
+  line-height: 1.8;
+  color: #6879AC;
+  margin-bottom: 8px;
 }
 
-.wallet-value { font-size:11px; }
-
-.skills {
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:5px;
-  align-items:center;
+.wallet-value {
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
-.skill {
-  min-width:0;
-  text-align:center;
-  padding:7px 2px;
-  background:var(--light);
-  border:2px solid var(--navy);
+/* MOOD JOURNAL */
+
+.mood-section {
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 3px dashed var(--lavender);
 }
 
-.skill img {
-  display:block;
-  width:36px;
-  height:36px;
-  max-width:100%;
-  object-fit:contain;
-  margin:0 auto 6px;
-  image-rendering:pixelated;
+.mood-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.skill span {
-  display:block;
-  font-size:8px;
+.mood-heading {
+  font-size: 10px;
+  line-height: 1.8;
 }
 
-.footer {
-  margin-top:15px;
-  padding:12px 6px;
-  text-align:center;
-  background:var(--lavender);
-  border:2px solid var(--navy);
-  font-size:8px;
-  line-height:2;
+.week-label {
+  font-size: 7px;
+  color: #6879AC;
+  text-align: right;
+  line-height: 1.8;
 }
 
-@media(max-width:380px) {
-  .profile { gap:9px; }
-  .header { font-size:9px; }
-  .online { font-size:6px; }
-  .section-title { font-size:8px; }
-  .stat-line { font-size:7px; }
-  .level-title { font-size:7px; }
-  .progress-label { font-size:6px; }
-  .wallet-label { font-size:6px; }
-  .wallet-value { font-size:9px; }
-  .skill img { width:27px; height:27px; }
-  .skill span { font-size:6px; }
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.day {
+  min-width: 0;
+  min-height: 76px;
+  padding: 7px 2px;
+  border: 3px solid var(--navy);
+  background: white;
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.day:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  background: #E1E6F3;
+}
+
+.day.today {
+  background: #DCE9FC;
+  outline: 2px solid var(--lavender);
+  outline-offset: 2px;
+}
+
+.day.selected {
+  background: #E8DFFB;
+}
+
+.day-name {
+  font-size: 7px;
+}
+
+.day-number {
+  font-size: 8px;
+}
+
+.day img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.empty-mood {
+  font-size: 13px;
+  color: #A4B8F0;
+  line-height: 1.5;
+}
+
+.mood-note {
+  margin-top: 10px;
+  font-size: 7px;
+  line-height: 1.9;
+  color: #6879AC;
+  text-align: center;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(22,31,67,.78);
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  width: 100%;
+  max-width: 390px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 17px;
+  background: var(--light-blue);
+  border: 4px solid var(--navy);
+  box-shadow: 7px 7px 0 var(--navy);
+}
+
+.modal-title {
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+  margin-bottom: 7px;
+}
+
+.modal-date {
+  font-size: 7px;
+  color: #6879AC;
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 13px;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mood-option {
+  min-width: 0;
+  padding: 9px 3px;
+  border: 3px solid var(--navy);
+  background: white;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 2px 2px 0 var(--navy);
+}
+
+.mood-option.active {
+  background: #D9D7FA;
+  outline: 2px solid var(--lavender);
+}
+
+.mood-option img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.mood-option span {
+  font-size: 6px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pixel-button {
+  padding: 12px 5px;
+  border: 3px solid var(--navy);
+  background: white;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 8px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--navy);
+}
+
+.pixel-button.primary {
+  background: var(--lavender);
+}
+
+.pixel-button.clear {
+  grid-column: 1 / -1;
+  background: #F4DDE8;
+}
+
+.pixel-button:active,
+.mood-option:active {
+  transform: translate(2px,2px);
+  box-shadow: none;
+}
+
+@media (max-width: 390px) {
+  body { padding: 6px; }
+  .card { padding: 12px; }
+  .avatar { width: 76px; height: 76px; }
+  .player-name { font-size: 11px; }
+  .attribute-row { gap: 4px; }
+  .attribute img { width: 28px; height: 28px; }
+  .attribute-name { font-size: 7px; }
+  .day { min-height: 65px; }
+  .day img { width: 29px; height: 29px; }
+  .day-name { font-size: 6px; }
+  .section-heading, .mood-heading { font-size: 9px; }
 }
 </style>
 </head>
 
 <body>
-<div class="widget">
-  <div class="inner">
+<div class="card">
 
-    <div class="header">
-      <span>✿ P1 · LISA</span>
-      <span class="online">PLAYER ONLINE</span>
+  <div class="header">
+    <img class="avatar"
+      src="https://k-reeft.github.io/character-profile/character-avatar.gif"
+      alt="Character avatar">
+
+    <div class="player-info">
+      <div class="player-name">P1 · LISA</div>
+      <div class="online">● ONLINE</div>
+      <div class="level-title" id="levelTitle">Loading character...</div>
     </div>
+  </div>
 
-    <div class="profile">
+  <div class="section">
+    <div class="section-heading">LEVEL PROGRESS</div>
+    <div class="level-line">
+      <span id="levelNumber">LEVEL 0</span>
+      <span id="totalXp">0 XP</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="xpBar"></div>
+    </div>
+    <div class="progress-caption" id="xpCaption">Loading XP progress...</div>
+  </div>
 
-      <div class="portrait-frame">
-        <img class="portrait"
-             src="https://k-reeft.github.io/character-profile/character-avatar.gif"
-             alt="Lisa and her Chihuahua">
+  <div class="section">
+    <div class="section-heading">ATTRIBUTES</div>
+    <div class="attribute-row" id="attributeRow">
+
+      <div class="attribute" tabindex="0">
+        <img src="https://k-reeft.github.io/character-profile/skill-str.gif" alt="Strength">
+        <span class="attribute-name">STR</span>
+        <div class="attribute-tooltip" id="tip-STR">Loading...</div>
       </div>
 
-      <div class="profile-info">
-        <div class="section-title">CHARACTER STATUS</div>
-
-        <div class="stat-line">
-          <span>LEVEL</span>
-          <span class="stat-value" id="level">—</span>
-        </div>
-
-        <div class="level-title" id="levelTitle">
-          Loading character...
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="stat-line">
-          <span>TOTAL XP</span>
-          <span class="stat-value" id="totalXp">—</span>
-        </div>
-
-        <div class="stat-line">
-          <span>XP TO NEXT</span>
-          <span class="stat-value" id="xpRemaining">—</span>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill" id="xpBar"></div>
-        </div>
-
-        <div class="progress-label">
-          <span>XP PROGRESS</span>
-          <span id="xpPercent">—</span>
-        </div>
+      <div class="attribute" tabindex="0">
+        <img src="https://k-reeft.github.io/character-profile/skill-dex.gif" alt="Dexterity">
+        <span class="attribute-name">DEX</span>
+        <div class="attribute-tooltip" id="tip-DEX">Loading...</div>
       </div>
+
+      <div class="attribute" tabindex="0">
+        <img src="https://k-reeft.github.io/character-profile/skill-con.gif" alt="Constitution">
+        <span class="attribute-name">CON</span>
+        <div class="attribute-tooltip" id="tip-CON">Loading...</div>
+      </div>
+
+      <div class="attribute" tabindex="0">
+        <img src="https://k-reeft.github.io/character-profile/skill-int.gif" alt="Intelligence">
+        <span class="attribute-name">INT</span>
+        <div class="attribute-tooltip" id="tip-INT">Loading...</div>
+      </div>
+
+      <div class="attribute" tabindex="0">
+        <img src="https://k-reeft.github.io/character-profile/skill-wis.gif" alt="Wisdom">
+        <span class="attribute-name">WIS</span>
+        <div class="attribute-tooltip" id="tip-WIS">Loading...</div>
+      </div>
+
+      <div class="attribute" tabindex="0">
+        <img src="https://k-reeft.github.io/character-profile/skill-cha.gif" alt="Charisma">
+        <span class="attribute-name">CHA</span>
+        <div class="attribute-tooltip" id="tip-CHA">Loading...</div>
+      </div>
+
     </div>
+  </div>
 
-    <div class="divider"></div>
-
-    <div class="wallet-title">WALLET</div>
-
+  <div class="section">
+    <div class="section-heading">WALLET</div>
     <div class="wallet">
       <div class="wallet-box">
         <div class="wallet-label">COINS LEFT</div>
-        <div class="wallet-value">🪙 <span id="coinsLeft">—</span></div>
+        <div class="wallet-value" id="coinsLeft">🪙 --</div>
       </div>
-
       <div class="wallet-box">
         <div class="wallet-label">COINS SPENT</div>
-        <div class="wallet-value">🪙 <span id="coinsSpent">—</span></div>
+        <div class="wallet-value" id="coinsSpent">🪙 --</div>
       </div>
     </div>
+  </div>
 
-    <div class="divider"></div>
-
-    <div class="skills">
-      <div class="skill">
-        <img src="https://k-reeft.github.io/character-profile/skill-str.gif" alt="Strength">
-        <span>STR</span>
-      </div>
-      <div class="skill">
-        <img src="https://k-reeft.github.io/character-profile/skill-dex.gif" alt="Dexterity">
-        <span>DEX</span>
-      </div>
-      <div class="skill">
-        <img src="https://k-reeft.github.io/character-profile/skill-con.gif" alt="Constitution">
-        <span>CON</span>
-      </div>
-      <div class="skill">
-        <img src="https://k-reeft.github.io/character-profile/skill-int.gif" alt="Intelligence">
-        <span>INT</span>
-      </div>
-      <div class="skill">
-        <img src="https://k-reeft.github.io/character-profile/skill-wis.gif" alt="Wisdom">
-        <span>WIS</span>
-      </div>
-      <div class="skill">
-        <img src="https://k-reeft.github.io/character-profile/skill-cha.gif" alt="Charisma">
-        <span>CHA</span>
-      </div>
+  <div class="mood-section">
+    <div class="mood-heading-row">
+      <div class="mood-heading">WEEKLY MOOD JOURNAL</div>
+      <div class="week-label" id="weekLabel"></div>
     </div>
+    <div class="calendar" id="calendar"></div>
+    <div class="mood-note">SELECT TODAY OR A PREVIOUS DAY TO RECORD YOUR MOOD</div>
+  </div>
 
-    <div class="footer" id="status">
-      ✧ CHARACTER DATA ONLINE ✧
+</div>
+
+<!-- MOOD PICKER MODAL -->
+<div class="modal-overlay" id="moodModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-title" id="modalTitle">PICK YOUR MOOD</div>
+    <div class="modal-date" id="modalDate"></div>
+
+    <div class="mood-grid" id="moodGrid"></div>
+
+    <div class="modal-actions">
+      <button class="pixel-button" id="cancelMood">CANCEL</button>
+      <button class="pixel-button primary" id="confirmMood">CONFIRM</button>
+      <button class="pixel-button clear" id="clearMood">CLEAR MOOD</button>
     </div>
-
   </div>
 </div>
 
 <script>
-const API_URL =
-  "https://character-profile-api.bobodechihuahua.workers.dev/";
+const API_URL = "https://character-profile-api.bobodechihuahua.workers.dev/";
 
-function updateCharacter(data) {
-  const character = data.character || {};
+const BASE = "https://k-reeft.github.io/character-profile/";
 
-  document.getElementById("level").textContent =
-    character.level ?? "—";
+const SKILLS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 
-  document.getElementById("levelTitle").textContent =
-    character.title || "Adventurer";
+const MOODS = [
+  { id: "sad", label: "SAD", file: "mood-sad.gif" },
+  { id: "indifferent", label: "INDIFFERENT", file: "mood-indifferent.gif" },
+  { id: "tired", label: "TIRED", file: "mood-tired.gif" },
+  { id: "happy", label: "HAPPY", file: "mood-happy.gif" },
+  { id: "excited", label: "EXCITED", file: "mood-excited.gif" },
+  { id: "in-love", label: "IN LOVE", file: "mood-in-love.gif" },
+  { id: "serious", label: "SERIOUS", file: "mood-serious.gif" },
+  { id: "determined", label: "DETERMINED", file: "mood-determined.gif" },
+  { id: "scared", label: "SCARED", file: "mood-scared.gif" },
+  { id: "worried", label: "WORRIED", file: "mood-worried.gif" },
+  { id: "nervous", label: "NERVOUS", file: "mood-nervous.gif" },
+  { id: "angry", label: "ANGRY", file: "mood-angry.gif" },
+  { id: "sick", label: "SICK", file: "mood-sick.gif" }
+];
 
-  document.getElementById("totalXp").textContent =
-    character.totalXp ?? "—";
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
 
-  document.getElementById("xpRemaining").textContent =
-    character.xpRemaining ?? "—";
+function safeNumber(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
 
-  const progress = Math.max(
-    0,
-    Math.min(100, Number(character.xpProgress) || 0)
-  );
+function renderSkillTooltip(skill, details) {
+  const el = document.getElementById("tip-" + skill);
+  if (!el) return;
 
-  document.getElementById("xpBar").style.width =
-    progress + "%";
+  if (!details) {
+    el.textContent = "No skill data available.";
+    return;
+  }
 
-  document.getElementById("xpPercent").textContent =
-    progress + "%";
+  const level = safeNumber(details.level);
+  const sp = safeNumber(details.sp);
+  const progress = Math.max(0, Math.min(100, safeNumber(details.progress)));
+  const next = safeNumber(details.nextThreshold);
+  const remaining = safeNumber(details.spRemaining);
 
-  document.getElementById("coinsLeft").textContent =
-    character.coinsLeft ?? "—";
-
-  document.getElementById("coinsSpent").textContent =
-    character.coinsSpent ?? "—";
-
-  document.getElementById("status").textContent =
-    "✧ CHARACTER DATA UPDATED ✧";
+  el.innerHTML = `
+    <div class="tip-title">${skill} · LEVEL ${level}</div>
+    ${sp} SP EARNED
+    <div class="tip-track">
+      <div class="tip-fill" style="width:${progress}%"></div>
+    </div>
+    ${progress}% TO NEXT LEVEL<br>
+    ${remaining} SP TO GO<br>
+    NEXT: ${next} SP
+  `;
 }
 
 async function loadCharacter() {
   try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error("Could not load character data");
+    const response = await fetch(API_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error("API request failed");
 
     const data = await response.json();
-    updateCharacter(data);
+    const character = data.character || {};
+    const details = data.details || {};
+
+    const level = safeNumber(character.level);
+    const totalXp = safeNumber(character.totalXp);
+    const xpProgress = Math.max(0, Math.min(100, safeNumber(character.xpProgress)));
+    const xpRemaining = safeNumber(character.xpRemaining);
+
+    setText("levelTitle", character.title || character.levelText || "Character");
+    setText("levelNumber", "LEVEL " + level);
+    setText("totalXp", totalXp.toLocaleString() + " XP");
+    setText("xpCaption", xpRemaining.toLocaleString() + " XP TO NEXT LEVEL");
+
+    document.getElementById("xpBar").style.width = xpProgress + "%";
+
+    setText("coinsLeft", "🪙 " + safeNumber(character.coinsLeft).toLocaleString());
+    setText("coinsSpent", "🪙 " + safeNumber(character.coinsSpent).toLocaleString());
+
+    SKILLS.forEach(skill => renderSkillTooltip(skill, details[skill]));
 
   } catch (error) {
-    document.getElementById("status").textContent =
-      "✧ DATA CONNECTION ERROR ✧";
-    console.error(error);
+    setText("levelTitle", "CHARACTER DATA UNAVAILABLE");
+    setText("xpCaption", "CHECK YOUR CONNECTION");
+    SKILLS.forEach(skill => {
+      const el = document.getElementById("tip-" + skill);
+      if (el) el.textContent = "Unable to load skill data.";
+    });
   }
 }
 
 loadCharacter();
-setInterval(loadCharacter,60000);
+setInterval(loadCharacter, 60000);
+
+/* WEEKLY MOOD JOURNAL */
+
+const dayNames = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+
+let selectedDate = null;
+let pendingMood = null;
+let moods = {};
+
+function localDateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function startOfWeek(date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - day);
+  return d;
+}
+
+function addDays(date, amount) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + amount);
+  return d;
+}
+
+const today = new Date();
+const weekStart = startOfWeek(today);
+const weekEnd = addDays(weekStart, 6);
+const weekStorageKey = "pixel-mood-week-" + localDateKey(weekStart);
+
+function loadMoods() {
+  try {
+    moods = JSON.parse(localStorage.getItem(weekStorageKey) || "{}");
+  } catch {
+    moods = {};
+  }
+}
+
+function saveMoods() {
+  localStorage.setItem(weekStorageKey, JSON.stringify(moods));
+}
+
+function moodById(id) {
+  return MOODS.find(m => m.id === id);
+}
+
+function renderCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  setText(
+    "weekLabel",
+    weekStart.toLocaleDateString(undefined, { day: "numeric", month: "short" }) +
+    " – " +
+    weekEnd.toLocaleDateString(undefined, { day: "numeric", month: "short" })
+  );
+
+  const todayKey = localDateKey(today);
+
+  for (let i = 0; i < 7; i++) {
+    const date = addDays(weekStart, i);
+    const key = localDateKey(date);
+    const isFuture = key > todayKey;
+    const isToday = key === todayKey;
+    const mood = moodById(moods[key]);
+
+    const button = document.createElement("button");
+    button.className = "day";
+    if (isToday) button.classList.add("today");
+    if (mood) button.classList.add("selected");
+    button.disabled = isFuture;
+    button.setAttribute("aria-label", dayNames[i] + " " + date.getDate());
+
+    const name = document.createElement("span");
+    name.className = "day-name";
+    name.textContent = dayNames[i];
+
+    const number = document.createElement("span");
+    number.className = "day-number";
+    number.textContent = date.getDate();
+
+    button.appendChild(name);
+    button.appendChild(number);
+
+    if (mood) {
+      const img = document.createElement("img");
+      img.src = BASE + mood.file;
+      img.alt = mood.label;
+      button.appendChild(img);
+    } else {
+      const empty = document.createElement("span");
+      empty.className = "empty-mood";
+      empty.textContent = isFuture ? "·" : "+";
+      button.appendChild(empty);
+    }
+
+    if (!isFuture) {
+      button.addEventListener("click", () => openMoodModal(date));
+    }
+
+    calendar.appendChild(button);
+  }
+}
+
+function openMoodModal(date) {
+  selectedDate = localDateKey(date);
+  pendingMood = moods[selectedDate] || null;
+
+  setText(
+    "modalDate",
+    date.toLocaleDateString(undefined, {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    }).toUpperCase()
+  );
+
+  renderMoodChoices();
+  document.getElementById("moodModal").classList.add("open");
+}
+
+function renderMoodChoices() {
+  const grid = document.getElementById("moodGrid");
+  grid.innerHTML = "";
+
+  MOODS.forEach(mood => {
+    const button = document.createElement("button");
+    button.className = "mood-option";
+    if (pendingMood === mood.id) button.classList.add("active");
+
+    const img = document.createElement("img");
+    img.src = BASE + mood.file;
+    img.alt = mood.label;
+
+    const label = document.createElement("span");
+    label.textContent = mood.label;
+
+    button.appendChild(img);
+    button.appendChild(label);
+
+    button.addEventListener("click", () => {
+      pendingMood = mood.id;
+      renderMoodChoices();
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+function closeMoodModal() {
+  document.getElementById("moodModal").classList.remove("open");
+  selectedDate = null;
+  pendingMood = null;
+}
+
+document.getElementById("confirmMood").addEventListener("click", () => {
+  if (!selectedDate || !pendingMood) return;
+  moods[selectedDate] = pendingMood;
+  saveMoods();
+  renderCalendar();
+  closeMoodModal();
+});
+
+document.getElementById("cancelMood").addEventListener("click", closeMoodModal);
+
+document.getElementById("clearMood").addEventListener("click", () => {
+  if (!selectedDate) return;
+  delete moods[selectedDate];
+  saveMoods();
+  renderCalendar();
+  closeMoodModal();
+});
+
+document.getElementById("moodModal").addEventListener("click", event => {
+  if (event.target.id === "moodModal") closeMoodModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMoodModal();
+});
+
+loadMoods();
+renderCalendar();
 </script>
 </body>
 </html>
