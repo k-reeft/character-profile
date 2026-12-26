@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #263568;
+  --blue: #B8D5F2;
+  --light: #E8F2FC;
+  --pale: #F4F8FF;
+  --lavender: #A4B8F0;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: transparent;
+  font-family: 'Press Start 2P', monospace;
+  color: var(--navy);
+}
+
+.widget {
+  width: 100%;
+  max-width: 470px;
+  margin: auto;
+  padding: 10px;
+  background: var(--blue);
+  border: 4px solid var(--navy);
+  box-shadow: 5px 5px 0 var(--lavender);
+}
+
+.inner {
+  border: 3px solid var(--navy);
+  background: var(--pale);
+  padding: 10px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+  background: var(--blue);
+  border: 2px solid var(--navy);
+  font-size: 11px;
+}
+
+.status {
+  font-size: 7px;
+  color: #788FCB;
+  text-align: right;
+}
+
+.portrait-frame {
+  margin-top: 12px;
+  padding: 6px;
+  background: var(--white);
+  border: 3px solid var(--navy);
+  box-shadow: 4px 4px 0 var(--lavender);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.12 / 1;
+  object-fit: cover;
+  border: 2px solid var(--navy);
+  image-rendering: pixelated;
+}
+
+.name {
+  text-align: center;
+  font-size: 13px;
+  margin: 17px 0 10px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 7px;
+  line-height: 2;
+  color: #788FCB;
+  margin-bottom: 12px;
+}
+
+.footer {
+  margin-top: 12px;
+  padding: 9px 5px;
+  text-align: center;
+  background: var(--lavender);
+  border: 2px solid var(--navy);
+  font-size: 7px;
+  line-height: 2;
+}
+
+@media (max-width: 350px) {
+  .header {
+    font-size: 9px;
+  }
+
+  .status {
+    font-size: 6px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="widget">
+  <div class="inner">
+
+    <div class="header">
+      <span>✿ LISA</span>
+      <span class="status">CHARACTER ONLINE</span>
+    </div>
+
+    <div class="portrait-frame">
+      <img
+        class="portrait"
+        src="character-avatar.gif"
+        alt="Pixel art character and her Chihuahua"
+      >
+    </div>
+
+    <div class="name">LISA</div>
+
+    <div class="subtitle">
+      ✦ YOUR LITTLE CORNER OF THE UNIVERSE ✦
+    </div>
+
+    <div class="footer">
+      ✧ CHARACTER DATA ONLINE ✧
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
