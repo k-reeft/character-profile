@@ -14,9 +14,32 @@
   --navy:#263568;
   --lavender:#A4B8F0;
   --white:#fff;
+  --panel-bg:#E8F2FC;
+  --world-bg:#B8D5F2;
+  --card-bg:#FFFFFF;
+  --muted:#6879AC;
+  --muted-strong:#536AA8;
+  --accent:#829BE8;
+  --soft-accent:#D8D8F3;
   --shadow:7px 7px 0 var(--navy);
 }
 *{box-sizing:border-box}
+:root[data-theme="dark"]{
+  --blue:#29294F;
+  --light-blue:#202442;
+  --pale-blue:#171B34;
+  --navy:#D8D8FF;
+  --lavender:#9B91D8;
+  --white:#F2F0FF;
+  --panel-bg:#202442;
+  --world-bg:#29294F;
+  --card-bg:#2A2F52;
+  --muted:#B7B6DC;
+  --muted-strong:#D0CFF0;
+  --accent:#B8A8F0;
+  --soft-accent:#39365F;
+  color-scheme:dark;
+}
 body{
   margin:0;padding:20px;background:transparent;color:var(--navy);
   font-family:'Press Start 2P',monospace;
@@ -24,42 +47,25 @@ body{
 
 /* MAIN LAYOUT */
 .dashboard{
-  width:100%;
-  max-width:1900px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:minmax(500px,.92fr) minmax(650px,1.2fr);
-  gap:28px;
-  align-items:stretch;
+  width:100%;max-width:1900px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(500px,.92fr) minmax(650px,1.2fr);
+  gap:28px;align-items:stretch;
 }
 .panel{
-  min-width:0;
-  border:4px solid var(--navy);
-  box-shadow:var(--shadow);
-  padding:28px;
-  background:var(--light-blue);
+  min-width:0;border:4px solid var(--navy);
+  box-shadow:var(--shadow);padding:28px;background:var(--panel-bg);
 }
-.world-panel{
-  background:var(--blue);
-  padding:26px;
-}
+.world-panel{background:var(--world-bg);padding:26px}
 
 /* CHARACTER PROFILE */
 .header{
-  display:flex;
-  align-items:center;
-  gap:22px;
-  padding-bottom:22px;
-  border-bottom:3px dashed var(--lavender);
+  display:flex;align-items:center;gap:22px;
+  padding-bottom:22px;border-bottom:3px dashed var(--lavender);
 }
 .avatar{
-  width:155px;
-  height:155px;
-  object-fit:cover;
-  border:4px solid var(--navy);
-  background:white;
-  image-rendering:pixelated;
-  flex-shrink:0;
+  width:190px;height:190px;object-fit:cover;
+  border:4px solid var(--navy);background:white;
+  image-rendering:pixelated;flex-shrink:0;
 }
 .player-info{flex:1;min-width:0}
 .player-name{font-size:17px;line-height:2;margin-bottom:10px}
@@ -102,26 +108,19 @@ body{
   background:white;cursor:help;box-shadow:3px 3px 0 var(--navy);
 }
 .attribute img{
-  width:50px;height:50px;object-fit:contain;
-  image-rendering:pixelated;
+  width:50px;height:50px;object-fit:contain;image-rendering:pixelated;
 }
 .attribute-name{font-size:10px}
 .attribute-tooltip{
-  visibility:hidden;opacity:0;
-  position:absolute;z-index:20;left:50%;
-  bottom:calc(100% + 12px);
-  transform:translateX(-50%);
-  width:230px;padding:14px;
-  background:var(--navy);color:white;
+  visibility:hidden;opacity:0;position:absolute;z-index:20;left:50%;
+  bottom:calc(100% + 12px);transform:translateX(-50%);
+  width:230px;padding:14px;background:var(--navy);color:white;
   border:3px solid var(--lavender);
   box-shadow:4px 4px 0 rgba(38,53,104,.25);
-  font-size:8px;line-height:2.1;
-  text-align:left;pointer-events:none;
+  font-size:8px;line-height:2.1;text-align:left;pointer-events:none;
 }
 .attribute:hover .attribute-tooltip,
-.attribute:focus-within .attribute-tooltip{
-  visibility:visible;opacity:1;
-}
+.attribute:focus-within .attribute-tooltip{visibility:visible;opacity:1}
 .tip-title{color:#D7D9FF;margin-bottom:5px}
 .tip-track{height:9px;border:2px solid white;margin:6px 0;background:#52618E}
 .tip-fill{height:100%;background:var(--blue)}
@@ -134,8 +133,7 @@ body{
 
 /* MOOD JOURNAL */
 .mood-section{
-  margin-top:25px;padding-top:20px;
-  border-top:3px dashed var(--lavender);
+  margin-top:25px;padding-top:20px;border-top:3px dashed var(--lavender);
 }
 .mood-heading-row{
   display:flex;align-items:center;justify-content:space-between;
@@ -156,11 +154,10 @@ body{
 .day-name{font-size:8px}
 .day-number{font-size:9px}
 .day img{
-  width:52px;height:52px;object-fit:contain;
-  image-rendering:pixelated;background:white;
-  border:2px solid var(--navy);
+  width:56px;height:56px;object-fit:contain;
+  image-rendering:pixelated;background:white;border:2px solid var(--navy);
 }
-.empty-mood{font-size:19px;color:#829BE8}
+.empty-mood{font-size:29px;color:var(--accent);line-height:1.2}
 .mood-note{
   margin-top:12px;font-size:8px;line-height:2;
   color:#6879AC;text-align:center;
@@ -169,12 +166,20 @@ body{
 /* WORLD STATUS */
 .world-top{
   display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:20px 18px;
-  background:var(--light-blue);border:4px double var(--navy);
-  box-shadow:4px 4px 0 var(--navy);margin-bottom:24px;
+  gap:10px;padding:20px 18px;background:var(--light-blue);
+  border:4px double var(--navy);box-shadow:4px 4px 0 var(--navy);
+  margin-bottom:24px;
 }
 .world-title{font-size:18px;line-height:1.8}
-.world-online{font-size:9px;line-height:2;color:#829BE8;text-align:right}
+.world-online{font-size:9px;line-height:2;color:var(--accent);text-align:right}
+.world-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.theme-toggle{
+  border:3px solid var(--navy);background:var(--card-bg);color:var(--navy);
+  padding:10px 12px;font-family:inherit;font-size:8px;line-height:1.7;
+  cursor:pointer;box-shadow:3px 3px 0 var(--navy);white-space:nowrap;
+}
+.theme-toggle:active{transform:translate(2px,2px);box-shadow:none}
+.theme-toggle:focus-visible{outline:3px dashed var(--accent);outline-offset:4px}
 
 .year-row{
   display:flex;justify-content:space-between;align-items:center;
@@ -188,9 +193,7 @@ body{
 }
 .year-fill{
   height:100%;width:0%;
-  background:repeating-linear-gradient(
-    90deg,#829BE8 0 12px,#A4B8F0 12px 16px
-  );
+  background:repeating-linear-gradient(90deg,#829BE8 0 12px,#A4B8F0 12px 16px);
   transition:width .4s ease;
 }
 .months{
@@ -198,27 +201,19 @@ body{
   gap:6px;margin:18px 0 25px;
 }
 .month{
-  text-align:center;padding:10px 2px;
-  border:2px solid var(--navy);
+  text-align:center;padding:10px 2px;border:2px solid var(--navy);
   background:#D8D8F3;font-size:8px;line-height:1.5;
 }
-.month.current{
-  background:#829BE8;color:white;
-  box-shadow:2px 2px 0 var(--navy);
-}
+.month.current{background:#829BE8;color:white;box-shadow:2px 2px 0 var(--navy)}
 .month.past{background:#B8D5F2}
 
 /* CLOCK */
 .clock-card{
-  min-height:390px;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  position:relative;text-align:center;gap:34px;
-  padding:40px 25px;
-  background:var(--light-blue);
-  border:4px solid var(--navy);
-  box-shadow:5px 5px 0 var(--navy);
-  overflow:hidden;
+  min-height:390px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;position:relative;
+  text-align:center;gap:34px;padding:40px 25px;
+  background:var(--light-blue);border:4px solid var(--navy);
+  box-shadow:5px 5px 0 var(--navy);overflow:hidden;
 }
 .clock-card:before,.clock-card:after{
   content:"✦";position:absolute;color:#829BE8;font-size:21px;
@@ -227,13 +222,11 @@ body{
 .clock-card:after{bottom:22px;right:22px}
 .greeting{font-size:14px;line-height:2;color:#6879AC}
 .clock-line{
-  display:flex;align-items:center;justify-content:center;
-  gap:22px;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:22px;width:100%;
 }
 .clock-moon{font-family:Arial,sans-serif;font-size:31px;color:#829BE8}
 .clock-time{
-  font-size:clamp(34px,4vw,65px);
-  line-height:1.6;letter-spacing:2px;
+  font-size:clamp(34px,4vw,65px);line-height:1.6;letter-spacing:2px;
   text-shadow:4px 4px 0 #A4B8F0;
 }
 .clock-date{font-size:12px;line-height:2.2;color:#6879AC}
@@ -245,13 +238,10 @@ body{
   box-shadow:4px 4px 0 var(--navy);
 }
 .next-label{font-size:10px;line-height:2.2}
-.countdown{
-  font-size:clamp(15px,1.7vw,23px);
-  line-height:1.8;color:#829BE8;text-align:right;
-}
+.countdown{font-size:clamp(15px,1.7vw,23px);line-height:1.8;color:#829BE8;text-align:right}
 .system-note{
-  text-align:center;margin-top:23px;
-  font-size:9px;line-height:2;color:#6578A8;letter-spacing:1px;
+  text-align:center;margin-top:23px;font-size:9px;
+  line-height:2;color:#6578A8;letter-spacing:1px;
 }
 
 /* MOOD PICKER */
@@ -262,10 +252,9 @@ body{
 }
 .modal-overlay.open{display:flex}
 .modal{
-  width:100%;max-width:500px;max-height:92vh;
-  overflow-y:auto;padding:18px;
-  background:var(--light-blue);border:4px solid var(--navy);
-  box-shadow:7px 7px 0 var(--navy);
+  width:100%;max-width:500px;max-height:92vh;overflow-y:auto;
+  padding:18px;background:var(--light-blue);
+  border:4px solid var(--navy);box-shadow:7px 7px 0 var(--navy);
 }
 .modal-title{font-size:13px;line-height:1.9;text-align:center;margin-bottom:5px}
 .modal-date{font-size:9px;color:#536AA8;text-align:center;line-height:1.9;margin-bottom:14px}
@@ -275,7 +264,7 @@ body{
   background:white;border:3px solid var(--navy);min-height:112px;
 }
 .selected-preview img{
-  width:84px;height:84px;object-fit:contain;
+  width:112px;height:112px;object-fit:contain;
   background:var(--pale-blue);border:3px solid var(--navy);
   image-rendering:pixelated;
 }
@@ -294,7 +283,7 @@ body{
   background:#D9D7FA;outline:3px solid var(--lavender);outline-offset:1px;
 }
 .mood-option img{
-  width:82px;height:82px;object-fit:contain;
+  width:104px;height:104px;object-fit:contain;
   image-rendering:pixelated;background:var(--pale-blue);
   border:3px solid var(--navy);padding:3px;
 }
@@ -308,16 +297,68 @@ body{
 }
 .pixel-button.primary{background:var(--lavender)}
 .pixel-button.clear{grid-column:1/-1;background:#F4DDE8}
-.pixel-button:active,.mood-option:active{
-  transform:translate(2px,2px);box-shadow:none;
+.pixel-button:active,.mood-option:active{transform:translate(2px,2px);box-shadow:none}
+
+/* MIDNIGHT / LAVENDER THEME */
+:root[data-theme="dark"] body{color:var(--navy)}
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .world-top,
+:root[data-theme="dark"] .clock-card,
+:root[data-theme="dark"] .wallet-box,
+:root[data-theme="dark"] .day,
+:root[data-theme="dark"] .mood-option,
+:root[data-theme="dark"] .selected-preview,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .next-year,
+:root[data-theme="dark"] .theme-toggle{
+  background:var(--card-bg);color:var(--navy);
 }
+:root[data-theme="dark"] .world-panel{background:var(--world-bg)}
+:root[data-theme="dark"] .attribute{background:var(--card-bg);color:var(--navy)}
+:root[data-theme="dark"] .xp-track,
+:root[data-theme="dark"] .year-track{background:#11162D}
+:root[data-theme="dark"] .xp-segment{background:#353A60}
+:root[data-theme="dark"] .xp-segment.filled{background:var(--lavender)}
+:root[data-theme="dark"] .tip-track{background:#34395E}
+:root[data-theme="dark"] .tip-fill{background:var(--lavender)}
+:root[data-theme="dark"] .day:disabled{background:#292D49;opacity:.5}
+:root[data-theme="dark"] .day.today{background:#37365F}
+:root[data-theme="dark"] .day.selected,
+:root[data-theme="dark"] .mood-option.active{background:#48416F}
+:root[data-theme="dark"] .month{background:#37365F;color:var(--navy)}
+:root[data-theme="dark"] .month.past{background:#303B65}
+:root[data-theme="dark"] .month.current{background:#655B9A;color:#fff}
+:root[data-theme="dark"] .next-year{background:#252A4A}
+:root[data-theme="dark"] .pixel-button{background:#303657;color:var(--navy)}
+:root[data-theme="dark"] .pixel-button.primary{background:#655B9A;color:#fff}
+:root[data-theme="dark"] .pixel-button.clear{background:#50384F;color:#FFE4F1}
+:root[data-theme="dark"] .attribute-tooltip{background:#11162D;color:#F2F0FF;border-color:var(--lavender)}
+:root[data-theme="dark"] .tip-title{color:#D8D1FF}
+:root[data-theme="dark"] .day img,
+:root[data-theme="dark"] .mood-option img,
+:root[data-theme="dark"] .selected-preview img{background:#171B34}
+:root[data-theme="dark"] .online{color:#8FD8C7}
+:root[data-theme="dark"] .level-title,
+:root[data-theme="dark"] .wallet-label,
+:root[data-theme="dark"] .progress-caption,
+:root[data-theme="dark"] .week-label,
+:root[data-theme="dark"] .mood-note,
+:root[data-theme="dark"] .clock-date,
+:root[data-theme="dark"] .greeting,
+:root[data-theme="dark"] .next-label,
+:root[data-theme="dark"] .system-note,
+:root[data-theme="dark"] .preview-caption,
+:root[data-theme="dark"] .modal-date{color:var(--muted)}
+:root[data-theme="dark"] .year-percent,
+:root[data-theme="dark"] .countdown,
+:root[data-theme="dark"] .clock-moon{color:var(--accent)}
+:root[data-theme="dark"] .year-fill{background:repeating-linear-gradient(90deg,#9B91D8 0 12px,#B8A8F0 12px 16px)}
+:root[data-theme="dark"] .xp-star{color:#F5E9A8;text-shadow:1px 1px 0 #252A4A}
+:root[data-theme="dark"] .modal-overlay{background:rgba(7,9,24,.88)}
 
 /* RESPONSIVE */
 @media(max-width:1250px){
-  .dashboard{
-    grid-template-columns:minmax(0,1fr);
-    max-width:900px;
-  }
+  .dashboard{grid-template-columns:minmax(0,1fr);max-width:900px}
   .world-panel{order:2}
   .clock-time{font-size:clamp(35px,8vw,60px)}
 }
@@ -325,7 +366,7 @@ body{
   body{padding:9px}
   .panel{padding:14px}
   .world-panel{padding:13px}
-  .avatar{width:100px;height:100px}
+  .avatar{width:125px;height:125px}
   .player-name{font-size:12px}
   .online,.level-title{font-size:8px}
   .attribute-row{gap:5px}
@@ -333,7 +374,7 @@ body{
   .attribute img{width:32px;height:32px}
   .attribute-name{font-size:7px}
   .day{min-height:76px;padding:6px 1px}
-  .day img{width:35px;height:35px}
+  .day img{width:42px;height:42px}
   .day-name{font-size:6px}
   .day-number{font-size:7px}
   .section-heading,.mood-heading{font-size:9px}
@@ -343,12 +384,15 @@ body{
   .month{font-size:6px;padding:7px 0}
   .world-title{font-size:12px}
   .world-online{font-size:6px}
+  .theme-toggle{font-size:6px;padding:8px 7px}
+  .world-actions{gap:6px}
   .clock-card{min-height:250px;gap:20px;padding:25px 8px}
   .greeting{font-size:9px}
   .clock-date{font-size:8px}
   .next-year{padding:14px 10px}
   .next-label{font-size:7px}
-  .mood-option img{width:66px;height:66px}
+  .mood-option img{width:82px;height:82px}
+  .selected-preview img{width:96px;height:96px}
   .mood-option span{font-size:7px}
 }
 </style>
@@ -443,7 +487,10 @@ body{
 <section class="panel world-panel">
   <div class="world-top">
     <div class="world-title">✿ WORLD STATUS</div>
-    <div class="world-online">LISA'S WORLD<br>ONLINE ●</div>
+    <div class="world-actions">
+      <div class="world-online">LISA'S WORLD<br>ONLINE ●</div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ DARK MODE</button>
+    </div>
   </div>
 
   <div class="year-row">
@@ -513,6 +560,26 @@ function setText(id,value){
   const el=document.getElementById(id);
   if(el)el.textContent=value;
 }
+
+/* LIGHT / DARK THEME */
+const THEME_KEY="rpg-start-menu-theme";
+function applyTheme(theme){
+  const chosen=theme==="dark"?"dark":"light";
+  document.documentElement.dataset.theme=chosen;
+  const button=document.getElementById("themeToggle");
+  if(button){
+    button.textContent=chosen==="dark"?"☀ LIGHT MODE":"☾ DARK MODE";
+    button.setAttribute("aria-label",chosen==="dark"?"Switch to light mode":"Switch to dark mode");
+  }
+}
+const savedTheme=localStorage.getItem(THEME_KEY)||"light";
+applyTheme(savedTheme);
+document.getElementById("themeToggle").addEventListener("click",()=>{
+  const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  localStorage.setItem(THEME_KEY,next);
+  applyTheme(next);
+});
+
 function num(value){
   const n=Number(value);
   return Number.isFinite(n)?n:0;
