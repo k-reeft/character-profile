@@ -48,7 +48,7 @@ button{font-family:inherit}
   display:grid;
   grid-template-columns:minmax(0,1.65fr) minmax(270px,.72fr);
   gap:15px;
-  align-items:stretch;
+  align-items:start;
 }
 .panel{
   min-width:0;
@@ -468,6 +468,196 @@ button{font-family:inherit}
   .mood-note{font-size:6px}
   .world-title{font-size:9px}
   .clock-card{min-height:135px}
+}
+
+/* ===== REBALANCED RPG START MENU LAYOUT ===== */
+.dashboard{
+  width:100%;
+  max-width:1480px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1.62fr) minmax(300px,.78fr);
+  gap:14px;
+  align-items:start;
+}
+
+.panel{
+  min-width:0;
+  padding:15px;
+}
+
+.character-panel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  grid-template-areas:
+    "header header"
+    "xp attributes"
+    "wallet wallet"
+    "mood mood";
+  align-content:start;
+  gap:12px 15px;
+}
+
+.character-panel > .header{
+  grid-area:header;
+  align-items:center;
+  gap:18px;
+  padding-bottom:12px;
+}
+
+.character-panel > .header .avatar{
+  width:158px;
+  height:158px;
+}
+
+.character-panel > .section:nth-child(2){
+  grid-area:xp;
+  margin-top:0;
+  align-self:center;
+}
+
+.character-panel > .section:nth-child(3){
+  grid-area:attributes;
+  margin-top:0;
+  align-self:center;
+}
+
+.character-panel > .section:nth-child(4){
+  grid-area:wallet;
+  margin-top:0;
+}
+
+.character-panel > .mood-section{
+  grid-area:mood;
+  margin-top:1px;
+  padding-top:11px;
+}
+
+.player-name{
+  font-size:17px;
+  line-height:1.7;
+}
+
+.attribute-row{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;
+}
+
+.attribute{
+  padding:7px 2px;
+  gap:5px;
+}
+
+.attribute img{
+  width:42px;
+  height:42px;
+}
+
+.wallet{
+  gap:9px;
+}
+
+.wallet-box{
+  padding:9px 11px;
+}
+
+.calendar{
+  gap:6px;
+}
+
+.day{
+  min-height:76px;
+  padding:5px 2px;
+  gap:3px;
+}
+
+.day img{
+  width:43px;
+  height:43px;
+}
+
+.empty-mood{
+  font-size:28px;
+}
+
+.world-panel{
+  padding:13px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+.world-top{
+  margin-bottom:9px;
+}
+
+.year-row{
+  margin-top:7px;
+}
+
+.months{
+  margin:8px 0 10px;
+}
+
+.clock-card{
+  min-height:132px;
+  padding:10px 8px;
+}
+
+.next-year{
+  margin-top:9px;
+}
+
+.system-note{
+  margin-top:9px;
+}
+
+@media(max-width:1050px){
+  .dashboard{
+    grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);
+    gap:10px;
+  }
+  .character-panel{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "header"
+      "xp"
+      "attributes"
+      "wallet"
+      "mood";
+    gap:10px;
+  }
+  .character-panel > .section:nth-child(2),
+  .character-panel > .section:nth-child(3),
+  .character-panel > .section:nth-child(4){
+    align-self:auto;
+  }
+}
+
+@media(max-width:760px){
+  body{padding:7px}
+  .dashboard{grid-template-columns:minmax(0,1fr);gap:12px}
+  .character-panel{grid-template-columns:1fr}
+  .world-panel{order:2}
+  .character-panel > .header .avatar{width:125px;height:125px}
+  .player-name{font-size:13px}
+  .attribute img{width:38px;height:38px}
+  .day{min-height:72px}
+  .day img{width:39px;height:39px}
+}
+
+@media(max-width:420px){
+  .panel{padding:9px}
+  .character-panel > .header{gap:10px}
+  .character-panel > .header .avatar{width:105px;height:105px}
+  .player-name{font-size:10px}
+  .attribute-row{gap:3px}
+  .attribute img{width:29px;height:29px}
+  .attribute-name{font-size:6px}
+  .day{min-height:62px}
+  .day img{width:31px;height:31px}
+  .day-name{font-size:5px}
+  .day-number{font-size:6px}
 }
 </style>
 </head>
